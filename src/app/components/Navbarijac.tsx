@@ -17,6 +17,7 @@ import {
   type HomeSection,
 } from "@/i18n/routing";
 import { getContactNavLink, navigationContent } from "@/i18n/chrome/navigation";
+import { blogContent } from "@/i18n/blog";
 
 export function NavbarIjac() {
   return (
@@ -91,6 +92,7 @@ function Navbar({ className }: { className?: string }) {
               item={copy.servicesLabel}
               href={getNavHref("services", "/services", locale)}
             />
+            <MenuItem item={blogContent[locale].navLabel} href={localizePath("/blog", locale)} />
             {isHomeSectionAvailable("about", locale) && (
               <MenuItem
                 item={copy.aboutLabel}

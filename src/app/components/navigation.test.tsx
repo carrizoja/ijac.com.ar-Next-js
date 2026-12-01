@@ -174,3 +174,30 @@ describe("English primary navigation", () => {
     ).toBeInTheDocument();
   });
 });
+
+describe("blog navigation", () => {
+  it.each([
+    ["/", "/blog"],
+    ["/en", "/en/blog"],
+  ])("links the desktop navbar on %s to %s, after Services", (pathname, href) => {
+    navigation.pathname = pathname;
+    render(<NavbarIjac />);
+
+    const blog = screen.getByRole("link", { name: "Blog" });
+    expect(blog).toHaveAttribute("href", href);
+    const services = screen.getByRole("link", { name: pathname === "/" ? "Servicios" : "Services" });
+    expect(services.compareDocumentPosition(blog) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it.each([
+    ["/", "Abrir menú de navegación", "/blog"],
+    ["/en", "Open navigation menu", "/en/blog"],
+  ])("links the mobile menu on %s to the blog", (pathname, openLabel, href) => {
+    navigation.pathname = pathname;
+    render(<HamburgerMenu />);
+    fireEvent.click(screen.getByRole("button", { name: openLabel }));
+
+    expect(screen.getByRole("link", { name: "Blog" })).toHaveAttribute("href", href);
+  });
+});
+

@@ -1,15 +1,20 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { getServiceSlugsForLocale } from "@/i18n/services/catalog";
+import { makePair } from "./components/blog/fixtures";
 import sitemap from "./sitemap";
 
+const blogPair = makePair({ es: { updated: "2026-12-15" }, en: { updated: "2026-12-15" } });
+
+vi.mock("@/lib/blog", () => ({ getBlogPostPairs: () => [blogPair] }));
+
 describe("sitemap", () => {
-  it("emits 22 entries: 11 Spanish and 11 English", () => {
+  it("emits 26 entries: 13 Spanish and 13 English", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(22);
+    expect(entries).toHaveLength(26);
 
     const englishEntries = entries.filter((entry) => entry.url.includes("/en"));
-    expect(englishEntries).toHaveLength(11);
+    expect(englishEntries).toHaveLength(13);
   });
 
   it("never lists the noindex legal pages", () => {
@@ -70,5 +75,32 @@ describe("sitemap", () => {
       "x-default": "https://ijac.com.ar/services/diseno-ux-ui/",
     });
     expect(enDetail?.alternates?.languages).toEqual(esDetail?.alternates?.languages);
+  });
+
+  it("pairs the blog listing across languages", () => {
+    const entries = sitemap();
+    const es = entries.find((entry) => entry.url === "https://ijac.com.ar/blog/");
+
+    expect(es?.alternates?.languages).toEqual({
+      es: "https://ijac.com.ar/blog/",
+      en: "https://ijac.com.ar/en/blog/",
+      "x-default": "https://ijac.com.ar/blog/",
+    });
+    expect(entries.map((entry) => entry.url)).toContain("https://ijac.com.ar/en/blog/");
+  });
+
+  it("pairs each blog post, dated by its last update", () => {
+    const entries = sitemap();
+    const es = entries.find((entry) => entry.url === "https://ijac.com.ar/blog/wifi-oficina-caballito/");
+    const en = entries.find((entry) => entry.url === "https://ijac.com.ar/en/blog/office-wifi-caballito/");
+
+    const languages = {
+      es: "https://ijac.com.ar/blog/wifi-oficina-caballito/",
+      en: "https://ijac.com.ar/en/blog/office-wifi-caballito/",
+      "x-default": "https://ijac.com.ar/blog/wifi-oficina-caballito/",
+    };
+    expect(es?.alternates?.languages).toEqual(languages);
+    expect(en?.alternates?.languages).toEqual(languages);
+    expect(es?.lastModified).toEqual(new Date("2026-12-15T00:00:00Z"));
   });
 });

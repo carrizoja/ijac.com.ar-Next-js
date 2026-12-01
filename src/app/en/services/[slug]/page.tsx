@@ -9,6 +9,8 @@ import { businessPostalAddress } from "@/data/business";
 import { getSeoAlternates } from "@/i18n/seo";
 import { serviceDetailContent } from "@/i18n/services/detail";
 import { getServiceByLocaleSlug, getServiceSlugsForLocale } from "@/i18n/services/catalog";
+import { RelatedPosts } from "@/app/components/blog/RelatedPosts";
+import { getBlogPostsForService } from "@/lib/blog";
 
 type ServicePageProps = {
   params: Promise<{ slug: string }>;
@@ -197,6 +199,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </div>
           </div>
         </section>
+
+        <RelatedPosts posts={getBlogPostsForService(service.slugEs, "en")} locale="en" />
 
         {service.faqs && service.faqs.length > 0 && (
           <section className="px-4 pb-20 sm:px-6 lg:px-8">

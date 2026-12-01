@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { getServiceSlugs } from '../data/services'
 import { getEnglishSlug } from '../i18n/services/catalog'
+import { getBlogPostPairs } from '@/lib/blog'
 
 export const dynamic = 'force-static'
 export const revalidate = false
@@ -60,6 +61,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return localizedPair(esUrl, url(`/en/services/${slugEn}`), meta)
   })
 
+  const blogPostRoutes = getBlogPostPairs().flatMap(({ es, en }) =>
+    localizedPair(url(`/blog/${es.slug}`), url(`/en/blog/${en.slug}`), {
+      lastModified: new Date(`${es.updated ?? es.date}T00:00:00Z`),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    }),
+  )
+
   return [
     ...localizedPair(url('/'), url('/en'), {
       lastModified,
@@ -77,5 +86,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     }),
     ...serviceRoutes,
+    ...localizedPair(url('/blog'), url('/en/blog'), {
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    }),
+    ...blogPostRoutes,
   ]
 }
