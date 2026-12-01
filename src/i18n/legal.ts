@@ -1,4 +1,4 @@
-import type { Locale } from "./routing";
+import { formatLongDate } from "./dates";
 
 /**
  * Date each legal document's text last changed (YYYY-MM-DD), shared by the
@@ -9,14 +9,5 @@ export const legalLastUpdated = {
   terms: "2025-08-15",
 } as const;
 
-const intlLocale: Record<Locale, string> = { es: "es-AR", en: "en-US" };
-
-/** Long date in the page's language; UTC so build and browser agree on the day. */
-export function formatLegalDate(isoDate: string, locale: Locale): string {
-  return new Intl.DateTimeFormat(intlLocale[locale], {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${isoDate}T00:00:00Z`));
-}
+/** Long date in the page's language. */
+export const formatLegalDate = formatLongDate;
