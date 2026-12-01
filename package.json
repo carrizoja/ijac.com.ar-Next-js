@@ -33,8 +33,7 @@
     "remark-rehype": "^11.1.2",
     "swiper": "^11.2.10",
     "tailwind-merge": "^3.3.1",
-    "unified": "^11.0.5",
-    "zod": "^4.6.7"
+    "unified": "^11.0.5"
   },
   "overrides": {
     "motion": {
@@ -57,6 +56,7 @@
     "tsx": "^4.23.13",
     "tw-animate-css": "^1.3.6",
     "typescript": "^5",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.11",
+    "zod": "^4.6.7"
   }
 }
