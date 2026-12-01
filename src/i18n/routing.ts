@@ -85,6 +85,11 @@ export function getLocaleHref(value: string, locale: Locale): string {
     : `/en${suffix}`;
 }
 
+/** Path of a blog post in a locale, given that locale's slug. */
+export function getBlogPostHref(slug: string, locale: Locale): string {
+  return locale === "es" ? `/blog/${slug}` : `/en/blog/${slug}`;
+}
+
 export function getServiceDetailHref(slug: string, locale: Locale): string {
   if (locale === "en") {
     const englishSlug = getEnglishSlug(slug);
