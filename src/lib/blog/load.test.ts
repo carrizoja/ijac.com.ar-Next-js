@@ -103,6 +103,15 @@ describe("loadBlogPosts", () => {
     expect(loadBlogPosts(dir).map((pair) => pair.id)).toEqual(["newest", "a-post", "b-post"]);
   });
 
+  it("keeps an unquoted valid date as written", () => {
+    const raw = (slug: string) =>
+      `---\ntitle: T\ndescription: D\nslug: ${slug}\ndate: 2026-12-01\nupdated: 2026-12-15\ntype: guide\nservice: redes-wifi-cableado\n---\n`;
+    const [pair] = loadBlogPosts(contentDir({ "p/es.md": raw("p-es"), "p/en.md": raw("p-en") }));
+
+    expect(pair.es.date).toBe("2026-12-01");
+    expect(pair.en.updated).toBe("2026-12-15");
+  });
+
   it("returns no posts when the directory is missing", () => {
     expect(loadBlogPosts(path.join(tmpdir(), "blog-does-not-exist-xyz"))).toEqual([]);
   });
@@ -149,6 +158,16 @@ describe("loadBlogPosts", () => {
     it("a calendar-invalid date", () => {
       expectRejection(
         contentDir(post("p", esFront({ date: "2026-02-30" }), enFront({ date: "2026-02-30" }))),
+        '"p"',
+        "date",
+      );
+    });
+
+    it("an unquoted calendar-invalid date instead of rolling it over", () => {
+      const raw = (date: string, slug: string) =>
+        `---\ntitle: T\ndescription: D\nslug: ${slug}\ndate: ${date}\ntype: guide\nservice: redes-wifi-cableado\n---\n`;
+      expectRejection(
+        contentDir({ "p/es.md": raw("2026-02-30", "p-es"), "p/en.md": raw("2026-02-30", "p-en") }),
         '"p"',
         "date",
       );

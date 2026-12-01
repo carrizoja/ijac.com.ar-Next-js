@@ -4,6 +4,9 @@ import { makePair } from "./components/blog/fixtures";
 
 const pair = makePair();
 
+const SITE_SHARE_IMAGE =
+  "https://res.cloudinary.com/dovghglgj/image/upload/f_auto,q_auto:best,w_1200,h_630/v1755013017/ijac/logo_ijac_pos.png";
+
 vi.mock("@/lib/blog", () => ({
   getBlogPosts: (locale: "es" | "en") => [pair[locale]],
   getBlogPostPairs: () => [pair],
@@ -78,5 +81,30 @@ describe("blog post routes", () => {
       modifiedTime: "2026-12-15",
       images: [{ url: "https://res.cloudinary.com/x/cover.jpg", alt: "Rack" }],
     });
+  });
+
+  it.each([
+    ["es", () => esPost, "wifi-oficina-caballito"],
+    ["en", () => enPost, "office-wifi-caballito"],
+  ] as const)("gives the %s post its own share card, with the site logo when there is no cover", async (locale, route, slug) => {
+    const metadata = await route().generateMetadata(params(slug));
+
+    expect(metadata.twitter).toMatchObject({
+      card: "summary_large_image",
+      title: pair[locale].title,
+      description: pair[locale].description,
+      images: [SITE_SHARE_IMAGE],
+    });
+    expect(metadata.openGraph).toMatchObject({ images: [{ url: SITE_SHARE_IMAGE }] });
+  });
+
+  it("uses the cover as the share image when set", async () => {
+    pair.en.cover = "https://res.cloudinary.com/x/cover.jpg";
+    pair.en.coverAlt = "Rack";
+    const metadata = await enPost.generateMetadata(params("office-wifi-caballito"));
+    delete pair.en.cover;
+    delete pair.en.coverAlt;
+
+    expect(metadata.twitter).toMatchObject({ images: ["https://res.cloudinary.com/x/cover.jpg"] });
   });
 });

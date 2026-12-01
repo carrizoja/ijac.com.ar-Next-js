@@ -40,14 +40,20 @@ const SHARED_FIELDS = ["date", "type", "service"] as const;
 // remark-rehype drops raw HTML unless allowDangerousHtml is set; keep it that way.
 const markdown = unified().use(remarkParse).use(remarkRehype).use(rehypeStringify);
 
+/** The literal text of a top-level `key: value` line in raw YAML frontmatter. */
+function rawScalar(yaml: string, key: string): string | undefined {
+  return new RegExp(`^${key}:\\s*["']?([^"'\\s#]+)`, "m").exec(yaml)?.[1];
+}
+
 function readPost(dir: string, id: string, locale: Locale): BlogPost {
   const file = path.join(dir, `${locale}.md`);
   if (!existsSync(file)) throw new BlogContentError(id, `missing ${locale}.md`);
 
-  const { data, content } = matter(readFileSync(file, "utf8"));
-  // YAML turns unquoted dates into Date objects; the schema expects the text.
+  const { data, content, matter: rawFrontmatter } = matter(readFileSync(file, "utf8"));
+  // YAML turns an unquoted date into a Date and silently rolls an impossible
+  // one over (2026-02-30 becomes March 2). Validate the text as written.
   for (const key of ["date", "updated"]) {
-    if (data[key] instanceof Date) data[key] = data[key].toISOString().slice(0, 10);
+    if (data[key] instanceof Date) data[key] = rawScalar(rawFrontmatter, key) ?? data[key].toISOString();
   }
 
   const parsed = blogFrontmatterSchema.safeParse(data);

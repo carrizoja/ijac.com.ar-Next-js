@@ -12,6 +12,10 @@ type BlogPostPageProps = {
 
 export const dynamicParams = false;
 
+/** The layout's default share image, used when a post has no cover. */
+const SITE_SHARE_IMAGE =
+  "https://res.cloudinary.com/dovghglgj/image/upload/f_auto,q_auto:best,w_1200,h_630/v1755013017/ijac/logo_ijac_pos.png";
+
 export async function generateStaticParams() {
   return getBlogPosts("es").map((post) => ({ slug: post.slug }));
 }
@@ -21,6 +25,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = getBlogPostBySlug(slug, "es");
   const pair = post && getBlogPostPair(post.id);
   if (!post || !pair) return {};
+  const shareImage = post.cover ?? SITE_SHARE_IMAGE;
 
   return {
     title: post.title,
@@ -34,7 +39,14 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       siteName: "iJac IT Solutions",
       publishedTime: post.date,
       ...(post.updated ? { modifiedTime: post.updated } : {}),
-      ...(post.cover ? { images: [{ url: post.cover, alt: post.coverAlt }] } : {}),
+      images: [{ url: shareImage, alt: post.cover ? post.coverAlt : "iJac IT Solutions" }],
+    },
+    // Set explicitly: page metadata replaces the layout's twitter block wholesale.
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      images: [shareImage],
     },
   };
 }
