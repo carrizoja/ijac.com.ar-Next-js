@@ -1,6 +1,11 @@
 export const business = {
   name: "iJac IT Solutions",
   email: "jose.carrizo@ijac.com.ar",
+  /**
+   * Web3Forms access key for the contact form. Public by design: it only routes
+   * submissions to the owner's inbox. While empty, the form is not rendered.
+   */
+  web3formsAccessKey: "",
   phoneDisplay: "+54 11 3086-2409",
   phoneHref: "+541130862409",
   whatsappUrl:

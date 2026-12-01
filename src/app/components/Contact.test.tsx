@@ -1,9 +1,28 @@
 // @vitest-environment jsdom
 
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { business } from "../../data/business";
 import { Contact } from "./Contact";
+
+const accessKey = vi.hoisted(() => ({ value: "" }));
+
+vi.mock("../../data/business", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../../data/business")>();
+  return {
+    ...actual,
+    business: {
+      ...actual.business,
+      get web3formsAccessKey() {
+        return accessKey.value;
+      },
+    },
+  };
+});
+
+afterEach(() => {
+  accessKey.value = "";
+});
 
 describe("Contact", () => {
   it("renders the Spanish heading, intro, card copy, and CTA by default", () => {
@@ -62,5 +81,30 @@ describe("Contact", () => {
       "href",
       "https://maps.google.com/?q=Almagro,Buenos Aires,Argentina",
     );
+  });
+
+  it("renders the contact form between the cards and the CTA when the access key is set", () => {
+    accessKey.value = "test-access-key";
+    render(<Contact />);
+
+    const form = screen.getByRole("form", { name: "Escribinos" });
+    const cta = screen.getByRole("button", { name: "¿Dudas? Mandanos un mail" });
+    const lastCard = screen.getByTitle("Facebook");
+    expect(lastCard.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(form.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("renders the English form on English pages", () => {
+    accessKey.value = "test-access-key";
+    render(<Contact locale="en" />);
+
+    expect(screen.getByRole("form", { name: "Send us a message" })).toBeInTheDocument();
+  });
+
+  it("renders no form while the access key is empty", () => {
+    render(<Contact />);
+
+    expect(screen.queryByRole("form")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Mensaje")).not.toBeInTheDocument();
   });
 });

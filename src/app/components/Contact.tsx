@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { PrimaryButton } from "./ui/PrimaryButton";
+import { ContactForm } from "./ContactForm";
 import { business } from "../../data/business";
 import { contactContent } from "@/i18n/home/contact";
 import type { Locale } from "@/i18n/routing";
@@ -125,6 +126,10 @@ export function Contact({ locale = "es" }: { locale?: Locale }) {
             </a>
           ))}
         </div>
+
+        {business.web3formsAccessKey && (
+          <ContactForm locale={locale} accessKey={business.web3formsAccessKey} />
+        )}
 
         {/* Call to Action */}
         <div className="text-center mt-16">

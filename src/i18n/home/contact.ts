@@ -12,6 +12,22 @@ export interface ContactContent {
   intro: string;
   cards: Record<ContactCardKey, ContactCardCopy>;
   cta: string;
+  form: ContactFormCopy;
+}
+
+export interface ContactFormCopy {
+  heading: string;
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  submit: string;
+  sending: string;
+  success: string;
+  error: string;
+  errorFallback: string;
+  /** Email subject; tells the owner which locale the visitor wrote from. */
+  subject: string;
 }
 
 export const contactContent: Record<Locale, ContactContent> = {
@@ -26,6 +42,19 @@ export const contactContent: Record<Locale, ContactContent> = {
       facebook: { title: "Facebook", subInfo: "Seguinos en Facebook" },
     },
     cta: "¿Dudas? Mandanos un mail",
+    form: {
+      heading: "Escribinos",
+      name: "Nombre",
+      email: "Email",
+      phone: "Teléfono (opcional)",
+      message: "Mensaje",
+      submit: "Enviar mensaje",
+      sending: "Enviando…",
+      success: "¡Gracias! Recibimos tu mensaje y te responderemos a la brevedad.",
+      error: "No pudimos enviar tu mensaje.",
+      errorFallback: "Probá de nuevo o escribinos por",
+      subject: "Nuevo contacto desde ijac.com.ar (ES)",
+    },
   },
   en: {
     heading: "Contact Us",
@@ -38,5 +67,18 @@ export const contactContent: Record<Locale, ContactContent> = {
       facebook: { title: "Facebook", subInfo: "Follow us on Facebook" },
     },
     cta: "Questions? Send us an email",
+    form: {
+      heading: "Send us a message",
+      name: "Name",
+      email: "Email",
+      phone: "Phone (optional)",
+      message: "Message",
+      submit: "Send message",
+      sending: "Sending…",
+      success: "Thank you! We received your message and will reply shortly.",
+      error: "We couldn't send your message.",
+      errorFallback: "Please try again or reach us via",
+      subject: "Nuevo contacto desde ijac.com.ar (EN)",
+    },
   },
 };
