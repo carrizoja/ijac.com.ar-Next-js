@@ -98,6 +98,17 @@ Dark is the default; light is an opt-in remembered per visitor. Design rationale
 
 `@/*` → `./src/*` (see `tsconfig.json`). Most existing imports use relative paths within `src/app/`; prefer matching the surrounding file's style.
 
+### Blog
+
+Posts live in `content/blog/<post-id>/es.md` and `en.md` (design: `docs/superpowers/specs/2026-12-01-blog-design.md`). Every post exists in both languages. `src/lib/blog/` reads them at build time and validates the frontmatter with zod; any invalid or half-translated post fails `npm run build`.
+
+- Frontmatter: `title`, `description`, `slug` (per language, lowercase-hyphenated), `date` (`YYYY-MM-DD`), optional `updated`, `type` (`case-study` or `guide`), `service` (a canonical Spanish slug from `src/data/services.js`), optional `neighborhood`, optional `cover` (Cloudinary URL) with `coverAlt`. `date`, `type` and `service` must match between the two files.
+- Routes: `/blog/`, `/blog/<slug-es>/`, `/en/blog/`, `/en/blog/<slug-en>/`. The sitemap, the "Blog" nav item and each service page's "Related articles" are derived from the posts; adding a post never touches code.
+- The build needs at least one post: with none, Next's static export rejects the empty `[slug]` routes.
+- Raw HTML in a post body is dropped, not rendered.
+- Content rules: every fact comes from the owner; no invented prices or results; clients stay anonymous ("a law firm in Almagro") unless the owner says they agreed to be named; the Spanish and English versions say the same thing.
+- The language toggle switches through each page's `hreflang` alternates, so translated slugs (blog posts, service details) toggle to their counterpart.
+
 ### SEO surface
 
 Three coordinated pieces — keep them in sync when business info changes:
