@@ -66,4 +66,32 @@ describe("Testimonials", () => {
     expect(screen.getAllByLabelText("5 out of 5 stars").length).toBeGreaterThan(0);
     expect(screen.queryByText(/Reseña de/)).not.toBeInTheDocument();
   });
+
+  it("shows each review's month and year in Spanish, as a machine-readable date", () => {
+    const { container } = render(<Testimonials />);
+
+    const dates = [...container.querySelectorAll("time")].map((t) => [
+      t.getAttribute("dateTime"),
+      t.textContent,
+    ]);
+    expect(dates).toEqual([
+      ["2026-08", "agosto de 2026"],
+      ["2026-07", "julio de 2026"],
+      ["2026-03", "marzo de 2026"],
+      ["2026-01", "enero de 2026"],
+    ]);
+    expect(container.textContent).not.toMatch(/weeks? ago|semanas?/);
+  });
+
+  it("shows each review's month and year in English", () => {
+    const { container } = render(<Testimonials locale="en" />);
+
+    expect([...container.querySelectorAll("time")].map((t) => t.textContent)).toEqual([
+      "August 2026",
+      "July 2026",
+      "March 2026",
+      "January 2026",
+    ]);
+    expect(container.textContent).not.toMatch(/weeks? ago/);
+  });
 });
