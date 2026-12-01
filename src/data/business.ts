@@ -6,6 +6,11 @@ export const business = {
    * submissions to the owner's inbox. While empty, the form is not rendered.
    */
   web3formsAccessKey: "d296c93e-edca-431d-923d-b6ed600527fb",
+  /**
+   * Google Calendar appointment schedule for remote support (a
+   * calendar.app.google link). While empty, the booking link is not rendered.
+   */
+  remoteSupportBookingUrl: "https://calendar.app.google/k7YMN2GZ4EWV2WsdA",
   phoneDisplay: "+54 11 3086-2409",
   phoneHref: "+541130862409",
   whatsappUrl:
