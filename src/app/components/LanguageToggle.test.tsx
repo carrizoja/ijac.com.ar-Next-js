@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { act, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const navigation = vi.hoisted(() => ({ pathname: "/" }));
 
@@ -89,5 +89,89 @@ describe("LanguageToggle", () => {
       "href",
       "/?campaign=spring#top",
     );
+  });
+
+  describe("with the page's hreflang alternates", () => {
+    function setAlternates(alternates: Record<string, string>) {
+      document.head.querySelectorAll('link[rel="alternate"]').forEach((link) => link.remove());
+      for (const [lang, href] of Object.entries(alternates)) {
+        const link = document.createElement("link");
+        link.rel = "alternate";
+        link.hreflang = lang;
+        link.href = href;
+        document.head.appendChild(link);
+      }
+    }
+
+    const postAlternates = {
+      es: "https://ijac.com.ar/blog/wifi-oficina-caballito/",
+      en: "https://ijac.com.ar/en/blog/office-wifi-caballito/",
+      "x-default": "https://ijac.com.ar/blog/wifi-oficina-caballito/",
+    };
+
+    afterEach(() => setAlternates({}));
+
+    it("uses the page's English alternate when one exists", () => {
+      setAlternates(postAlternates);
+      navigation.pathname = "/blog/wifi-oficina-caballito/";
+      window.history.replaceState({}, "", "/blog/wifi-oficina-caballito/?a=1#b");
+      render(<LanguageToggle />);
+
+      expect(screen.getByRole("link", { name: "Ver esta página en inglés" })).toHaveAttribute(
+        "href",
+        "/en/blog/office-wifi-caballito/?a=1#b",
+      );
+    });
+
+    it("uses the Spanish alternate on an English page", () => {
+      setAlternates(postAlternates);
+      navigation.pathname = "/en/blog/office-wifi-caballito/";
+      window.history.replaceState({}, "", "/en/blog/office-wifi-caballito/");
+      render(<LanguageToggle />);
+
+      expect(screen.getByRole("link", { name: "View this page in Spanish" })).toHaveAttribute(
+        "href",
+        "/blog/wifi-oficina-caballito/",
+      );
+    });
+
+    it("falls back to the routing helper without alternates", () => {
+      navigation.pathname = "/contact/";
+      window.history.replaceState({}, "", "/contact/");
+      render(<LanguageToggle />);
+
+      expect(screen.getByRole("link", { name: "Ver esta página en inglés" })).toHaveAttribute(
+        "href",
+        "/en/contact/",
+      );
+    });
+
+    it("ignores alternates left over from the previous page", () => {
+      setAlternates(postAlternates);
+      navigation.pathname = "/contact/";
+      window.history.replaceState({}, "", "/contact/");
+      render(<LanguageToggle />);
+
+      expect(screen.getByRole("link", { name: "Ver esta página en inglés" })).toHaveAttribute(
+        "href",
+        "/en/contact/",
+      );
+    });
+
+    it("picks up alternates added to the head after it rendered", async () => {
+      navigation.pathname = "/blog/wifi-oficina-caballito/";
+      window.history.replaceState({}, "", "/blog/wifi-oficina-caballito/");
+      render(<LanguageToggle />);
+
+      await act(async () => {
+        setAlternates(postAlternates);
+        await Promise.resolve();
+      });
+
+      expect(screen.getByRole("link", { name: "Ver esta página en inglés" })).toHaveAttribute(
+        "href",
+        "/en/blog/office-wifi-caballito/",
+      );
+    });
   });
 });

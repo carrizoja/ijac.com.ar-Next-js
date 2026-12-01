@@ -21,11 +21,44 @@ const labels = {
 function subscribeToUrlChange(onChange: () => void) {
   window.addEventListener("popstate", onChange);
   window.addEventListener("hashchange", onChange);
+  // Metadata (and with it the hreflang alternates) can land in <head> after a
+  // client-side navigation has already re-rendered the toggle.
+  const headObserver = new MutationObserver(onChange);
+  headObserver.observe(document.head, { childList: true, subtree: true, attributes: true });
 
   return () => {
     window.removeEventListener("popstate", onChange);
     window.removeEventListener("hashchange", onChange);
+    headObserver.disconnect();
   };
+}
+
+/** Path of the page's `<link rel="alternate" hreflang>` for a locale, or "". */
+function getAlternatePath(locale: Locale): string {
+  const link = document.head.querySelector<HTMLLinkElement>(
+    `link[rel="alternate"][hreflang="${locale}"]`,
+  );
+  if (!link?.href) return "";
+
+  try {
+    return new URL(link.href).pathname;
+  } catch {
+    return "";
+  }
+}
+
+const SEPARATOR = "\n";
+
+/**
+ * Snapshot of everything the links depend on, as one string so React can
+ * compare it: the current URL and the es/en alternate paths of the page.
+ */
+function getClientSnapshot() {
+  return [getBrowserUrl(), getAlternatePath("es"), getAlternatePath("en")].join(SEPARATOR);
+}
+
+function withoutTrailingSlash(pathname: string) {
+  return pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
 }
 
 function getBrowserUrl() {
@@ -38,20 +71,35 @@ interface LanguageToggleProps {
 
 export function LanguageToggle({ onNavigate }: LanguageToggleProps) {
   const pathname = usePathname();
-  const currentUrl = useSyncExternalStore(
+  const snapshot = useSyncExternalStore(
     subscribeToUrlChange,
-    getBrowserUrl,
-    () => pathname,
+    getClientSnapshot,
+    () => [pathname, "", ""].join(SEPARATOR),
   );
+  const [currentUrl, esAlternate, enAlternate] = snapshot.split(SEPARATOR);
+  const alternates: Record<Locale, string> = { es: esAlternate, en: enAlternate };
   const currentLocale = getLocaleFromPath(pathname);
   const copy = labels[currentLocale];
+
+  const currentPath = currentUrl.replace(/[?#].*$/, "");
+  const urlSuffix = currentUrl.slice(currentPath.length);
+  // Alternates describe this page only when the one for the current language
+  // points here; otherwise they are left over from the previous page.
+  const alternatesMatchPage =
+    alternates[currentLocale] !== "" &&
+    withoutTrailingSlash(alternates[currentLocale]) === withoutTrailingSlash(currentPath);
+
+  const hrefFor = (locale: Locale) =>
+    alternatesMatchPage && alternates[locale]
+      ? `${alternates[locale]}${urlSuffix}`
+      : getLocaleHref(currentUrl, locale);
 
   const link = (locale: Locale, text: string, accessibleName: string) => {
     const isCurrent = locale === currentLocale;
 
     return (
       <a
-        href={getLocaleHref(currentUrl, locale)}
+        href={hrefFor(locale)}
         hrefLang={locale}
         lang={locale}
         aria-label={accessibleName}
