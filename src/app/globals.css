@@ -148,3 +148,50 @@
     font-family: var(--font-inter), sans-serif;
   }
 }
+
+/* Blog post body: styles the HTML rendered from Markdown (no typography plugin). */
+@layer components {
+  .blog-body {
+    @apply text-lg leading-8 text-neutral-800 dark:text-neutral-200;
+  }
+
+  .blog-body > * + * {
+    @apply mt-6;
+  }
+
+  .blog-body h2 {
+    @apply mt-12 font-heading text-3xl font-bold text-neutral-900 dark:text-white;
+  }
+
+  .blog-body h3 {
+    @apply mt-8 font-heading text-2xl font-semibold text-neutral-900 dark:text-white;
+  }
+
+  .blog-body ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+
+  .blog-body ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+
+  .blog-body a {
+    @apply font-medium text-green-700 underline underline-offset-4 hover:text-green-900 dark:text-green-300 dark:hover:text-green-200;
+  }
+
+  .blog-body strong {
+    @apply font-semibold text-neutral-900 dark:text-white;
+  }
+
+  .blog-body blockquote {
+    @apply border-l-4 border-green-600 pl-4 italic text-neutral-700 dark:border-green-400 dark:text-neutral-300;
+  }
+
+  .blog-body img {
+    @apply h-auto w-full rounded-2xl border border-neutral-200 dark:border-white/10;
+  }
+
+  .blog-body code {
+    @apply rounded bg-neutral-100 px-1.5 py-0.5 text-base dark:bg-neutral-800;
+  }
+}
