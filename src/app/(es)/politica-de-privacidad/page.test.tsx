@@ -70,3 +70,15 @@ describe("privacy policy cookie section", () => {
     ]);
   });
 });
+
+describe("privacy policy contact form processor", () => {
+  it("names Web3Forms as the processor of contact form submissions", () => {
+    render(<PoliticaDePrivacidad />);
+    const heading = screen.getByRole("heading", { level: 2, name: /Información que Recopilamos/ });
+    const text = (heading.closest("section") as HTMLElement).textContent ?? "";
+
+    expect(text).toContain(
+      "Los mensajes enviados desde el formulario de contacto se procesan a través de Web3Forms, un servicio externo que los entrega por correo electrónico a iJac IT Solutions.",
+    );
+  });
+});

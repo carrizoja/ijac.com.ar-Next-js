@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "../../components/Breadcrumbs";
 import { FAQ } from "../../components/FAQ";
+import { ContactForm } from '../../components/ContactForm'
 import { PrimaryButton } from "../../components/ui/PrimaryButton";
 import { business } from "../../../data/business";
 import { businessHoursDisplayEn } from "@/i18n/faq";
@@ -91,6 +92,13 @@ export default function EnglishContactPage() {
               </div>
             </div>
           </div>
+
+          {business.web3formsAccessKey && (
+            // Contact surfaces stay dark in both themes; the form's glass styling needs a dark ground.
+            <div data-contact-form-panel className="dark mt-8 w-full max-w-2xl rounded-2xl bg-gradient-to-br from-gray-900 via-slate-900 to-black">
+              <ContactForm locale="en" accessKey={business.web3formsAccessKey} className="mt-0" />
+            </div>
+          )}
         </div>
       </div>
     </>

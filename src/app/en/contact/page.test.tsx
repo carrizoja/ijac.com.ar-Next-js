@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { business } from "@/data/business";
 import { getWhatsAppUrl } from "@/i18n/whatsapp";
@@ -84,5 +84,42 @@ describe("English contact page", () => {
 
     const whatsappLink = screen.getByRole("link", { name: "WhatsApp" });
     expect(whatsappLink).toHaveAttribute("href", getWhatsAppUrl("en"));
+  });
+});
+
+const contactFormKey = vi.hoisted(() => ({ value: "" }));
+
+vi.mock("@/data/business", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/data/business")>();
+  return {
+    ...actual,
+    business: {
+      ...actual.business,
+      get web3formsAccessKey() {
+        return contactFormKey.value;
+      },
+    },
+  };
+});
+
+describe("contact page form", () => {
+  afterEach(() => {
+    contactFormKey.value = "";
+  });
+
+  it("renders the contact form on a dark panel after the business hours when the access key is set", () => {
+    contactFormKey.value = "test-access-key";
+    render(<EnglishContactPage />);
+
+    const form = screen.getByRole("form", { name: "Send us a message" });
+    const hours = screen.getByRole("heading", { level: 2, name: "Business Hours" });
+    expect(hours.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(form.closest("[data-contact-form-panel]")).toHaveClass("dark");
+  });
+
+  it("renders no form while the access key is empty", () => {
+    render(<EnglishContactPage />);
+
+    expect(screen.queryByRole("form")).not.toBeInTheDocument();
   });
 });
