@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { getSeoAlternates } from '@/i18n/seo';
+import { formatLegalDate, legalLastUpdated } from '@/i18n/legal';
 import { BackButton } from '../../components/BackButton';
 import { CONSENT_ACCEPTED, CONSENT_REJECTED, CONSENT_STORAGE_KEY } from '../../lib/consent';
 import { footerContent } from '@/i18n/chrome/footer';
@@ -33,7 +34,7 @@ export default function EnglishPrivacyPolicy() {
 
           <div className="prose prose-gray dark:prose-invert max-w-none">
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
-              <strong>Last updated:</strong> {new Date().toLocaleDateString('en-US')}
+              <strong>Last updated:</strong> {formatLegalDate(legalLastUpdated.privacy, 'en')}
             </p>
 
             <section className="mb-8">
@@ -247,7 +248,7 @@ export default function EnglishPrivacyPolicy() {
           <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-600">
             <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                © 2025 iJAC IT Solutions. All rights reserved.
+                © {new Date().getFullYear()} iJAC IT Solutions. All rights reserved.
               </p>
               <BackButton locale="en" />
             </div>
