@@ -29,7 +29,8 @@ interface Testimonial {
   name: string;
   comment: string;
   rating: number;
-  reviewDate: string;
+  /** Review month, YYYY-MM. */
+  reviewedAt: string;
   avatarInitials: string;
   image_avatar?: string;
   source: string;
@@ -117,9 +118,9 @@ const TestimonialsSection = ({ locale = "es" }: { locale?: Locale }) => {
                   <cite className="not-italic font-semibold text-white text-base">
                     {testimonial.name}
                   </cite>
-                  <p className="text-gray-400 text-sm">
-                    {testimonial.reviewDate}
-                  </p>
+                  <time dateTime={testimonial.reviewedAt} className="text-gray-400 text-sm">
+                    {content.reviewDate(testimonial.reviewedAt)}
+                  </time>
                   <p className="mt-2 text-blue-400 text-sm font-semibold">
                     {content.sourceLabel(testimonial.source)}
                     <span aria-hidden="true"> ↗</span>
