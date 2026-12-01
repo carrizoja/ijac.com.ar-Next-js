@@ -33,13 +33,24 @@ describe("LanguageToggle", () => {
   });
 
   it("falls back to the available English landing page from an untranslated route", () => {
-    navigation.pathname = "/politica-de-privacidad";
-    window.history.replaceState({}, "", "/politica-de-privacidad?from=nav#email");
+    navigation.pathname = "/pagina-solo-en-espanol";
+    window.history.replaceState({}, "", "/pagina-solo-en-espanol?from=nav#email");
     render(<LanguageToggle />);
 
     expect(screen.getByRole("link", { name: "Ver esta página en inglés" })).toHaveAttribute(
       "href",
       "/en?from=nav#email",
+    );
+  });
+
+  it("links the exported privacy policy URL to its English page", () => {
+    navigation.pathname = "/politica-de-privacidad/";
+    window.history.replaceState({}, "", "/politica-de-privacidad/");
+    render(<LanguageToggle />);
+
+    expect(screen.getByRole("link", { name: "Ver esta página en inglés" })).toHaveAttribute(
+      "href",
+      "/en/privacy-policy/",
     );
   });
 
