@@ -16,4 +16,4 @@ Strict TDD: write the test first and watch it fail before implementing.
 ## 3. Verification
 
 - [x] 3.1 Run `npm test`, `npx tsc --noEmit`, `npm run lint`, `npm run build`. Verify: all clean.
-- [ ] 3.2 Set the real access key (provided by the site owner) before deploying, and send one live test submission. Verify: email received.
+- [x] 3.2 Set the real access key (provided by the site owner) before deploying, and send one live test submission. Verify: email received.
