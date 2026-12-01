@@ -5,7 +5,7 @@ export const business = {
    * Web3Forms access key for the contact form. Public by design: it only routes
    * submissions to the owner's inbox. While empty, the form is not rendered.
    */
-  web3formsAccessKey: "",
+  web3formsAccessKey: "d296c93e-edca-431d-923d-b6ed600527fb",
   phoneDisplay: "+54 11 3086-2409",
   phoneHref: "+541130862409",
   whatsappUrl:
