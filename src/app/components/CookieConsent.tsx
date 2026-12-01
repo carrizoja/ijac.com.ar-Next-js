@@ -10,7 +10,7 @@ import {
   CONSENT_WITHDRAW_EVENT,
   type ConsentChoice,
 } from '../lib/consent';
-import { getLocaleFromPath } from '@/i18n/routing';
+import { getLocaleFromPath, localizePath } from '@/i18n/routing';
 import { cookieConsentContent } from '@/i18n/chrome/cookie-consent';
 
 /**
@@ -34,6 +34,10 @@ function forgetStoredChoice() {
   }
 }
 
+const TERMS_PAGE = '/terminos-y-condiciones';
+const PRIVACY_PAGE = '/politica-de-privacidad';
+const LEGAL_PAGES = new Set([TERMS_PAGE, PRIVACY_PAGE]);
+
 export function CookieConsent() {
   const [showBanner, setShowBanner] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -41,12 +45,13 @@ export function CookieConsent() {
   // suppression; a first visit there still shows nothing.
   const [requested, setRequested] = useState(false);
   const pathname = usePathname();
-  const copy = cookieConsentContent[getLocaleFromPath(pathname)];
+  const locale = getLocaleFromPath(pathname);
+  const copy = cookieConsentContent[locale];
 
   // Derived during render rather than pushed into state by an effect,
   // so navigating to a legal page hides the banner without a state update.
-  const isLegalPage = pathname === '/terminos-y-condiciones' ||
-                      pathname === '/politica-de-privacidad';
+  // Compared by Spanish path, so the English legal pages count too.
+  const isLegalPage = LEGAL_PAGES.has(localizePath(pathname, 'es').replace(/(.)\/$/, '$1'));
   const isSuppressed = isLegalPage && !requested;
 
   useEffect(() => {
@@ -165,7 +170,7 @@ export function CookieConsent() {
                     <p className="text-gray-600 dark:text-gray-300 text-sm md:text-base leading-relaxed">
                       {copy.bodyIntro}{' '}
                       <a 
-                        href="/terminos-y-condiciones" 
+                        href={localizePath(TERMS_PAGE, locale)} 
                         title={copy.termsTitle}
                         className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 underline font-medium"
                         target="_blank"
@@ -175,7 +180,7 @@ export function CookieConsent() {
                       </a>{' '}
                       {copy.bodyJoin}{' '}
                       <a 
-                        href="/politica-de-privacidad" 
+                        href={localizePath(PRIVACY_PAGE, locale)} 
                         title={copy.privacyTitle}
                         className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 underline font-medium"
                         target="_blank"

@@ -55,9 +55,8 @@ describe("locale routing", () => {
   });
 
   it("falls back to the available English landing page for an unregistered path", () => {
-    expect(getLocaleHref("/politica-de-privacidad?from=nav#email", "en")).toBe(
-      "/en?from=nav#email",
-    );
+    expect(getLocaleHref("/nosotros-viejo?from=nav#email", "en")).toBe("/en?from=nav#email");
+    expect(getLocaleHref("/nosotros-viejo/", "en")).toBe("/en");
   });
 
   it("returns to the matching Spanish path from an English path", () => {
@@ -140,5 +139,45 @@ describe("getNavHref", () => {
 
   it("links to the translated English contact page now that it is registered", () => {
     expect(getNavHref("contact", "/contact", "en")).toBe("/en/contact");
+  });
+});
+
+describe("legal page pairs", () => {
+  it.each([
+    ["/politica-de-privacidad", "en", "/en/privacy-policy"],
+    ["/politica-de-privacidad/", "en", "/en/privacy-policy/"],
+    ["/terminos-y-condiciones?x=1#y", "en", "/en/terms-and-conditions?x=1#y"],
+    ["/en/privacy-policy", "es", "/politica-de-privacidad"],
+    ["/en/terms-and-conditions/", "es", "/terminos-y-condiciones/"],
+    ["/en/privacy-policy/", "en", "/en/privacy-policy/"],
+    ["/politica-de-privacidad", "es", "/politica-de-privacidad"],
+  ] as const)("localizes %s to %s as %s", (path, locale, expected) => {
+    expect(localizePath(path, locale)).toBe(expected);
+  });
+
+  it.each([
+    ["/politica-de-privacidad/", "en", "/en/privacy-policy/"],
+    ["/terminos-y-condiciones/", "en", "/en/terms-and-conditions/"],
+    ["/en/privacy-policy/", "es", "/politica-de-privacidad/"],
+    ["/en/terms-and-conditions/?a=1", "es", "/terminos-y-condiciones/?a=1"],
+    ["/en/privacy-policy/", "en", "/en/privacy-policy/"],
+  ] as const)("toggles %s to %s as %s", (path, locale, expected) => {
+    expect(getLocaleHref(path, locale)).toBe(expected);
+  });
+
+  it("leaves stripLocalePrefix untranslated, so legacy redirects keep their input", () => {
+    expect(stripLocalePrefix("/en/privacy-policy/")).toBe("/privacy-policy/");
+  });
+});
+
+describe("trailing-slash toggle", () => {
+  it.each([
+    ["/contact/", "en", "/en/contact/"],
+    ["/services/", "en", "/en/services/"],
+    ["/en/contact/", "es", "/contact/"],
+    ["/", "en", "/en"],
+    ["/en/", "es", "/"],
+  ] as const)("toggles %s to %s as %s", (path, locale, expected) => {
+    expect(getLocaleHref(path, locale)).toBe(expected);
   });
 });

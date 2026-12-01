@@ -73,17 +73,28 @@ describe("cookie consent banner", () => {
     expect(screen.getByRole("button", { name: "Aceptar Cookies" })).not.toBeNull();
   });
 
-  it("shows English copy on English pages and keeps the Spanish legal links", () => {
+  it("links to the Spanish legal pages on Spanish pages", () => {
+    showBanner();
+
+    expect(screen.getByRole("link", { name: "Términos y Condiciones" }).getAttribute("href")).toBe(
+      "/terminos-y-condiciones",
+    );
+    expect(screen.getByRole("link", { name: "Política de Privacidad" }).getAttribute("href")).toBe(
+      "/politica-de-privacidad",
+    );
+  });
+
+  it("shows English copy and English legal links on English pages", () => {
     pathnameRef.current = "/en/";
     showBanner();
 
     expect(screen.getByRole("heading", { name: "🍪 Use of Cookies" })).not.toBeNull();
     expect(screen.queryByText(/Uso de Cookies/)).toBeNull();
     expect(screen.getByRole("link", { name: "Terms and Conditions" }).getAttribute("href")).toBe(
-      "/terminos-y-condiciones",
+      "/en/terms-and-conditions",
     );
     expect(screen.getByRole("link", { name: "Privacy Policy" }).getAttribute("href")).toBe(
-      "/politica-de-privacidad",
+      "/en/privacy-policy",
     );
     expect(screen.getByRole("button", { name: "Reject" })).not.toBeNull();
     expect(screen.getByRole("button", { name: "Accept Cookies" })).not.toBeNull();
@@ -136,6 +147,18 @@ describe("cookie consent banner", () => {
     });
 
     expect(banner()).toBeNull();
+  });
+
+  it.each([
+    "/politica-de-privacidad",
+    "/terminos-y-condiciones/",
+    "/en/privacy-policy",
+    "/en/terms-and-conditions/",
+  ])("stays hidden on the legal page %s", (path) => {
+    pathnameRef.current = path;
+    showBanner();
+
+    expect(screen.queryByRole("button", { name: /Rechazar|Reject/ })).toBeNull();
   });
 
   it("stays hidden on a legal page", () => {

@@ -5,7 +5,38 @@ export const locales = ["es", "en"] as const;
 export type Locale = (typeof locales)[number];
 
 const ENGLISH_PREFIX = /^\/en(?=\/|$)/;
-export const availableEnglishPaths = new Set(["/", "/services", "/contact"]);
+/**
+ * Spanish page paths whose English page uses a translated slug. Every other
+ * English page is the Spanish path under /en.
+ */
+const englishPagePaths: Record<string, string> = {
+  "/politica-de-privacidad": "/privacy-policy",
+  "/terminos-y-condiciones": "/terms-and-conditions",
+};
+
+const spanishPagePaths: Record<string, string> = Object.fromEntries(
+  Object.entries(englishPagePaths).map(([es, en]) => [en, es]),
+);
+
+export const availableEnglishPaths = new Set([
+  "/",
+  "/services",
+  "/contact",
+  ...Object.keys(englishPagePaths),
+]);
+
+/** Drops one trailing slash, except from the root. */
+function withoutTrailingSlash(pathname: string): string {
+  return pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+}
+
+/** Swaps a page path through a slug map, keeping a trailing slash if present. */
+function translatePagePath(pathname: string, map: Record<string, string>): string {
+  const bare = withoutTrailingSlash(pathname);
+  const translated = map[bare];
+  if (!translated) return pathname;
+  return bare === pathname ? translated : `${translated}/`;
+}
 
 function splitUrl(value: string) {
   const suffixIndex = value.search(/[?#]/);
@@ -29,22 +60,27 @@ export function stripLocalePrefix(value: string): string {
 }
 
 export function localizePath(value: string, locale: Locale): string {
-  const unprefixed = stripLocalePrefix(value);
+  const isEnglish = getLocaleFromPath(value) === "en";
+  const { pathname: unprefixedPath, suffix } = splitUrl(stripLocalePrefix(value));
 
-  if (locale === "es") return unprefixed;
+  if (locale === "es") {
+    const pathname = isEnglish ? translatePagePath(unprefixedPath, spanishPagePaths) : unprefixedPath;
+    return `${pathname}${suffix}`;
+  }
 
-  const { pathname, suffix } = splitUrl(unprefixed);
+  const pathname = isEnglish ? unprefixedPath : translatePagePath(unprefixedPath, englishPagePaths);
   return `${pathname === "/" ? "/en" : `/en${pathname}`}${suffix}`;
 }
 
 export function getLocaleHref(value: string, locale: Locale): string {
   if (locale === "es") return localizePath(value, locale);
 
-  const unprefixed = stripLocalePrefix(value);
-  const { pathname, suffix } = splitUrl(unprefixed);
+  // Look the page up by its Spanish path, without the trailing slash that
+  // every exported URL carries.
+  const { pathname, suffix } = splitUrl(localizePath(value, "es"));
 
-  return availableEnglishPaths.has(pathname)
-    ? localizePath(unprefixed, locale)
+  return availableEnglishPaths.has(withoutTrailingSlash(pathname))
+    ? localizePath(value, locale)
     : `/en${suffix}`;
 }
 

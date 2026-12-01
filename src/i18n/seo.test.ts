@@ -88,8 +88,21 @@ describe("getSeoAlternates", () => {
   });
 
   it("omits the English alternate for a path with no English counterpart", () => {
-    const alternates = getSeoAlternates("/politica-de-privacidad", "es");
-    expect(alternates.canonical).toBe("https://ijac.com.ar/politica-de-privacidad");
+    const alternates = getSeoAlternates("/pagina-solo-en-espanol", "es");
+    expect(alternates.canonical).toBe("https://ijac.com.ar/pagina-solo-en-espanol");
     expect(alternates.languages).toBeUndefined();
+  });
+
+  it.each([
+    ["/politica-de-privacidad", "/en/privacy-policy"],
+    ["/terminos-y-condiciones", "/en/terms-and-conditions"],
+  ])("pairs the legal page %s with %s", (esPath, enPath) => {
+    const languages = {
+      es: `https://ijac.com.ar${esPath}`,
+      en: `https://ijac.com.ar${enPath}`,
+      "x-default": `https://ijac.com.ar${esPath}`,
+    };
+    expect(getSeoAlternates(esPath, "es")).toEqual({ canonical: `https://ijac.com.ar${esPath}`, languages });
+    expect(getSeoAlternates(esPath, "en")).toEqual({ canonical: `https://ijac.com.ar${enPath}`, languages });
   });
 });

@@ -1,22 +1,26 @@
 'use client'
 
 import Link from 'next/link';
+import { backButtonContent } from '@/i18n/chrome/back-button';
+import { localizePath, type Locale } from '@/i18n/routing';
 
-export function BackButton() {
+export function BackButton({ locale = 'es' }: { locale?: Locale }) {
+  const copy = backButtonContent[locale];
+
   return (
     <div className="flex flex-col sm:flex-row gap-3">
       <Link 
-        href="/"
-        title="Ir al inicio"
+        href={localizePath('/', locale)}
+        title={copy.homeTitle}
         className="px-6 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors duration-200 font-medium text-center"
       >
-        Ir al Inicio
+        {copy.homeLabel}
       </Link>
       <button
         onClick={() => window.history.back()}
         className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200 font-medium"
       >
-        Volver Atrás
+        {copy.backLabel}
       </button>
     </div>
   );
