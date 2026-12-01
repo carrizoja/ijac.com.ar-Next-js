@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { getSeoAlternates } from '@/i18n/seo';
+import { formatLegalDate, legalLastUpdated } from '@/i18n/legal';
 import { BackButton } from '../../components/BackButton';
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default function TerminosYCondiciones() {
           
           <div className="prose prose-gray dark:prose-invert max-w-none">
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
-              <strong>Última actualización:</strong> {new Date().toLocaleDateString('es-AR')}
+              <strong>Última actualización:</strong> {formatLegalDate(legalLastUpdated.terms, 'es')}
             </p>
 
             <section className="mb-8">
@@ -151,7 +152,7 @@ export default function TerminosYCondiciones() {
           <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-600">
             <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                © 2025 iJAC IT Solutions. Todos los derechos reservados.
+                © {new Date().getFullYear()} iJAC IT Solutions. Todos los derechos reservados.
               </p>
               <BackButton />
             </div>
