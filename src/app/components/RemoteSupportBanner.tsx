@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { PrimaryButton } from "./ui/PrimaryButton";
+import { business } from "../../data/business";
 import { remoteSupportContent } from "@/i18n/home/remote-support";
 import type { Locale } from "@/i18n/routing";
 import { getWhatsAppUrl } from "@/i18n/whatsapp";
@@ -43,14 +44,26 @@ export function RemoteSupportBanner({ locale = "es" }: { locale?: Locale }) {
           </p>
           {content.disclaimer ? <p className="mt-3 max-w-2xl text-xs leading-6 text-neutral-500">{content.disclaimer}</p> : null}
 
-          <PrimaryButton
-            text={content.cta}
-            href={getWhatsAppUrl(locale)}
-            target="_blank"
-            rel="noopener noreferrer"
-            colorVariant="cyan"
-            className="mt-8 justify-start"
-          />
+          <div className="mt-8 flex flex-wrap gap-3">
+            <PrimaryButton
+              text={content.cta}
+              href={getWhatsAppUrl(locale)}
+              target="_blank"
+              rel="noopener noreferrer"
+              colorVariant="cyan"
+              className="justify-start"
+            />
+            {business.remoteSupportBookingUrl ? (
+              <PrimaryButton
+                text={content.bookingCta}
+                href={business.remoteSupportBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                colorVariant="blue"
+                className="justify-start"
+              />
+            ) : null}
+          </div>
         </div>
 
         <div aria-hidden="true" className="relative mx-auto w-full max-w-md py-6">
