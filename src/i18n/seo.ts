@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import type { BlogPostPair } from "@/lib/blog";
+
 import {
   availableEnglishPaths,
   getServiceDetailHref,
@@ -64,4 +66,22 @@ export function getSeoAlternates(
   }
 
   return alternates;
+}
+
+/**
+ * Alternates for a blog post page: canonical to the post in `locale`, with
+ * the reciprocal es/en/x-default pair (Spanish as x-default). Every post
+ * exists in both languages, so the pair is always complete.
+ */
+export function getBlogPostAlternates(
+  pair: BlogPostPair,
+  locale: Locale,
+): NonNullable<Metadata["alternates"]> {
+  const esUrl = absoluteUrl(`/blog/${pair.es.slug}`);
+  const enUrl = absoluteUrl(`/en/blog/${pair.en.slug}`);
+
+  return {
+    canonical: locale === "es" ? esUrl : enUrl,
+    languages: { es: esUrl, en: enUrl, "x-default": esUrl },
+  };
 }

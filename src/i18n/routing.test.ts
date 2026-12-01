@@ -181,3 +181,12 @@ describe("trailing-slash toggle", () => {
     expect(getLocaleHref(path, locale)).toBe(expected);
   });
 });
+
+describe("blog listing pair", () => {
+  it.each([
+    ["/blog/", "en", "/en/blog/"],
+    ["/en/blog/", "es", "/blog/"],
+  ] as const)("toggles %s to %s as %s", (path, locale, expected) => {
+    expect(getLocaleHref(path, locale)).toBe(expected);
+  });
+});

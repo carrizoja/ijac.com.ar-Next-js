@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { getSeoAlternates } from "./seo";
+import type { BlogPost, BlogPostPair } from "@/lib/blog";
+import { getBlogPostAlternates, getSeoAlternates } from "./seo";
 
 describe("getSeoAlternates", () => {
   it("builds canonical and reciprocal language alternates for the Spanish home", () => {
@@ -104,5 +105,39 @@ describe("getSeoAlternates", () => {
     };
     expect(getSeoAlternates(esPath, "es")).toEqual({ canonical: `https://ijac.com.ar${esPath}`, languages });
     expect(getSeoAlternates(esPath, "en")).toEqual({ canonical: `https://ijac.com.ar${enPath}`, languages });
+  });
+
+  it.each([
+    ["es", "https://ijac.com.ar/blog"],
+    ["en", "https://ijac.com.ar/en/blog"],
+  ] as const)("pairs the blog listing in %s", (locale, canonical) => {
+    expect(getSeoAlternates("/blog", locale)).toEqual({
+      canonical,
+      languages: {
+        es: "https://ijac.com.ar/blog",
+        en: "https://ijac.com.ar/en/blog",
+        "x-default": "https://ijac.com.ar/blog",
+      },
+    });
+  });
+});
+
+describe("getBlogPostAlternates", () => {
+  const common = { id: "wifi", title: "t", description: "d", date: "2026-12-01", type: "guide" as const, service: "redes-wifi-cableado", html: "" };
+  const es: BlogPost = { ...common, locale: "es", slug: "wifi-oficina-caballito" };
+  const en: BlogPost = { ...common, locale: "en", slug: "office-wifi-caballito" };
+  const pair: BlogPostPair = { id: "wifi", es, en };
+  const languages = {
+    es: "https://ijac.com.ar/blog/wifi-oficina-caballito",
+    en: "https://ijac.com.ar/en/blog/office-wifi-caballito",
+    "x-default": "https://ijac.com.ar/blog/wifi-oficina-caballito",
+  };
+
+  it("is canonical to the Spanish post on the Spanish page", () => {
+    expect(getBlogPostAlternates(pair, "es")).toEqual({ canonical: languages.es, languages });
+  });
+
+  it("is canonical to the English post on the English page", () => {
+    expect(getBlogPostAlternates(pair, "en")).toEqual({ canonical: languages.en, languages });
   });
 });

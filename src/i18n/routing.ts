@@ -22,6 +22,7 @@ export const availableEnglishPaths = new Set([
   "/",
   "/services",
   "/contact",
+  "/blog",
   ...Object.keys(englishPagePaths),
 ]);
 
