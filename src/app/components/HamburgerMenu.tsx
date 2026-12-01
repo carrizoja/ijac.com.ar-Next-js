@@ -17,6 +17,7 @@ import {
 } from "@/i18n/routing";
 import { getContactNavLink, navigationContent } from "@/i18n/chrome/navigation";
 import { footerContent } from "@/i18n/chrome/footer";
+import { blogContent } from "@/i18n/blog";
 
 type MenuItem =
   | { kind: "link"; label: string; href: string; external?: boolean }
@@ -54,6 +55,7 @@ export function HamburgerMenu() {
 
   const menuItems: MenuItem[] = [
     { kind: "link", label: navCopy.servicesLabel, href: getNavHref("services", "/services", locale) },
+    { kind: "link", label: blogContent[locale].navLabel, href: localizePath("/blog", locale) },
     ...(isHomeSectionAvailable("about", locale)
       ? [{ kind: "section" as const, label: navCopy.aboutLabel, section: "about" as const }]
       : []),
