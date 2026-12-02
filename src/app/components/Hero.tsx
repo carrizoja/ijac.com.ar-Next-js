@@ -67,8 +67,7 @@ export function Hero({ locale = "es" }: { locale?: Locale }) {
             ease: [0.16, 1, 0.3, 1],
             delay: 0.1,
           }}
-          className="text-sm px-4 md:text-xl lg:text-2xl font-bold text-neutral-700 dark:text-white max-w-4xl leading-relaxed lg:leading-snug text-center mx-auto overflow-hidden"
-          style={{ fontFamily: "SphereFez, sans-serif" }}
+          className="font-brand text-sm px-4 md:text-xl lg:text-2xl font-bold text-neutral-700 dark:text-white max-w-4xl leading-relaxed lg:leading-snug text-center mx-auto overflow-hidden"
         >
           iJac IT Solutions
         </motion.h2>

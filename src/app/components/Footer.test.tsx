@@ -47,6 +47,14 @@ describe("Footer", () => {
     ).toBeInTheDocument();
   });
 
+  it("sets the brand name in the SphereFez brand font, like the Hero", () => {
+    render(<Footer />);
+
+    const name = screen.getByText("iJac IT Solutions");
+    expect(name).toHaveClass("font-brand");
+    expect(name).not.toHaveClass("font-heading");
+  });
+
   it("renders local NAP information and internal links to all services including PC Gamer", () => {
     render(<Footer />);
 
