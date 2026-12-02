@@ -113,7 +113,7 @@ export function ContactForm({
       <button
         type="submit"
         disabled={sending}
-        className="mt-6 w-full rounded-xl bg-gradient-to-r from-green-500 to-emerald-500 px-8 py-3 font-semibold text-white shadow-lg transition-all hover:from-green-400 hover:to-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="mt-6 w-full rounded-xl bg-gradient-to-r from-green-500 to-emerald-500 px-8 py-3 font-semibold text-neutral-950 shadow-lg transition-all hover:from-green-400 hover:to-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {sending ? copy.sending : copy.submit}
       </button>
