@@ -48,6 +48,21 @@ function resolvePath(canonicalPath: string, locale: Locale): string {
  * for that locale, plus `languages` (es/en/x-default, x-default pointing at
  * the Spanish URL) when — and only when — an English counterpart exists.
  */
+/** The site's link-preview image: the logo on a 1200x630 card. */
+export const SITE_SHARE_IMAGE_URL =
+  "https://res.cloudinary.com/dovghglgj/image/upload/f_auto,q_auto:best,w_1200,h_630/v1755013017/ijac/logo_ijac_pos.png";
+
+/**
+ * Open Graph entry for the share image. A page that sets its own openGraph or twitter block
+ * replaces the layout's wholesale, images included, so it must list this itself.
+ */
+export const siteShareImage = {
+  url: SITE_SHARE_IMAGE_URL,
+  width: 1200,
+  height: 630,
+  alt: "iJac IT Solutions",
+};
+
 export function getSeoAlternates(
   canonicalPath: string,
   locale: Locale,

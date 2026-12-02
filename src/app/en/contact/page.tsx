@@ -5,7 +5,7 @@ import { ContactForm } from '../../components/ContactForm'
 import { PrimaryButton } from "../../components/ui/PrimaryButton";
 import { business } from "../../../data/business";
 import { businessHoursDisplayEn } from "@/i18n/faq";
-import { getSeoAlternates } from "@/i18n/seo";
+import { getSeoAlternates, SITE_SHARE_IMAGE_URL, siteShareImage } from "@/i18n/seo";
 import { getWhatsAppUrl } from "@/i18n/whatsapp";
 
 export const metadata: Metadata = {
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   keywords:
     "contact iJac, IT support Buenos Aires, technical consulting contact, IT services Argentina, business technology support",
   openGraph: {
+    images: [siteShareImage],
     title: "Contact iJac IT Solutions | Expert IT Support",
     description:
       "Get in touch with iJac IT Solutions for professional IT consulting and support services in Buenos Aires.",
@@ -22,6 +23,8 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    card: "summary_large_image",
+    images: [SITE_SHARE_IMAGE_URL],
     title: "Contact iJac IT Solutions | IT Solutions Experts",
     description:
       "Get in touch with iJac IT Solutions for professional IT consulting and support services in Buenos Aires.",

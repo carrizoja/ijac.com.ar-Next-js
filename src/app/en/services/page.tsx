@@ -7,7 +7,7 @@ import { SecondaryButton } from "../../components/ui/SecondaryButton";
 import { getServiceCopyForLocale, getServiceScopeItems } from "@/i18n/services/catalog";
 import { getNavHref } from "@/i18n/routing";
 import { businessPostalAddress } from "@/data/business";
-import { getSeoAlternates } from "@/i18n/seo";
+import { getSeoAlternates, SITE_SHARE_IMAGE_URL, siteShareImage } from "@/i18n/seo";
 import { getServiceSlugs } from "../../../data/services.js";
 
 export const metadata: Metadata = {
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   ],
   alternates: getSeoAlternates("/services", "en"),
   openGraph: {
+    images: [siteShareImage],
     title: "Services | iJac IT Solutions",
     description:
       "Explore iJac IT Solutions' technology services: technical support, web development, cybersecurity, networking, UX/UI, data, and AI.",
@@ -34,6 +35,8 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    card: "summary_large_image",
+    images: [SITE_SHARE_IMAGE_URL],
     title: "Services | iJac IT Solutions",
     description:
       "Discover every iJac IT Solutions service and find the right solution for your business or project.",
