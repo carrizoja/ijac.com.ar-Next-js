@@ -150,6 +150,9 @@
     overflow-x: hidden;
     width: 100%;
   }
+  /* No heading ends on one short word, no paragraph on one lone word, at any width. */
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd, blockquote { text-wrap: pretty; }
 }
 
 /* Font utilities */
