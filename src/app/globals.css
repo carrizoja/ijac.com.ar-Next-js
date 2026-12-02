@@ -195,3 +195,19 @@
     @apply rounded bg-neutral-100 px-1.5 py-0.5 text-base dark:bg-neutral-800;
   }
 }
+
+/* Testimonial carousel dots: Swiper's 8px default is too small to tap. The dots are
+   spaced so each one gets a 32px hit area (WCAG 2.5.8) from its ::after. */
+.testimonials-swiper .swiper-pagination-bullet {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  margin: 0 11px !important;
+}
+
+.testimonials-swiper .swiper-pagination-bullet::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border-radius: 9999px;
+}

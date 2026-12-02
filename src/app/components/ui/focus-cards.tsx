@@ -46,19 +46,22 @@ export const Card = React.memo(
         fill
         className="object-cover absolute inset-0"
       />
-      <div
-        className={cn(
-          "absolute inset-0 bg-black/50 flex items-end py-8 px-4 transition-opacity duration-300",
-          hovered === index ? "opacity-100" : "opacity-0"
-        )}
-      >
-        <div className="text-white">
-          <h3 className="text-xl md:text-2xl font-medium bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-200 mb-2">
-            {card.title}
-          </h3>
-          <h4 className="text-sm md:text-base text-neutral-200 leading-relaxed">
-            {card.desc}
-          </h4>
+      {/* The name is always visible: touch screens have no hover to reveal it. */}
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 pt-16 pb-5 md:pb-7">
+        <h3 className="text-lg md:text-2xl font-medium leading-snug text-white text-balance">
+          {card.title}
+        </h3>
+        <div
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
+            hovered === index ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          )}
+        >
+          <div className="overflow-hidden">
+            <p className="pt-2 text-sm md:text-base text-neutral-200 leading-relaxed">
+              {card.desc}
+            </p>
+          </div>
         </div>
       </div>
     </Link>

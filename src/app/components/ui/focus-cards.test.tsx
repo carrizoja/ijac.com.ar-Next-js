@@ -47,6 +47,20 @@ describe("FocusCards", () => {
     }
   });
 
+  it("shows every service name without hover, so touch screens can read it", () => {
+    render(<FocusCards cards={cards} />);
+
+    for (const card of cards) {
+      const title = screen.getByRole("heading", { level: 3, name: card.title });
+      let node: HTMLElement | null = title;
+      while (node) {
+        expect(node).not.toHaveClass("opacity-0");
+        node = node.parentElement;
+      }
+      expect(title).not.toHaveClass("text-transparent");
+    }
+  });
+
   it("reveals card details when the link receives keyboard focus", () => {
     render(<FocusCards cards={cards} />);
 
