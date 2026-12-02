@@ -196,7 +196,7 @@
   }
 
   .blog-body a {
-    @apply font-medium text-green-700 underline underline-offset-4 hover:text-green-900 dark:text-green-300 dark:hover:text-green-200;
+    @apply font-medium text-brand-link underline underline-offset-4 hover:text-brand-link-hover dark:text-brand-green dark:hover:text-brand-green-hover;
   }
 
   .blog-body strong {
@@ -204,7 +204,7 @@
   }
 
   .blog-body blockquote {
-    @apply border-l-4 border-green-600 pl-4 italic text-neutral-700 dark:border-green-400 dark:text-neutral-300;
+    @apply border-l-4 border-brand-link pl-4 italic text-neutral-700 dark:border-brand-green dark:text-neutral-300;
   }
 
   .blog-body img {

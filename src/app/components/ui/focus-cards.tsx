@@ -35,7 +35,7 @@ export const Card = React.memo(
       onFocus={() => setHovered(index)}
       onBlur={() => setHovered(null)}
       className={cn(
-        "rounded-lg relative bg-gray-100 dark:bg-neutral-900 overflow-hidden h-60 md:h-96 w-full transition-all duration-300 ease-out hover:ring-2 hover:ring-emerald-400/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-400 focus-visible:ring-offset-4 focus-visible:ring-offset-black",
+        "rounded-lg relative bg-gray-100 dark:bg-neutral-900 overflow-hidden h-60 md:h-96 w-full transition-all duration-300 ease-out hover:ring-2 hover:ring-brand-green/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green focus-visible:ring-offset-4 focus-visible:ring-offset-black",
         hovered !== null && hovered !== index && "blur-sm scale-[0.98]"
       )}
     >

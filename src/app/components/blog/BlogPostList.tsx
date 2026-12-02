@@ -15,14 +15,14 @@ export function BlogPostList({ posts, locale }: { posts: BlogPost[]; locale: Loc
         const service = getServiceCopyForLocale(post.service, locale);
         return (
           <li key={post.id}>
-            <article className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition-colors hover:border-green-500/50 dark:border-white/10 dark:bg-neutral-950/80 sm:p-8">
-              <p className="mb-3 inline-flex rounded-full border border-green-600/30 bg-green-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-green-800 dark:border-green-400/30 dark:bg-green-400/10 dark:text-green-300">
+            <article className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition-colors hover:border-brand-green/50 dark:border-white/10 dark:bg-neutral-950/80 sm:p-8">
+              <p className="mb-3 inline-flex rounded-full border border-brand-link/30 bg-brand-green/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-link dark:border-brand-green/30 dark:bg-brand-green/10 dark:text-brand-green">
                 {copy.typeLabel[post.type]}
               </p>
               <h2 className="font-heading text-2xl font-bold text-neutral-900 dark:text-white">
                 <Link
                   href={getBlogPostHref(post.slug, locale)}
-                  className="hover:text-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 dark:hover:text-green-300"
+                  className="hover:text-brand-link-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green dark:hover:text-brand-green-hover"
                 >
                   {post.title}
                 </Link>

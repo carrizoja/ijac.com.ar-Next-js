@@ -105,7 +105,7 @@ export function LanguageToggle({ onNavigate }: LanguageToggleProps) {
         aria-label={accessibleName}
         aria-current={isCurrent ? "page" : undefined}
         onClick={onNavigate}
-        className={`group inline-flex min-h-11 items-center px-1 text-sm font-semibold tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-neutral-900 ${
+        className={`group inline-flex min-h-11 items-center px-1 text-sm font-semibold tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-neutral-900 ${
           isCurrent
             ? "text-gray-900 dark:text-white"
             : "text-gray-600 hover:text-gray-900 dark:text-neutral-400 dark:hover:text-neutral-100"
@@ -117,7 +117,7 @@ export function LanguageToggle({ onNavigate }: LanguageToggleProps) {
           {text}
           <span
             aria-hidden="true"
-            className={`absolute -bottom-1 left-0 h-0.5 w-full origin-center bg-green-500 transition-transform duration-300 ease-out ${
+            className={`absolute -bottom-1 left-0 h-0.5 w-full origin-center bg-brand-green transition-transform duration-300 ease-out ${
               isCurrent ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
             }`}
           />

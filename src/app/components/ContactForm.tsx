@@ -113,13 +113,13 @@ export function ContactForm({
       <button
         type="submit"
         disabled={sending}
-        className="mt-6 w-full rounded-xl bg-brand-green px-8 py-3 font-semibold text-neutral-950 shadow-lg transition-all hover:bg-brand-green-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="mt-6 w-full rounded-xl bg-brand-green px-8 py-3 font-semibold text-neutral-950 shadow-lg transition-all hover:bg-brand-green-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {sending ? copy.sending : copy.submit}
       </button>
 
       {status === "success" && (
-        <p role="status" className="mt-4 text-green-300">
+        <p role="status" className="mt-4 text-brand-green">
           {copy.success}
         </p>
       )}

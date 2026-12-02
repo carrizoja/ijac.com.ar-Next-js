@@ -42,7 +42,7 @@ export function ThemeToggle({ onToggle }: ThemeToggleProps) {
       type="button"
       onClick={apply}
       aria-label={isDark ? copy.toLight : copy.toDark}
-      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-gray-600 transition-colors hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-neutral-400 dark:hover:text-neutral-100 dark:focus-visible:ring-offset-neutral-900"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-gray-600 transition-colors hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-neutral-400 dark:hover:text-neutral-100 dark:focus-visible:ring-offset-neutral-900"
     >
       <svg
         aria-hidden="true"
