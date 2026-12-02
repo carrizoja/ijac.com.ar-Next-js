@@ -75,13 +75,13 @@ export function About({ locale = "es" }: { locale?: Locale }) {
       numericValue: 150,
       suffix: "+",
       label: content.stats.projectsCompleted,
-      color: "text-blue-600"
+      color: "text-blue-600 dark:text-blue-400"
     },
     {
       numericValue: 100,
       suffix: "%",
       label: content.stats.clientSatisfaction,
-      color: "text-purple-600"
+      color: "text-purple-600 dark:text-purple-400"
     }
   ];
 
@@ -144,9 +144,9 @@ export function About({ locale = "es" }: { locale?: Locale }) {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative"
           >
-            <div className="relative z-10 bg-gradient-to-br from-blue-500 to-purple-600 p-8 rounded-2xl text-white">
+            <div className="relative z-10 bg-gradient-to-br from-blue-600 to-purple-600 p-8 rounded-2xl text-white">
               <h3 className="text-2xl font-bold mb-4 font-heading">{content.missionTitle}</h3>
-              <p className="text-blue-100 leading-relaxed mb-6">
+              <p className="text-white leading-relaxed mb-6">
                 {content.missionBody}
               </p>
               <div className="flex items-center space-x-4">
@@ -155,7 +155,7 @@ export function About({ locale = "es" }: { locale?: Locale }) {
                 </div>
                 <div>
                   <p className="font-semibold">{content.innovationTitle}</p>
-                  <p className="text-blue-200 text-sm">{content.innovationSubtitle}</p>
+                  <p className="text-blue-50 text-sm">{content.innovationSubtitle}</p>
                 </div>
               </div>
             </div>

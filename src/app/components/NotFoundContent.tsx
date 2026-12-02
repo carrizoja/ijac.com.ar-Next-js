@@ -45,7 +45,7 @@ export default function NotFound() {
             className="absolute bottom-6 left-6 right-6 flex items-center gap-3"
           >
             <span className="h-px flex-1 bg-gradient-to-r from-cyan-300/70 to-transparent" />
-            <span className="font-mono text-[0.6rem] uppercase tracking-[0.25em] text-neutral-500">
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.25em] text-neutral-400">
               Código 404
             </span>
           </div>
@@ -87,7 +87,7 @@ export default function NotFound() {
                 />
               </svg>
             </Link>
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400">
               ijac.com.ar
             </span>
           </div>

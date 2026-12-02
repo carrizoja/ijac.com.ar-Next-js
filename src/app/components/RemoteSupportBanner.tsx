@@ -42,7 +42,7 @@ export function RemoteSupportBanner({ locale = "es" }: { locale?: Locale }) {
           <p className="mt-3 max-w-2xl text-sm leading-7 text-neutral-400 sm:text-base">
             {content.coordination}
           </p>
-          {content.disclaimer ? <p className="mt-3 max-w-2xl text-xs leading-6 text-neutral-500">{content.disclaimer}</p> : null}
+          {content.disclaimer ? <p className="mt-3 max-w-2xl text-xs leading-6 text-neutral-400">{content.disclaimer}</p> : null}
 
           <div className="mt-8 flex flex-wrap gap-3">
             <PrimaryButton

@@ -64,8 +64,8 @@ export default function ContactPage() {
             <div className="p-6 border rounded-lg">
               <h2 className="text-xl font-semibold mb-4 font-heading">Información de Contacto</h2>
               <div className="space-y-2">
-                 <p><strong>Email:</strong> <a href={`mailto:${business.email}`} title="Enviar correo electrónico a iJAC" className="text-blue-600 hover:text-blue-800">{business.email}</a></p>
-                 <p><strong>Teléfono:</strong> <a href={`tel:${business.phoneHref}`} title="Llamar a iJAC" className="text-blue-600 hover:text-blue-800">{business.phoneDisplay}</a></p>
+                 <p><strong>Email:</strong> <a href={`mailto:${business.email}`} title="Enviar correo electrónico a iJAC" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">{business.email}</a></p>
+                 <p><strong>Teléfono:</strong> <a href={`tel:${business.phoneHref}`} title="Llamar a iJAC" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">{business.phoneDisplay}</a></p>
                 <p><strong>Dirección:</strong> Colombres 195, Almagro, Buenos Aires, Argentina</p>
               </div>
             </div>
