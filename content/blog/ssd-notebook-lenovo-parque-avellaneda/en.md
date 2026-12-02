@@ -6,6 +6,8 @@ date: "2026-12-02"
 type: "case-study"
 service: "soporte-tecnico-pc-mac-apple"
 neighborhood: "Parque Avellaneda"
+cover: "https://res.cloudinary.com/dovghglgj/image/upload/v1796244443/ijac/blog/photo_2026-12-02_17-45-10_p2epy4.jpg"
+coverAlt: "Lenovo laptop opened on an anti-static mat, with the WD Green SATA solid-state drive installed"
 ---
 
 ## The problem
