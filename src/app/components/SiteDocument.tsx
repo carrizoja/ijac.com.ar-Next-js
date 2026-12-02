@@ -6,7 +6,7 @@ import { getSeoAlternates } from "@/i18n/seo";
 import { NavbarIjac } from "./Navbarijac";
 import { HamburgerMenu } from "./HamburgerMenu";
 import Footer from "./Footer";
-import { AIChat } from "./AIChat";
+import { ChatLauncher } from "./ChatLauncher";
 import { PerformanceMonitor } from "./PerformanceMonitor";
 import { CookieConsent } from "./CookieConsent";
 import { MotionPreferences } from "./MotionPreferences";
@@ -174,7 +174,7 @@ export default function SiteDocument({
               <HamburgerMenu />
             </div>
             {children}
-            <AIChat />
+            <ChatLauncher />
             <Footer />
           </div>
           <CookieConsent />

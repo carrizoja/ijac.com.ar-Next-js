@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import type { ConversationContext } from "./chat/chatEngine";
 import { emitChatTelemetry } from "./chat/chatTelemetry";
+import { chatIconPath, chatLauncherClassName } from "./chat/launcher";
 import { createChatApiClient, type ChatApiClient } from "./chat/chatApi";
 import { resolveChatTurn, type ChatSourceLink } from "./chat/hybridChat";
 import { business } from "../../data/business";
@@ -32,6 +33,8 @@ const configuredClient: ChatApiClient | null =
 interface AIChatProps {
   /** Injection seam for tests; production uses the env-configured client. */
   chatClient?: ChatApiClient | null;
+  /** Set by ChatLauncher, which loads this widget on the first click and wants it open. */
+  initialOpen?: boolean;
 }
 
 const focusableSelector = [
@@ -43,12 +46,12 @@ const focusableSelector = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(",");
 
-export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
+export function AIChat({ chatClient = configuredClient, initialOpen = false }: AIChatProps = {}) {
   const pathname = usePathname();
   const locale = getLocaleFromPath(pathname);
   const content = chatWidgetContent[locale];
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(initialOpen);
   const [messages, setMessages] = useState<Message[]>(() => [
     {
       id: "message-1",
@@ -101,6 +104,11 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isTyping]);
+
+  useEffect(() => {
+    // Opened by ChatLauncher's click, which openChat() never saw.
+    if (initialOpen) emitChatTelemetry({ event: "opened" });
+  }, [initialOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -252,7 +260,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
         ref={triggerRef}
         type="button"
         onClick={isOpen ? closeChat : openChat}
-        className="fixed bottom-4 right-4 z-[1000] flex h-12 w-12 items-center justify-center rounded-full bg-brand-purple shadow-lg transition-all duration-300 hover:bg-brand-purple-hover hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-purple-light focus-visible:ring-offset-2 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
+        className={chatLauncherClassName}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label={isOpen ? content.closeLabel : content.openLabel}
@@ -285,7 +293,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
               viewBox="-1.6 -1.6 19.2 19.2"
               fill="currentColor"
             >
-              <path fillRule="evenodd" clipRule="evenodd" d="M8.48 4h4l.5.5v2.03h.52l.5.5V8l-.5.5h-.52v3l-.5.5H9.36l-2.5 2.76L6 14.4V12H3.5l-.5-.64V8.5h-.5L2 8v-.97l.5-.5H3V4.36L3.53 4h4V2.86A1 1 0 0 1 7 2a1 1 0 0 1 2 0 1 1 0 0 1-.52.83V4zM12 8V5H4v5.86l2.5.14H7v2.19l1.8-2.04.35-.15H12V8zm-2.12.51a2.71 2.71 0 0 1-1.37.74v-.01a2.71 2.71 0 0 1-2.42-.74l-.7.71c.34.34.745.608 1.19.79.45.188.932.286 1.42.29a3.7 3.7 0 0 0 2.58-1.07l-.7-.71zM6.49 6.5h-1v1h1v-1zm3 0h1v1h-1v-1z" />
+              <path fillRule="evenodd" clipRule="evenodd" d={chatIconPath} />
             </motion.svg>
           )}
         </AnimatePresence>
