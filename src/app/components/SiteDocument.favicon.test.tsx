@@ -4,7 +4,7 @@ import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next/font/google", () => ({
-  Inter: () => ({ variable: "--font-inter" }),
+  IBM_Plex_Sans: () => ({ variable: "--font-plex-sans" }),
   Space_Grotesk: () => ({ variable: "--font-space-grotesk" }),
 }));
 

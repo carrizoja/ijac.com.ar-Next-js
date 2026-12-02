@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import type { Locale } from "@/i18n/routing";
 import { getSeoAlternates } from "@/i18n/seo";
@@ -14,8 +14,10 @@ import { ClientRedirect } from "./ClientRedirect";
 import { themeBootstrapScript } from "../lib/theme";
 import { consentBootstrapScript } from "../lib/consent";
 
-const inter = Inter({
-  variable: "--font-inter",
+// Body text. The weights are the ones the site uses (normal, medium, semibold, bold).
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   display: "swap",
   preload: true,
@@ -146,7 +148,7 @@ export default function SiteDocument({
         <link rel="icon" href="/favicon-dark.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" />
         <meta name="theme-color" content="#1f2937" />
       </head>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased overflow-x-hidden`}>
+      <body className={`${plexSans.variable} ${spaceGrotesk.variable} font-sans antialiased overflow-x-hidden`}>
         {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-8NYPRQK16F"
