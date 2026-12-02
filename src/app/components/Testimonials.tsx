@@ -58,6 +58,7 @@ const TestimonialsSection = ({ locale = "es" }: { locale?: Locale }) => {
         {content.heading}
       </h2>
       <Swiper
+        className="testimonials-swiper"
         // install Swiper modules
         modules={[Navigation, Pagination, A11y, EffectFlip, Autoplay]}
         spaceBetween={50}
