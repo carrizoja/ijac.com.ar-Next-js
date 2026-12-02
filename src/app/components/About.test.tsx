@@ -67,12 +67,12 @@ describe("About", () => {
       screen.getByRole("heading", { level: 2, name: "Expertos en Transformación Digital" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Somos una empresa líder en desarrollo web y soporte técnico en Argentina"),
+      screen.getByText("Soporte técnico y desarrollo web para empresas y particulares en Argentina"),
     ).toBeInTheDocument();
 
     const highlight = screen.getByText("iJac IT Solutions");
     expect(highlight.parentElement?.textContent).toBe(
-      "En iJac IT Solutions, somos una empresa de software en Argentina con sede en Almagro, Buenos Aires,especializada en brindar soluciones informáticas que impulsen el crecimiento de tu negocio.",
+      "En iJac IT Solutions, somos una empresa de software en Argentina con sede en Almagro, Buenos Aires, especializada en brindar soluciones informáticas que impulsen el crecimiento de tu negocio.",
     );
 
     expect(
@@ -81,8 +81,13 @@ describe("About", () => {
       ),
     ).toBeInTheDocument();
 
-    expect(screen.getByText("Proyectos Completados")).toBeInTheDocument();
-    expect(screen.getByText("Satisfacción del Cliente")).toBeInTheDocument();
+    expect(screen.getByText("Año de fundación").previousElementSibling).toHaveTextContent("2013");
+    expect(screen.getByText("Computadoras reparadas").previousElementSibling).toHaveTextContent("300+");
+    const rating = screen.getByRole("link", { name: /5,0.*Calificación en Google, 141 reseñas/ });
+    expect(rating).toHaveAttribute("href", expect.stringContaining("google.com/search?q=iJac+IT+Solutions"));
+    expect(rating).toHaveAttribute("target", "_blank");
+    expect(rating).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.queryByText(/líder|Satisfacción del Cliente|Proyectos Completados/)).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Nuestra Misión" })).toBeInTheDocument();
     expect(screen.getByText("Innovación Constante")).toBeInTheDocument();
     expect(screen.getByText("Siempre a la vanguardia tecnológica")).toBeInTheDocument();
@@ -95,7 +100,7 @@ describe("About", () => {
       screen.getByRole("heading", { level: 2, name: "Experts in Digital Transformation" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("We are a leading web development and technical support company in Argentina"),
+      screen.getByText("Technical support and web development for businesses and individuals in Argentina"),
     ).toBeInTheDocument();
 
     const highlight = screen.getByText("iJac IT Solutions");
@@ -109,8 +114,10 @@ describe("About", () => {
       ),
     ).toBeInTheDocument();
 
-    expect(screen.getByText("Completed Projects")).toBeInTheDocument();
-    expect(screen.getByText("Client Satisfaction")).toBeInTheDocument();
+    expect(screen.getByText("Founded").previousElementSibling).toHaveTextContent("2013");
+    expect(screen.getByText("Computers repaired").previousElementSibling).toHaveTextContent("300+");
+    expect(screen.getByRole("link", { name: /5\.0.*Google rating, 141 reviews/ })).toBeInTheDocument();
+    expect(screen.queryByText(/leading|Client Satisfaction|Completed Projects/)).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Our Mission" })).toBeInTheDocument();
     expect(screen.getByText("Constant Innovation")).toBeInTheDocument();
     expect(screen.getByText("Always at the technological forefront")).toBeInTheDocument();

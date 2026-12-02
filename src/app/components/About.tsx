@@ -5,6 +5,8 @@ import { HeroHighlight, Highlight } from "./ui/hero-highlight";
 import { OurStaff } from "./OurStaff";
 import { aboutContent } from "@/i18n/home/about";
 import type { Locale } from "@/i18n/routing";
+import { business } from "@/data/business";
+import { googleBusinessProfileUrl } from "../../data/testimonials.js";
 
 // Move the hook outside the component
 function useCountAnimation(target: number, duration: number = 2000) {
@@ -70,19 +72,19 @@ export function About({ locale = "es" }: { locale?: Locale }) {
   const { ref } = useScrollFadeIn();
   const content = aboutContent[locale];
 
-  const stats = [
+  // Facts a visitor can check: the founding year, a counted figure, and the
+  // Google rating, which links to the reviews themselves.
+  const stats: { value: React.ReactNode; label: string; href?: string }[] = [
+    { value: business.foundedYear, label: content.stats.founded },
     {
-      numericValue: 150,
-      suffix: "+",
-      label: content.stats.projectsCompleted,
-      color: "text-brand-purple dark:text-brand-purple-light"
+      value: <CounterDisplay target={business.computersRepaired} suffix="+" />,
+      label: content.stats.computersRepaired,
     },
     {
-      numericValue: 100,
-      suffix: "%",
-      label: content.stats.clientSatisfaction,
-      color: "text-brand-purple dark:text-brand-purple-light"
-    }
+      value: business.googleRating.value.toFixed(1).replace(".", content.stats.decimalSeparator),
+      label: content.stats.googleRating(business.googleRating.reviewCount),
+      href: googleBusinessProfileUrl,
+    },
   ];
 
   return (
@@ -126,15 +128,33 @@ export function About({ locale = "es" }: { locale?: Locale }) {
               {content.followUp}
             </p>
 
-            <div className="grid grid-cols-2 gap-6 mt-8">
-              {stats.map((stat, index) => (
-                <div key={index} className="text-center p-6 bg-white dark:bg-neutral-800 rounded-xl shadow-lg">
-                  <div className={`text-3xl font-bold ${stat.color} mb-2`}>
-                    <CounterDisplay target={stat.numericValue} suffix={stat.suffix} />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
+              {stats.map((stat) => {
+                const body = (
+                  <>
+                    <div className="text-3xl font-bold text-brand-purple dark:text-brand-purple-light mb-2 tabular-nums">
+                      {stat.value}
+                    </div>
+                    <p className="text-gray-600 dark:text-gray-400">{stat.label}</p>
+                  </>
+                );
+                const box = "block h-full text-center p-6 bg-white dark:bg-neutral-800 rounded-xl shadow-lg";
+                return stat.href ? (
+                  <a
+                    key={stat.label}
+                    href={stat.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${box} transition-colors hover:bg-brand-purple-soft dark:hover:bg-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple`}
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <div key={stat.label} className={box}>
+                    {body}
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400">{stat.label}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </motion.div>
 

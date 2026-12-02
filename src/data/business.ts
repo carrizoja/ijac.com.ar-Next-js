@@ -11,6 +11,11 @@ export const business = {
    * calendar.app.google link). While empty, the booking link is not rendered.
    */
   remoteSupportBookingUrl: "https://calendar.app.google/k7YMN2GZ4EWV2WsdA",
+  /** Facts the About section shows, supplied by the owner. */
+  foundedYear: 2013,
+  computersRepaired: 300,
+  /** From the Google Business profile on 2026-12-02. Update when the count changes. */
+  googleRating: { value: 5, reviewCount: 141 },
   phoneDisplay: "+54 11 3086-2409",
   phoneHref: "+541130862409",
   whatsappUrl:
