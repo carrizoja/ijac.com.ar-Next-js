@@ -1,8 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("next/font/google", () => ({
-  IBM_Plex_Sans: () => ({ variable: "--font-plex-sans" }),
-  Space_Grotesk: () => ({ variable: "--font-space-grotesk" }),
+vi.mock("next/font/local", () => ({
+  default: ({ variable }: { variable: string }) => ({ variable }),
 }));
 
 import { spanishMetadata } from "./SiteDocument";
