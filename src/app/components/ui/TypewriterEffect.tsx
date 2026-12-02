@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { motion, stagger, useAnimate, useInView } from "motion/react";
+import { motion, stagger, useAnimate, useInView, useReducedMotion } from "motion/react";
 import { useEffect } from "react";
 
 export const TypewriterEffect = ({
@@ -110,6 +110,7 @@ export const TypewriterEffectSmooth = ({
   className?: string;
   cursorClassName?: string;
 }) => {
+  const reduceMotion = useReducedMotion();
   // split text inside of words into array of characters
   const wordsArray = words.map((word) => {
     return {
@@ -144,7 +145,8 @@ export const TypewriterEffectSmooth = ({
       <motion.div
         className="overflow-hidden pb-2"
         initial={{
-          width: "0%",
+          // Reduced motion: the line is there at once instead of typing out.
+          width: reduceMotion ? "fit-content" : "0%",
         }}
         whileInView={{
           width: "fit-content",

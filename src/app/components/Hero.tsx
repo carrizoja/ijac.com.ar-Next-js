@@ -13,17 +13,11 @@ export function Hero({ locale = "es" }: { locale?: Locale }) {
   return (
     <HeroHighlight>
       <motion.h1
-        initial={{
-          opacity: 0,
-          y: 20,
-        }}
-        animate={{
-          opacity: 1,
-          y: [20, -5, 0],
-        }}
+        initial={{ y: 20 }}
+        animate={{ y: 0 }}
         transition={{
-          duration: 0.5,
-          ease: [0.4, 0.0, 0.2, 1],
+          duration: 0.6,
+            ease: [0.16, 1, 0.3, 1],
         }}
         className="mt-4 md:mt-16 mb-8 md:mb-16 text-md px-4 md:text-3xl lg:text-4xl font-heading font-bold text-neutral-700 dark:text-white max-w-4xl leading-relaxed lg:leading-snug text-center mx-auto overflow-hidden"
       >
@@ -32,17 +26,11 @@ export function Hero({ locale = "es" }: { locale?: Locale }) {
       <motion.div className="mb-8 md:mb-16">
         {/* Logo */}
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          animate={{
-            opacity: 1,
-            y: [20, -5, 0],
-          }}
+          initial={{ y: 20 }}
+          animate={{ y: 0 }}
           transition={{
-            duration: 0.5,
-            ease: [0.4, 0.0, 0.2, 1],
+            duration: 0.6,
+            ease: [0.16, 1, 0.3, 1],
           }}
           className="flex justify-center mb-3 md:mb-4"
         >
@@ -72,17 +60,11 @@ export function Hero({ locale = "es" }: { locale?: Locale }) {
           />
         </motion.div>
         <motion.h2
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          animate={{
-            opacity: 1,
-            y: [20, -5, 0],
-          }}
+          initial={{ y: 20 }}
+          animate={{ y: 0 }}
           transition={{
-            duration: 0.5,
-            ease: [0.4, 0.0, 0.2, 1],
+            duration: 0.6,
+            ease: [0.16, 1, 0.3, 1],
             delay: 0.1,
           }}
           className="text-sm px-4 md:text-xl lg:text-2xl font-bold text-neutral-700 dark:text-white max-w-4xl leading-relaxed lg:leading-snug text-center mx-auto overflow-hidden"
