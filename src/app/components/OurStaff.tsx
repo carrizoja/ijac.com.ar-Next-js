@@ -67,7 +67,7 @@ export function OurStaff({ locale = 'es' }: { locale?: Locale }) {
 
         {/* Staff Grid */}
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
@@ -84,7 +84,7 @@ export function OurStaff({ locale = 'es' }: { locale?: Locale }) {
               }}
             >
               {/* Card */}
-              <div className="bg-white dark:bg-neutral-800 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-neutral-700 group-hover:border-blue-200 dark:group-hover:border-blue-800">
+              <div className="bg-white dark:bg-neutral-800 h-full rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-neutral-700 group-hover:border-brand-purple/30 dark:group-hover:border-brand-purple-light/40">
                 
                 {/* Avatar */}
                 <div className="flex justify-center mb-4">
@@ -115,7 +115,7 @@ export function OurStaff({ locale = 'es' }: { locale?: Locale }) {
 
                 {/* Content */}
                 <div className="text-center">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                  <h3 className="text-base sm:text-lg font-semibold text-balance text-gray-900 dark:text-white mb-2 group-hover:text-brand-purple dark:group-hover:text-brand-purple-light transition-colors duration-300">
                     {member.name}
                   </h3>
                   <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">

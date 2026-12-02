@@ -226,3 +226,9 @@
   inset: -11px;
   border-radius: 9999px;
 }
+
+/* Selected text in the brand purple, in both themes. */
+::selection {
+  background: var(--color-brand-purple);
+  color: #fff;
+}

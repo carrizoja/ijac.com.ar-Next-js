@@ -43,9 +43,6 @@ export default function NotFound() {
         </div>
 
         <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
-          <p className="mb-5 font-mono text-xs uppercase tracking-[0.28em] text-brand-green">
-            Destino no disponible
-          </p>
           <h1
             id="not-found-title"
             className="max-w-xl font-heading text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"

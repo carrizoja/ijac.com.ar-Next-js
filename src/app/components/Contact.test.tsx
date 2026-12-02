@@ -46,6 +46,14 @@ describe("Contact", () => {
     expect(screen.getByRole("button", { name: "¿Dudas? Mandanos un mail" })).toBeInTheDocument();
   });
 
+  it("puts each card's icon beside its title instead of stacked above it", () => {
+    render(<Contact />);
+
+    for (const title of screen.getAllByRole("heading", { level: 3 })) {
+      expect(title.previousElementSibling?.querySelector("svg") ?? null).not.toBeNull();
+    }
+  });
+
   it("keeps the info values, hrefs, and business data unlocalized", () => {
     render(<Contact />);
 

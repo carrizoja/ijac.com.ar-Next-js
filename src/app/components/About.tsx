@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
+import { Rocket } from "lucide-react";
 import { HeroHighlight, Highlight } from "./ui/hero-highlight";
 import { OurStaff } from "./OurStaff";
 import { aboutContent } from "@/i18n/home/about";
@@ -103,7 +104,7 @@ export function About({ locale = "es" }: { locale?: Locale }) {
             initial={{ y: 20 }}
             whileInView={{ y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
+            className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto text-balance"
           >
             {content.subheading}
           </motion.p>
@@ -171,7 +172,7 @@ export function About({ locale = "es" }: { locale?: Locale }) {
               </p>
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
-                  <span className="text-2xl">🚀</span>
+                  <Rocket aria-hidden="true" className="h-6 w-6 text-white" />
                 </div>
                 <div>
                   <p className="font-semibold">{content.innovationTitle}</p>

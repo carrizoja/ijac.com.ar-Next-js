@@ -123,6 +123,14 @@ describe("About", () => {
     expect(screen.getByText("Always at the technological forefront")).toBeInTheDocument();
   });
 
+  it("draws the mission card's icon instead of using an emoji", () => {
+    const { container } = render(<About />);
+
+    expect(container.textContent).not.toContain("🚀");
+    const innovation = screen.getByText("Innovación Constante").closest("div")!.parentElement!;
+    expect(innovation.querySelector("svg")).not.toBeNull();
+  });
+
   it("passes the active locale down to OurStaff", () => {
     render(<About locale="en" />);
     expect(screen.getByTestId("our-staff")).toHaveAttribute("data-locale", "en");
