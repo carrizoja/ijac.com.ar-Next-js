@@ -164,6 +164,11 @@
   .font-body {
     font-family: var(--font-plex-sans), sans-serif;
   }
+
+  /* The iJac IT Solutions wordmark, in the Hero and the Footer. */
+  .font-brand {
+    font-family: 'SphereFez', sans-serif;
+  }
 }
 
 /* Blog post body: styles the HTML rendered from Markdown (no typography plugin). */

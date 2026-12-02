@@ -38,7 +38,7 @@ const Footer = () => {
                 className="w-[50px] h-auto"
                 priority
               />
-              <span className="font-heading text-lg font-bold text-white">
+              <span className="font-brand text-lg font-bold text-white">
                 {business.name}
               </span>
             </div>
