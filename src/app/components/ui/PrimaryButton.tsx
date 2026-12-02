@@ -6,7 +6,8 @@ interface PrimaryButtonProps {
   onClick?: () => void;
   className?: string;
   variant?: 'default' | 'large' | 'small';
-  colorVariant?: 'blue' | 'cyan' | 'purple' | 'pink' | 'green';
+  /** green: the main action. purple: a secondary one. */
+  colorVariant?: 'green' | 'purple';
   href?: string;
   target?: "_self" | "_blank" | "_parent" | "_top";
   rel?: string;
@@ -17,7 +18,7 @@ export const PrimaryButton = ({
   onClick,
   className = "",
   variant = "default",
-  colorVariant = "blue",
+  colorVariant = "green",
   href,
   target,
   rel
@@ -30,11 +31,8 @@ export const PrimaryButton = ({
   };
 
   const colorClasses = {
-    blue: "from-blue-500 to-cyan-500",
-    cyan: "from-cyan-500 to-teal-500",
-    purple: "from-indigo-500 to-purple-500",
-    pink: "from-pink-500 to-rose-500",
-    green: "from-green-500 to-emerald-500"
+    green: "bg-brand-green text-neutral-950 hover:bg-brand-green-hover",
+    purple: "bg-brand-purple text-white ring-1 ring-inset ring-white/20 hover:bg-brand-purple-hover"
   };
 
   const handleClick = () => {
@@ -53,18 +51,15 @@ export const PrimaryButton = ({
   };
 
   const content = (
-    <>
-      <div className={`absolute inset-0 bg-gradient-to-r ${colorClasses[colorVariant]} rounded-lg`} />
-      <div className={`${sizeClasses[variant]} bg-black rounded-[6px] relative group transition duration-400 text-white hover:bg-transparent cursor-pointer`}>
-        {text}
-      </div>
-    </>
+    <span className={`${sizeClasses[variant]} ${colorClasses[colorVariant]} block rounded-lg font-medium transition-colors duration-200`}>
+      {text}
+    </span>
   );
 
   if (href) {
     return (
       <div className={`flex justify-center ${className}`}>
-        <Link href={href} target={target} rel={rel} className="p-[3px] relative inline-block cursor-pointer rounded-lg">
+        <Link href={href} target={target} rel={rel} className="relative inline-block cursor-pointer rounded-lg">
           {content}
         </Link>
       </div>
@@ -73,7 +68,7 @@ export const PrimaryButton = ({
 
   return (
     <div className={`flex justify-center ${className}`}>
-      <button className="p-[3px] relative cursor-pointer" onClick={handleClick}>
+      <button className="relative cursor-pointer rounded-lg" onClick={handleClick}>
         {content}
       </button>
     </div>

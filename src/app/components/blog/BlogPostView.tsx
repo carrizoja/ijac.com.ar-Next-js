@@ -61,7 +61,7 @@ export function BlogPostView({ post, locale }: { post: BlogPost; locale: Locale 
               <PrimaryButton
                 text={copy.serviceCtaLink}
                 href={getServiceDetailHref(post.service, locale)}
-                colorVariant="green"
+                colorVariant="purple"
                 className="justify-start"
               />
               <PrimaryButton
@@ -69,7 +69,7 @@ export function BlogPostView({ post, locale }: { post: BlogPost; locale: Locale 
                 href={getWhatsAppUrl(locale)}
                 target="_blank"
                 rel="noopener noreferrer"
-                colorVariant="cyan"
+                colorVariant="green"
                 className="justify-start"
               />
             </div>

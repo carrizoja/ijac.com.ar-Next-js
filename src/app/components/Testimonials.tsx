@@ -84,7 +84,7 @@ const TestimonialsSection = ({ locale = "es" }: { locale?: Locale }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={content.reviewLinkLabel(testimonial.name, testimonial.source)}
-              className="block bg-gradient-to-br from-gray-900 via-gray-800 to-black rounded-xl shadow-lg p-4 sm:p-6 min-h-[360px] w-full max-w-md mx-auto border border-gray-700/50 transition-colors hover:border-blue-400/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-400 focus-visible:ring-offset-4 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-950"
+              className="block bg-gradient-to-br from-gray-900 via-gray-800 to-black rounded-xl shadow-lg p-4 sm:p-6 min-h-[360px] w-full max-w-md mx-auto border border-gray-700/50 transition-colors hover:border-brand-green/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-400 focus-visible:ring-offset-4 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-950"
             >
               <div className="flex flex-col items-center text-center h-full">
                 {testimonial.image_avatar ? (

@@ -44,7 +44,7 @@ export function OurStaff({ locale = 'es' }: { locale?: Locale }) {
   };
 
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-gray-50 via-white to-blue-50/30 dark:from-neutral-900 dark:via-neutral-800 dark:to-neutral-900 mt-8 rounded-lg">
+    <section className="py-16 sm:py-20 lg:py-24 bg-gray-50 dark:bg-neutral-900 mt-8 rounded-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -56,7 +56,7 @@ export function OurStaff({ locale = 'es' }: { locale?: Locale }) {
         >
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
             {content.headingPart1}
-            <span className="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent ml-3">
+            <span className="text-brand-purple dark:text-brand-purple-light ml-3">
               {content.headingPart2}
             </span>
           </h2>
@@ -103,7 +103,7 @@ export function OurStaff({ locale = 'es' }: { locale?: Locale }) {
                         const parent = target.parentElement;
                         if (parent) {
                           parent.innerHTML = `
-                            <div class="w-full h-full bg-gradient-to-r ${member.color} flex items-center justify-center">
+                            <div class="w-full h-full bg-brand-purple flex items-center justify-center">
                               <span class="text-white font-bold text-xl">${member.initials}</span>
                             </div>
                           `;
@@ -123,13 +123,6 @@ export function OurStaff({ locale = 'es' }: { locale?: Locale }) {
                   </p>
                 </div>
 
-                {/* Decorative Elements */}
-                <div className="absolute top-0 right-0 w-16 h-16 opacity-10 group-hover:opacity-20 transition-opacity duration-300">
-                  <div className={`w-full h-full rounded-full bg-gradient-to-r ${member.avatar}`}></div>
-                </div>
-                
-                {/* Hover Effect */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/5 to-purple-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
             </motion.div>
           ))}
