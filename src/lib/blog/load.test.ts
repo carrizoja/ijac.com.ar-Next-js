@@ -197,6 +197,14 @@ describe("loadBlogPosts", () => {
       expectRejection(dir, "slug", "same");
     });
 
+    it("a cover that is not a Cloudinary upload, which the site cannot resize", () => {
+      expectRejection(
+        contentDir(post("p", esFront({ cover: "https://example.com/cover.jpg", coverAlt: "Rack" }), enFront())),
+        '"p"',
+        "cover",
+      );
+    });
+
     it("a cover without alt text", () => {
       expectRejection(
         contentDir(post("p", esFront({ cover: "https://res.cloudinary.com/x/image.jpg" }), enFront())),

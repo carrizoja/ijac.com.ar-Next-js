@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Breadcrumbs } from "../Breadcrumbs";
 import { blogContent } from "@/i18n/blog";
 import { formatLongDate } from "@/i18n/dates";
+import { COVER_HEIGHT, COVER_WIDTH, coverImageUrl } from "@/lib/blog/cover";
 import { getBlogPostHref, getServiceDetailHref, localizePath, type Locale } from "@/i18n/routing";
 import { getWhatsAppUrl } from "@/i18n/whatsapp";
 import { PrimaryButton } from "@/app/components/ui/PrimaryButton";
@@ -40,13 +41,13 @@ export function BlogPostView({ post, locale }: { post: BlogPost; locale: Locale 
 
           {post.cover && post.coverAlt ? (
             <Image
-              src={post.cover}
+              src={coverImageUrl(post.cover)}
               alt={post.coverAlt}
-              width={1600}
-              height={900}
+              width={COVER_WIDTH}
+              height={COVER_HEIGHT}
               unoptimized
               priority
-              className="mt-8 h-auto w-full rounded-3xl border border-neutral-200 object-cover dark:border-white/10"
+              className="mt-8 aspect-video h-auto w-full rounded-3xl border border-neutral-200 object-cover dark:border-white/10"
             />
           ) : null}
 

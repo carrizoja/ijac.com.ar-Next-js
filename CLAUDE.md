@@ -57,7 +57,7 @@ carries the correct build-time `<html lang>`:
 
 - `src/app/(es)/layout.tsx` — Spanish root layout. `(es)` is a route group, so it adds nothing to the URL. Uses `spanishMetadata` from `SiteDocument`.
 - `src/app/en/layout.tsx` — English root layout. Only sets `metadataBase`; English pages supply their own metadata.
-- `src/app/components/SiteDocument.tsx` — the shared `<html>`/`<body>` both layouts render with a `locale` prop. It owns fonts (IBM Plex Sans + Space Grotesk via `next/font`), the theme bootstrap script, Google Analytics, and the chrome (NavbarIjac at ≥760px, HamburgerMenu below, Footer, AIChat, CookieConsent, ClientRedirect, PerformanceMonitor). Change document-wide concerns here, not in a layout.
+- `src/app/components/SiteDocument.tsx` — the shared `<html>`/`<body>` both layouts render with a `locale` prop. It owns fonts (IBM Plex Sans + Space Grotesk via `next/font`), the theme bootstrap script, Google Analytics, and the chrome (NavbarIjac at ≥760px, HamburgerMenu below, Footer, ChatLauncher, CookieConsent, ClientRedirect, PerformanceMonitor). Change document-wide concerns here, not in a layout.
 - `src/app/global-not-found.tsx` — the 404 is a complete document (`experimental.globalNotFound` in `next.config.ts`), rendered through `SiteDocument` with `locale="es"`.
 
 Routes (Spanish under `src/app/(es)/`, English under `src/app/en/`):
@@ -103,6 +103,7 @@ Dark is the default; light is an opt-in remembered per visitor. Design rationale
 Posts live in `content/blog/<post-id>/es.md` and `en.md` (design: `docs/superpowers/specs/2026-12-01-blog-design.md`). Every post exists in both languages. `src/lib/blog/` reads them at build time and validates the frontmatter with zod; any invalid or half-translated post fails `npm run build`.
 
 - Frontmatter: `title`, `description`, `slug` (per language, lowercase-hyphenated), `date` (`YYYY-MM-DD`), optional `updated`, `type` (`case-study` or `guide`), `service` (a canonical Spanish slug from `src/data/services.js`), optional `neighborhood`, optional `cover` (Cloudinary URL) with `coverAlt`. `date`, `type` and `service` must match between the two files.
+- Cover photo: upload the original to Cloudinary and paste its upload URL (`https://res.cloudinary.com/<cloud>/image/upload/v…/…`); any other URL fails the build. `src/lib/blog/cover.ts` derives the crops: 1600×900 (`g_auto`) under the post title and in the JSON-LD, 1200×630 JPEG for link previews. Frame the subject near the center, since both crops trim the edges. Without a cover the post shows no photo and shares the site logo.
 - Routes: `/blog/`, `/blog/<slug-es>/`, `/en/blog/`, `/en/blog/<slug-en>/`. The sitemap, the "Blog" nav item and each service page's "Related articles" are derived from the posts; adding a post never touches code.
 - The build needs at least one post: with none, Next's static export rejects the empty `[slug]` routes.
 - Raw HTML in a post body is dropped, not rendered.
@@ -125,6 +126,6 @@ Three coordinated pieces — keep them in sync when business info changes:
 
 ### Notable extras
 
-- `src/app/components/AIChat.tsx` is a sizeable client‑side chat widget mounted globally in the layout. It runs entirely in the browser since there is no server runtime.
+- `src/app/components/AIChat.tsx` is a sizeable client‑side chat widget. It runs entirely in the browser since there is no server runtime. `SiteDocument` mounts `ChatLauncher` instead, a plain button that starts loading AIChat on hover/focus/touch and swaps it in, already open, on click; keep AIChat out of `SiteDocument`'s imports so it stays out of every page's initial bundle.
 - `scripts/` contains Cloudinary favicon generation utilities (`cloudinary-favicons.js`, `setup-favicon.js`, `generate-favicons.sh`) — see `FAVICON-SETUP.md`. These are one‑shot tooling, not part of the build.
 - Topic‑specific docs in repo root: `HOSTINGER-DEPLOYMENT.md`, `IMAGE-OPTIMIZATION.md`, `GOOGLE-ANALYTICS-SETUP.md`, `SEO-ROBOTS-FIX.md`, `UPLOAD-CHECKLIST.md`. Consult these before changing the corresponding subsystem.

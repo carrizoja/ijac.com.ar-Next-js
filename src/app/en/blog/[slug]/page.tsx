@@ -5,6 +5,7 @@ import { BlogPostJsonLd } from "@/app/components/blog/BlogPostJsonLd";
 import { BlogPostView } from "@/app/components/blog/BlogPostView";
 import { getBlogPostAlternates } from "@/i18n/seo";
 import { getBlogPostBySlug, getBlogPostPair, getBlogPosts } from "@/lib/blog";
+import { coverShareUrl, SHARE_HEIGHT, SHARE_WIDTH } from "@/lib/blog/cover";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = getBlogPostBySlug(slug, "en");
   const pair = post && getBlogPostPair(post.id);
   if (!post || !pair) return {};
-  const shareImage = post.cover ?? SITE_SHARE_IMAGE;
+  const shareImage = post.cover ? coverShareUrl(post.cover) : SITE_SHARE_IMAGE;
 
   return {
     title: post.title + " | iJac IT Solutions",
@@ -39,7 +40,11 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       siteName: "iJac IT Solutions",
       publishedTime: post.date,
       ...(post.updated ? { modifiedTime: post.updated } : {}),
-      images: [{ url: shareImage, alt: post.cover ? post.coverAlt : "iJac IT Solutions" }],
+      images: [
+        post.cover
+          ? { url: shareImage, width: SHARE_WIDTH, height: SHARE_HEIGHT, alt: post.coverAlt }
+          : { url: shareImage, alt: "iJac IT Solutions" },
+      ],
     },
     // Set explicitly: page metadata replaces the layout's twitter block wholesale.
     twitter: {
