@@ -86,6 +86,15 @@ describe("AIChat", () => {
     vi.restoreAllMocks();
   });
 
+  it("starts open when the lazy launcher loads it, focuses the input and reports the open", async () => {
+    render(<AIChat initialOpen />);
+
+    expect(await screen.findByRole("dialog", { name: "Asistente iJAC" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cerrar chat", expanded: true })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Escribí tu pregunta" })).toHaveFocus();
+    expect(telemetry.filter((t) => t.event === "opened")).toHaveLength(1);
+  });
+
   it("opens an accessible dialog, focuses its input, and closes from its named control", async () => {
     render(<AIChat />);
 

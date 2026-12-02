@@ -19,7 +19,7 @@ vi.mock("../lib/theme", () => ({
 vi.mock("./Navbarijac", () => ({ NavbarIjac: () => <nav data-testid="navbar" /> }));
 vi.mock("./HamburgerMenu", () => ({ HamburgerMenu: () => <nav data-testid="hamburger" /> }));
 vi.mock("./Footer", () => ({ default: () => <footer data-testid="footer" /> }));
-vi.mock("./AIChat", () => ({ AIChat: () => <div data-testid="ai-chat" /> }));
+vi.mock("./ChatLauncher", () => ({ ChatLauncher: () => <div data-testid="ai-chat" /> }));
 vi.mock("./PerformanceMonitor", () => ({ PerformanceMonitor: () => <div data-testid="performance-monitor" /> }));
 vi.mock("./CookieConsent", () => ({ CookieConsent: () => <div data-testid="cookie-consent" /> }));
 vi.mock("./ClientRedirect", () => ({ ClientRedirect: () => <div data-testid="client-redirect" /> }));
