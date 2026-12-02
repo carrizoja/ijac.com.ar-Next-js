@@ -252,7 +252,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
         ref={triggerRef}
         type="button"
         onClick={isOpen ? closeChat : openChat}
-        className="fixed bottom-4 right-4 z-[1000] flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-purple-600 shadow-lg transition-all duration-300 hover:from-blue-600 hover:to-purple-700 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 focus-visible:ring-offset-2 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
+        className="fixed bottom-4 right-4 z-[1000] flex h-12 w-12 items-center justify-center rounded-full bg-brand-purple shadow-lg transition-all duration-300 hover:bg-brand-purple-hover hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 focus-visible:ring-offset-2 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label={isOpen ? content.closeLabel : content.openLabel}
@@ -310,7 +310,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
             className="fixed bottom-20 right-4 z-[999] flex h-[30rem] max-h-[calc(100svh-6rem)] w-[calc(100vw-2rem)] max-w-96 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-neutral-900 sm:bottom-24 sm:right-6"
           >
-            <div className="flex items-center gap-3 bg-gradient-to-r from-blue-500 to-purple-600 p-4 text-white">
+            <div className="flex items-center gap-3 bg-brand-purple p-4 text-white">
               <div aria-hidden="true" className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z" />
@@ -341,7 +341,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
                   animate={{ opacity: 1, y: 0 }}
                   className={`flex ${message.isUser ? "justify-end" : "justify-start"}`}
                 >
-                  <div className={`max-w-[85%] rounded-lg p-3 ${message.isUser ? "rounded-br-none bg-blue-500 text-white" : "rounded-bl-none bg-gray-100 text-gray-900 dark:bg-neutral-800 dark:text-white"}`}>
+                  <div className={`max-w-[85%] rounded-lg p-3 ${message.isUser ? "rounded-br-none bg-brand-purple text-white" : "rounded-bl-none bg-gray-100 text-gray-900 dark:bg-neutral-800 dark:text-white"}`}>
                     <p className="whitespace-pre-line text-sm">{message.text}</p>
                     {message.sources && message.sources.length > 0 && (
                       <ul className="mt-2 space-y-1 border-t border-current/20 pt-2">
@@ -437,7 +437,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
                   type="submit"
                   aria-label={content.sendLabel}
                   disabled={!inputText.trim() || isTyping}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500 text-white transition-colors hover:bg-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:bg-gray-300"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-purple text-white transition-colors hover:bg-brand-purple-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2 disabled:bg-gray-300"
                 >
                   <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m12 19 9 2-9-18-9 18 9-2Zm0 0v-8" />

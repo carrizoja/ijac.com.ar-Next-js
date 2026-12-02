@@ -42,8 +42,8 @@ describe("BlogPostView", () => {
 
     const service = screen.getByRole("link", { name: "Ver el servicio" });
     const whatsapp = screen.getByRole("link", { name: "Escribinos por WhatsApp" });
-    expect(service.querySelector(".bg-gradient-to-r.from-green-500")).not.toBeNull();
-    expect(whatsapp.querySelector(".bg-gradient-to-r.from-cyan-500")).not.toBeNull();
+    expect(service.querySelector(".bg-brand-purple")).not.toBeNull();
+    expect(whatsapp.querySelector(".bg-brand-green")).not.toBeNull();
     expect(whatsapp).toHaveAttribute("target", "_blank");
     expect(whatsapp).toHaveAttribute("rel", "noopener noreferrer");
   });

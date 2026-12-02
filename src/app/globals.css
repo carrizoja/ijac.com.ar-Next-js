@@ -15,6 +15,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* The logo's palette: green for actions, purple as the one accent, neutrals for the rest. */
+@theme {
+  --color-brand-green: #6abd45;
+  --color-brand-green-hover: #7fcb5b;
+  --color-brand-purple: #6c2366;
+  --color-brand-purple-hover: #581c53;
+  --color-brand-purple-light: #e0a3d9;
+  --color-brand-purple-soft: #f3e3f1;
+  --color-brand-purple-deep: #2b0d29;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -203,6 +214,10 @@
   width: 10px;
   height: 10px;
   margin: 0 11px !important;
+}
+
+.testimonials-swiper .swiper-pagination-bullet-active {
+  background: var(--color-brand-green);
 }
 
 .testimonials-swiper .swiper-pagination-bullet::after {

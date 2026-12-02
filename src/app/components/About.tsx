@@ -75,13 +75,13 @@ export function About({ locale = "es" }: { locale?: Locale }) {
       numericValue: 150,
       suffix: "+",
       label: content.stats.projectsCompleted,
-      color: "text-blue-600 dark:text-blue-400"
+      color: "text-brand-purple dark:text-brand-purple-light"
     },
     {
       numericValue: 100,
       suffix: "%",
       label: content.stats.clientSatisfaction,
-      color: "text-purple-600 dark:text-purple-400"
+      color: "text-brand-purple dark:text-brand-purple-light"
     }
   ];
 
@@ -93,7 +93,7 @@ export function About({ locale = "es" }: { locale?: Locale }) {
             initial={{ y: 20 }}
             whileInView={{ y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-3xl md:text-4xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 bg-clip-text text-transparent font-heading"
+            className="text-3xl md:text-4xl font-bold mb-6 text-gray-900 dark:text-white font-heading"
           >
             {content.heading}
           </motion.h2>
@@ -144,7 +144,7 @@ export function About({ locale = "es" }: { locale?: Locale }) {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative"
           >
-            <div className="relative z-10 bg-gradient-to-br from-blue-600 to-purple-600 p-8 rounded-2xl text-white">
+            <div className="relative z-10 bg-brand-purple p-8 rounded-2xl text-white">
               <h3 className="text-2xl font-bold mb-4 font-heading">{content.missionTitle}</h3>
               <p className="text-white leading-relaxed mb-6">
                 {content.missionBody}
@@ -155,11 +155,10 @@ export function About({ locale = "es" }: { locale?: Locale }) {
                 </div>
                 <div>
                   <p className="font-semibold">{content.innovationTitle}</p>
-                  <p className="text-blue-50 text-sm">{content.innovationSubtitle}</p>
+                  <p className="text-brand-purple-soft text-sm">{content.innovationSubtitle}</p>
                 </div>
               </div>
             </div>
-            <div className="absolute inset-0 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-2xl transform rotate-3 -z-10"></div>
           </motion.div>
         </div>
           <OurStaff locale={locale} />

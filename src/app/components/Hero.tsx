@@ -76,7 +76,7 @@ export function Hero({ locale = "es" }: { locale?: Locale }) {
 
       <TypewriterEffectSmoothDemo words={content.typewriter} />
       <motion.div className="mt-8 md:mt-12">
-          <PrimaryButton text={content.cta} colorVariant="purple" href={locale === "en" ? getWhatsAppUrl(locale) : undefined} />
+          <PrimaryButton text={content.cta} colorVariant="green" href={locale === "en" ? getWhatsAppUrl(locale) : undefined} />
       </motion.div>
     
     </HeroHighlight>

@@ -59,14 +59,11 @@ const SCRIM_CAPTION_EXEMPTIONS: Record<string, string[]> = {
 /**
  * Elements that paint their own opaque dark ground and put their foreground
  * on *that* ground rather than on the page's. Pairing them would break them:
- * a light-mode text colour inside `PrimaryButton`'s black pill would render
- * dark-on-black. The pill is a brand element that stays dark in both themes,
- * like the emerald CTA, so `bg-black` and the `text-white` co-declared with
- * it in the same class string are exempt.
+ * a light-mode text colour on a ground that stays dark in both themes would
+ * render dark-on-dark. List such a ground's classes here per file. None today:
+ * `PrimaryButton` paints solid brand colours, which are the same in both themes.
  */
-const OWN_DARK_SURFACE_EXEMPTIONS: Record<string, string[]> = {
-  "src/app/components/ui/PrimaryButton.tsx": ["bg-black", "text-white"],
-};
+const OWN_DARK_SURFACE_EXEMPTIONS: Record<string, string[]> = {};
 
 /**
  * `className={someIdentifier}` hides the class list in a const declaration —

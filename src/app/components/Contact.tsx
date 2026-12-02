@@ -21,8 +21,7 @@ export function Contact({ locale = "es" }: { locale?: Locale }) {
       title: content.cards.location.title,
       info: "Almagro, Buenos Aires",
       subInfo: content.cards.location.subInfo,
-      href: "https://maps.google.com/?q=Almagro,Buenos Aires,Argentina",
-      bgGradient: "from-blue-500 to-cyan-500"
+      href: "https://maps.google.com/?q=Almagro,Buenos Aires,Argentina"
     },
     {
       icon: (
@@ -33,8 +32,7 @@ export function Contact({ locale = "es" }: { locale?: Locale }) {
       title: content.cards.instagram.title,
       info: "@ijacsi",
       subInfo: content.cards.instagram.subInfo,
-      href: "https://www.instagram.com/ijacsi/",
-      bgGradient: "from-pink-500 to-purple-500"
+      href: "https://www.instagram.com/ijacsi/"
     },
     {
       icon: (
@@ -45,8 +43,7 @@ export function Contact({ locale = "es" }: { locale?: Locale }) {
       title: content.cards.whatsapp.title,
       info: business.phoneDisplay,
       subInfo: content.cards.whatsapp.subInfo,
-      href: getWhatsAppUrl(locale),
-      bgGradient: "from-green-500 to-emerald-500"
+      href: getWhatsAppUrl(locale)
     },
     {
       icon: (
@@ -57,31 +54,18 @@ export function Contact({ locale = "es" }: { locale?: Locale }) {
       title: content.cards.facebook.title,
       info: "iJac IT Solutions",
       subInfo: content.cards.facebook.subInfo,
-      href: "https://www.facebook.com/ijacsolucionesinformaticas",
-      bgGradient: "from-blue-600 to-blue-700"
+      href: "https://www.facebook.com/ijacsolucionesinformaticas"
     }
   ];
 
   return (
     <section className="relative py-20 overflow-hidden mt-10 w-full mx-auto">
-      {/* Dark Background with Tech Pattern */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-slate-900 to-black"></div>
-      
-      {/* Animated Grid Background */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `
-            linear-gradient(rgba(59, 130, 246, 0.3) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(59, 130, 246, 0.3) 1px, transparent 1px)
-          `,
-          backgroundSize: '50px 50px'
-        }}></div>
-      </div>
+      <div className="absolute inset-0 bg-neutral-950"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold font-heading bg-gradient-to-r from-white via-blue-200 to-purple-200 bg-clip-text text-transparent mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold font-heading text-white mb-4">
             {content.heading}
           </h2>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
@@ -100,29 +84,23 @@ export function Contact({ locale = "es" }: { locale?: Locale }) {
               rel="noopener noreferrer"
               className="group relative p-6 bg-white/10 backdrop-blur-lg rounded-2xl border border-white/20 hover:border-white/40 transition-all duration-500 hover:shadow-2xl"
             >
-              {/* Gradient Background on Hover */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${contact.bgGradient} opacity-0 group-hover:opacity-10 rounded-2xl transition-opacity duration-500`}></div>
-              
               {/* Icon */}
-              <div className={`relative z-10 w-12 h-12 bg-gradient-to-br ${contact.bgGradient} rounded-xl flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform duration-300`}>
+              <div className={`relative z-10 w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform duration-300`}>
                 {contact.icon}
               </div>
 
               {/* Content */}
               <div className="relative z-10">
-                <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-blue-200 transition-colors duration-300">
+                <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-brand-green transition-colors duration-300">
                   {contact.title}
                 </h3>
-                <p className="text-blue-200 font-medium mb-1">
+                <p className="text-neutral-200 font-medium mb-1">
                   {contact.info}
                 </p>
                 <p className="text-gray-400 text-sm">
                   {contact.subInfo}
                 </p>
               </div>
-
-              {/* Hover Glow Effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"></div>
             </a>
           ))}
         </div>
