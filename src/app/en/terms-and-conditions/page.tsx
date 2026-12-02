@@ -24,17 +24,17 @@ export default function EnglishTerms() {
     <div className="min-h-screen bg-gray-50 dark:bg-neutral-900 py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white dark:bg-neutral-800 rounded-xl shadow-lg p-8 md:p-12">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-balance">
             Terms and Conditions
           </h1>
 
-          <div className="prose prose-gray dark:prose-invert max-w-none">
+          <div className="max-w-[60ch] text-pretty">
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
               <strong>Last updated:</strong> {formatLegalDate(legalLastUpdated.terms, 'en')}
             </p>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 1. General Information
               </h2>
               <p className="text-gray-700 dark:text-gray-300 mb-4">
@@ -48,7 +48,7 @@ export default function EnglishTerms() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 2. Services Offered
               </h2>
               <p className="text-gray-700 dark:text-gray-300 mb-4">
@@ -65,14 +65,14 @@ export default function EnglishTerms() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 3. Use of Cookies
               </h2>
               <p className="text-gray-700 dark:text-gray-300 mb-4">
                 This website uses cookies to improve the user experience and analyze web traffic.
               </p>
               <div className="bg-brand-purple-soft dark:bg-brand-purple/20 p-4 rounded-lg mb-4">
-                <h4 className="font-semibold text-brand-purple dark:text-brand-purple-light mb-2">Types of cookies we use:</h4>
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Types of cookies we use:</h3>
                 <ul className="list-disc list-inside text-brand-purple dark:text-brand-purple-light space-y-1">
                   <li><strong>Essential cookies:</strong> Required for the site&apos;s basic operation</li>
                   <li><strong>Analytics cookies:</strong> Google Analytics, to improve our services</li>
@@ -82,7 +82,7 @@ export default function EnglishTerms() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 4. Privacy and Data Protection
               </h2>
               <p className="text-gray-700 dark:text-gray-300 mb-4">
@@ -97,7 +97,7 @@ export default function EnglishTerms() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 5. Intellectual Property
               </h2>
               <p className="text-gray-700 dark:text-gray-300">
@@ -107,7 +107,7 @@ export default function EnglishTerms() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 6. Limitation of Liability
               </h2>
               <p className="text-gray-700 dark:text-gray-300">
@@ -117,7 +117,7 @@ export default function EnglishTerms() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 7. Changes
               </h2>
               <p className="text-gray-700 dark:text-gray-300">
@@ -127,7 +127,7 @@ export default function EnglishTerms() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 8. Contact
               </h2>
               <div className="bg-gray-50 dark:bg-neutral-700 p-6 rounded-lg">
@@ -143,7 +143,7 @@ export default function EnglishTerms() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 9. Governing Law
               </h2>
               <p className="text-gray-700 dark:text-gray-300">
@@ -155,7 +155,7 @@ export default function EnglishTerms() {
 
           <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-600">
             <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-gray-500 dark:text-gray-400 text-balance">
                 © {new Date().getFullYear()} iJAC IT Solutions. All rights reserved.
               </p>
               <BackButton locale="en" />

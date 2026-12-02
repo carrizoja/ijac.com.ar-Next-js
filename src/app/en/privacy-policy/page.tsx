@@ -28,17 +28,17 @@ export default function EnglishPrivacyPolicy() {
     <div className="min-h-screen bg-gray-50 dark:bg-neutral-900 py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white dark:bg-neutral-800 rounded-xl shadow-lg p-8 md:p-12">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-balance">
             Privacy Policy
           </h1>
 
-          <div className="prose prose-gray dark:prose-invert max-w-none">
+          <div className="max-w-[60ch] text-pretty">
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
               <strong>Last updated:</strong> {formatLegalDate(legalLastUpdated.privacy, 'en')}
             </p>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 1. Information We Collect
               </h2>
               <p className="text-gray-700 dark:text-gray-300 mb-4">
@@ -67,7 +67,7 @@ export default function EnglishPrivacyPolicy() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 2. How We Use Your Information
               </h2>
               <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2">
@@ -81,7 +81,7 @@ export default function EnglishPrivacyPolicy() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 3. Use of Google Analytics
               </h2>
               <div className="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-lg mb-4">
@@ -115,7 +115,7 @@ export default function EnglishPrivacyPolicy() {
               the final wording is for the site owner to review.
             */}
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 4. Cookies and Consent
               </h2>
               <p className="text-gray-700 dark:text-gray-300 mb-4">
@@ -188,7 +188,7 @@ export default function EnglishPrivacyPolicy() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 5. Your Rights
               </h2>
               <p className="text-gray-700 dark:text-gray-300 mb-4">
@@ -204,7 +204,7 @@ export default function EnglishPrivacyPolicy() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 6. Data Security
               </h2>
               <p className="text-gray-700 dark:text-gray-300 mb-4">
@@ -219,7 +219,7 @@ export default function EnglishPrivacyPolicy() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 7. Data Retention
               </h2>
               <p className="text-gray-700 dark:text-gray-300">
@@ -229,7 +229,7 @@ export default function EnglishPrivacyPolicy() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4 text-balance">
                 8. Privacy Contact
               </h2>
               <div className="bg-gray-50 dark:bg-neutral-700 p-6 rounded-lg">
@@ -247,7 +247,7 @@ export default function EnglishPrivacyPolicy() {
 
           <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-600">
             <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-gray-500 dark:text-gray-400 text-balance">
                 © {new Date().getFullYear()} iJAC IT Solutions. All rights reserved.
               </p>
               <BackButton locale="en" />
