@@ -133,7 +133,7 @@ export function About({ locale = "es" }: { locale?: Locale }) {
               {stats.map((stat) => {
                 const body = (
                   <>
-                    <div className="text-3xl font-bold text-brand-purple dark:text-brand-purple-light mb-2 tabular-nums">
+                    <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2 tabular-nums">
                       {stat.value}
                     </div>
                     <p className="text-gray-600 dark:text-gray-400">{stat.label}</p>
