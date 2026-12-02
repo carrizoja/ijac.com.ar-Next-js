@@ -25,6 +25,12 @@ afterEach(() => {
 });
 
 describe("RemoteSupportBanner", () => {
+  it("lets the heading open the banner, with no label above it", () => {
+    render(<RemoteSupportBanner />);
+
+    expect(screen.getByRole("heading", { level: 2 }).previousElementSibling).toBeNull();
+  });
+
   it("communicates professional TeamViewer support with broad availability", () => {
     render(<RemoteSupportBanner />);
 

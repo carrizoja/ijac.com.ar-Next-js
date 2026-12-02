@@ -38,7 +38,7 @@ export function FAQ({ locale = "es" }: { locale?: Locale }) {
                 <h3 className="text-xl font-semibold mb-3 font-heading">
                   {faq.question}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+                <p className="max-w-[60ch] text-pretty text-gray-600 dark:text-gray-300 leading-relaxed">
                   {faq.answer}
                 </p>
               </div>

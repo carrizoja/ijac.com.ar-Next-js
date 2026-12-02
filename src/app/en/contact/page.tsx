@@ -68,7 +68,7 @@ export default function EnglishContactPage() {
           <div className="max-w-md w-full space-y-4">
             <div className="p-6 border rounded-lg">
               <h2 className="text-xl font-semibold mb-4 font-heading">Contact Information</h2>
-              <div className="space-y-2">
+              <div className="space-y-2 text-pretty">
                 <p><strong>Email:</strong> <a href={`mailto:${business.email}`} title="Send an email to iJAC" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">{business.email}</a></p>
                 <p><strong>Phone:</strong> <a href={`tel:${business.phoneHref}`} title="Call iJAC" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">{business.phoneDisplay}</a></p>
                 <p><strong>Address:</strong> Colombres 195, Almagro, Buenos Aires, Argentina</p>

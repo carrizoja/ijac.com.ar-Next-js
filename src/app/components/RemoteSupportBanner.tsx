@@ -18,9 +18,6 @@ export function RemoteSupportBanner({ locale = "es" }: { locale?: Locale }) {
     >
       <div className="mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-9 lg:grid-cols-[1.15fr_0.85fr] lg:p-12">
         <div>
-          <p className="mb-4 inline-flex rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-semibold tracking-wide text-neutral-200">
-            {content.eyebrow}
-          </p>
           <h2
             id="remote-support-title"
             className="max-w-3xl font-heading text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl text-balance"

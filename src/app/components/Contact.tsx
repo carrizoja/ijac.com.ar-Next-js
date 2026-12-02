@@ -84,16 +84,17 @@ export function Contact({ locale = "es" }: { locale?: Locale }) {
               rel="noopener noreferrer"
               className="group relative p-6 bg-white/10 backdrop-blur-lg rounded-2xl border border-white/20 hover:border-white/40 transition-all duration-500 hover:shadow-2xl"
             >
-              {/* Icon */}
-              <div className={`relative z-10 w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                {contact.icon}
-              </div>
-
-              {/* Content */}
-              <div className="relative z-10">
-                <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-brand-green transition-colors duration-300">
+              {/* Icon beside the title */}
+              <div className="relative z-10 mb-3 flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white">
+                  {contact.icon}
+                </div>
+                <h3 className="text-lg font-semibold text-white group-hover:text-brand-green transition-colors duration-300">
                   {contact.title}
                 </h3>
+              </div>
+
+              <div className="relative z-10">
                 <p className="text-neutral-200 font-medium mb-1">
                   {contact.info}
                 </p>
