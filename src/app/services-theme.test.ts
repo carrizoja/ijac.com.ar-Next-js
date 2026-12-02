@@ -37,19 +37,18 @@ const DARK_ONLY = new RegExp(
  * not part of the light/dark mapping table and stays dark in both themes, so
  * a "light-mode" colour on top of it would render dark-on-dark instead of
  * light-on-dark. The elements affected are the scrim itself, the service-card
- * caption heading and its hover colour, and the caption paragraph.
+ * caption heading, and the caption paragraph. The caption's hover colour is
+ * the brand green, which reads on the scrim and needs no exemption.
  */
 const SCRIM_CAPTION_EXEMPTIONS: Record<string, string[]> = {
   "src/app/(es)/services/page.tsx": [
     "from-black",
     "text-white",
-    "hover:text-emerald-200",
     "text-neutral-200",
   ],
   "src/app/en/services/page.tsx": [
     "from-black",
     "text-white",
-    "hover:text-emerald-200",
     "text-neutral-200",
   ],
   "src/app/(es)/services/[slug]/page.tsx": ["from-black"],

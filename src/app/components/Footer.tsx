@@ -79,7 +79,7 @@ const Footer = () => {
 
           {/* Services Internal Links */}
           <div className="text-center md:text-left">
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-emerald-300 mb-4">
+            <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-brand-green mb-4">
               {copy.servicesHeading}
             </h3>
             <ul className="space-y-2 text-pretty text-sm text-brand-purple-soft">
@@ -87,7 +87,7 @@ const Footer = () => {
                 <li key={service.slugEs}>
                   <Link
                     href={getServiceDetailHref(service.slugEs, locale)}
-                    className="hover:text-emerald-300 transition-colors"
+                    className="hover:text-brand-green-hover transition-colors"
                   >
                     {service.title}
                   </Link>
@@ -98,7 +98,7 @@ const Footer = () => {
 
           {/* NAP (Name, Address, Phone) for Local SEO */}
           <div className="text-center md:text-left">
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-emerald-300 mb-4">
+            <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-brand-green mb-4">
               {copy.contactHeading}
             </h3>
             <address className="not-italic space-y-2 text-sm text-brand-purple-soft">
@@ -107,7 +107,7 @@ const Footer = () => {
               <p>
                 <a
                   href={`tel:${business.phoneHref}`}
-                  className="hover:text-emerald-300 transition-colors"
+                  className="hover:text-brand-green-hover transition-colors"
                 >
                   {business.phoneDisplay}
                 </a>
@@ -115,7 +115,7 @@ const Footer = () => {
               <p>
                 <a
                   href={`mailto:${business.email}`}
-                  className="hover:text-emerald-300 transition-colors"
+                  className="hover:text-brand-green-hover transition-colors"
                 >
                   {business.email}
                 </a>
@@ -139,7 +139,7 @@ const Footer = () => {
                   title={copy.portfolioTitle}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-emerald-300 underline-offset-4 transition-colors hover:text-emerald-200 hover:underline"
+                  className="font-semibold text-brand-green underline-offset-4 transition-colors hover:text-brand-green-hover hover:underline"
                 >
                   José Carrizo
                 </a>
@@ -152,7 +152,7 @@ const Footer = () => {
               <button
                 type="button"
                 onClick={requestConsentWithdrawal}
-                className="mt-2 text-xs text-brand-purple-light underline underline-offset-4 transition-colors hover:text-emerald-300"
+                className="mt-2 text-xs text-brand-purple-light underline underline-offset-4 transition-colors hover:text-brand-green-hover"
               >
                 {copy.cookieSettingsLabel}
               </button>

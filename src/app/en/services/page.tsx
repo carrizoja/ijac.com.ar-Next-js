@@ -131,7 +131,7 @@ export default function EnglishServicesPage() {
                     <h2 className="text-balance text-2xl font-bold font-heading text-white sm:text-3xl">
                       <Link
                         href={`/en/services/${service.slug}`}
-                        className="transition hover:text-emerald-200"
+                        className="transition hover:text-brand-green-hover"
                       >
                         {service.title}
                       </Link>
@@ -152,7 +152,7 @@ export default function EnglishServicesPage() {
                       <h3 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white">
                         Service scope
                       </h3>
-                      <ul className="mt-3 grid list-disc text-pretty gap-x-8 gap-y-1 pl-5 text-sm leading-7 text-neutral-600 marker:text-emerald-500 dark:text-neutral-400 sm:grid-cols-2 sm:text-base">
+                      <ul className="mt-3 grid list-disc text-pretty gap-x-8 gap-y-1 pl-5 text-sm leading-7 text-neutral-600 marker:text-brand-green dark:text-neutral-400 sm:grid-cols-2 sm:text-base">
                         {getServiceScopeItems(service.desc, "en").map((item) => (
                           <li key={item}>{item}</li>
                         ))}
@@ -166,7 +166,7 @@ export default function EnglishServicesPage() {
                       <ul className="mt-3 space-y-3 text-pretty text-sm leading-7 text-neutral-700 dark:text-neutral-300 sm:text-base">
                         {service.highlights.map((highlight) => (
                           <li key={highlight} className="flex gap-3">
-                            <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+                            <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-green" />
                             <span>{highlight}</span>
                           </li>
                         ))}

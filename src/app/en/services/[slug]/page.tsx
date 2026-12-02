@@ -143,12 +143,12 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-12">
                 <Link
                   href="/en/services"
-                  className="mb-5 inline-flex w-fit items-center gap-2 text-sm text-emerald-700 dark:text-emerald-300 transition hover:text-emerald-800 dark:hover:text-emerald-200"
+                  className="mb-5 inline-flex w-fit items-center gap-2 text-sm text-brand-link dark:text-brand-green transition hover:text-brand-link-hover dark:hover:text-brand-green-hover"
                 >
                   <span aria-hidden="true">←</span>
                   Back to services
                 </Link>
-                <p className="mb-4 inline-flex w-fit rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1 text-sm text-emerald-700 dark:text-emerald-200">
+                <p className="mb-4 inline-flex w-fit rounded-full border border-brand-green/30 bg-brand-green/10 px-4 py-1 text-sm text-brand-link dark:text-brand-green">
                   Specialized solution
                 </p>
                 <h1 className="text-4xl font-bold font-heading text-neutral-900 dark:text-white sm:text-5xl">
@@ -191,7 +191,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <ul className="mt-5 space-y-4 text-sm leading-7 text-neutral-700 dark:text-neutral-300 sm:text-base">
                 {service.highlights.map((highlight) => (
                   <li key={highlight} className="flex gap-3">
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-green" />
                     <span>{highlight}</span>
                   </li>
                 ))}

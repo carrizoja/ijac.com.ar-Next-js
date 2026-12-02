@@ -21,12 +21,12 @@ export function RelatedPosts({ posts, locale }: { posts: BlogPost[]; locale: Loc
               key={post.id}
               className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 dark:border-white/10 dark:bg-white/[0.03]"
             >
-              <p className="text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-300">
+              <p className="text-xs font-semibold uppercase tracking-wide text-brand-link dark:text-brand-green">
                 {copy.typeLabel[post.type]}
               </p>
               <Link
                 href={getBlogPostHref(post.slug, locale)}
-                className="mt-2 block font-heading text-lg font-semibold text-neutral-900 hover:text-green-700 dark:text-white dark:hover:text-green-300"
+                className="mt-2 block font-heading text-lg font-semibold text-neutral-900 hover:text-brand-link-hover dark:text-white dark:hover:text-brand-green-hover"
               >
                 {post.title}
               </Link>

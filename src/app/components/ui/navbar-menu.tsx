@@ -35,7 +35,7 @@ export const MenuItem = ({
         {item}
       </Link>
       <motion.div
-        className="absolute -bottom-1 left-0 h-0.5 w-full bg-green-500"
+        className="absolute -bottom-1 left-0 h-0.5 w-full bg-brand-green"
         initial={{ scaleX: 0 }}
         variants={{
           hover: {

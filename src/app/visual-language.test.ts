@@ -40,6 +40,10 @@ describe("visual language", () => {
     expect(offenders(/\b(?:[a-z-]+:)*(?:text|bg|border|ring|from|via|to|decoration|outline)-(?:blue|violet|indigo)-\d/)).toEqual([]);
   });
 
+  it("uses only the logo green: no Tailwind green, emerald, teal or lime shades", () => {
+    expect(offenders(/\b(?:[a-z-]+:)*(?:text|bg|border|ring|from|via|to|decoration|outline)-(?:green|emerald|teal|lime)-\d/)).toEqual([]);
+  });
+
   it("has no zero-offset glows", () => {
     expect(offenders(/shadow-\[0_0_/)).toEqual([]);
   });
