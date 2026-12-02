@@ -4,7 +4,7 @@ import { FAQ } from '../../components/FAQ'
 import { ContactForm } from '../../components/ContactForm'
 import { PrimaryButton } from '../../components/ui/PrimaryButton'
 import { business } from '../../../data/business'
-import { getSeoAlternates } from '@/i18n/seo'
+import { getSeoAlternates, SITE_SHARE_IMAGE_URL, siteShareImage } from '@/i18n/seo'
 import { getWhatsAppUrl } from "@/i18n/whatsapp";
 
 export const metadata: Metadata = {
@@ -12,12 +12,15 @@ export const metadata: Metadata = {
   description: 'Contactá a iJac IT Solutions para obtener servicios profesionales de consultoría y soporte IT en Buenos Aires, Argentina. Obtené asistencia experta hoy.',
   keywords: 'contacto iJac, soporte IT Buenos Aires, contacto consultoría técnica, servicios IT Argentina, soporte tecnológico empresarial',
   openGraph: {
+    images: [siteShareImage],
     title: 'Contacto iJac IT Solutions | Soporte IT Experto',
     description: 'Ponete en contacto con iJac IT Solutions para obtener servicios profesionales de consultoría y soporte IT en Buenos Aires.',
     url: 'https://ijac.com.ar/contact',
     type: 'website',
   },
   twitter: {
+    card: 'summary_large_image',
+    images: [SITE_SHARE_IMAGE_URL],
     title: 'Contactá a iJac IT Solutions | Expertos en Soluciones IT',
     description: 'Ponete en contacto con iJac IT Solutions para obtener servicios profesionales de consultoría y soporte IT en Buenos Aires.',
   },

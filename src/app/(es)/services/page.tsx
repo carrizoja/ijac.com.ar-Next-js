@@ -6,7 +6,7 @@ import { PrimaryButton } from "../../components/ui/PrimaryButton";
 import { SecondaryButton } from "../../components/ui/SecondaryButton";
 import { services } from "../../../data/services";
 import { businessPostalAddress } from "@/data/business";
-import { getSeoAlternates } from "@/i18n/seo";
+import { getSeoAlternates, SITE_SHARE_IMAGE_URL, siteShareImage } from "@/i18n/seo";
 import { getServiceScopeItems } from "@/i18n/services/catalog";
 
 export const metadata: Metadata = {
@@ -29,6 +29,7 @@ export const metadata: Metadata = {
   ],
   alternates: getSeoAlternates("/services", "es"),
   openGraph: {
+    images: [siteShareImage],
     title: "Servicios de iJac IT Solutions en Almagro, CABA",
     description:
       "Explorá los servicios de tecnología de iJac IT Solutions: soporte técnico, armado de PC Gamer, desarrollo web, ciberseguridad, redes, UX UI, datos e IA.",
@@ -37,6 +38,8 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    card: "summary_large_image",
+    images: [SITE_SHARE_IMAGE_URL],
     title: "Servicios de iJac IT Solutions en Almagro, CABA",
     description:
       "Descubrí todos los servicios IT de iJac IT Solutions en Almagro y Buenos Aires: soporte técnico, armado de PC Gamer y desarrollo web.",

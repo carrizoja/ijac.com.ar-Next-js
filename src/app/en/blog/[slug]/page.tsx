@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { BlogPostJsonLd } from "@/app/components/blog/BlogPostJsonLd";
 import { BlogPostView } from "@/app/components/blog/BlogPostView";
-import { getBlogPostAlternates } from "@/i18n/seo";
+import { getBlogPostAlternates, SITE_SHARE_IMAGE_URL } from "@/i18n/seo";
 import { getBlogPostBySlug, getBlogPostPair, getBlogPosts } from "@/lib/blog";
 import { coverShareUrl, SHARE_HEIGHT, SHARE_WIDTH } from "@/lib/blog/cover";
 
@@ -12,10 +12,6 @@ type BlogPostPageProps = {
 };
 
 export const dynamicParams = false;
-
-/** The layout's default share image, used when a post has no cover. */
-const SITE_SHARE_IMAGE =
-  "https://res.cloudinary.com/dovghglgj/image/upload/f_auto,q_auto:best,w_1200,h_630/v1755013017/ijac/logo_ijac_pos.png";
 
 export async function generateStaticParams() {
   return getBlogPosts("en").map((post) => ({ slug: post.slug }));
@@ -26,7 +22,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = getBlogPostBySlug(slug, "en");
   const pair = post && getBlogPostPair(post.id);
   if (!post || !pair) return {};
-  const shareImage = post.cover ? coverShareUrl(post.cover) : SITE_SHARE_IMAGE;
+  const shareImage = post.cover ? coverShareUrl(post.cover) : SITE_SHARE_IMAGE_URL;
 
   return {
     title: post.title + " | iJac IT Solutions",

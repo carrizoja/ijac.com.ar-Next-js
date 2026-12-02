@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { BlogPostList } from "@/app/components/blog/BlogPostList";
 import { blogContent } from "@/i18n/blog";
-import { getSeoAlternates } from "@/i18n/seo";
+import { getSeoAlternates, SITE_SHARE_IMAGE_URL, siteShareImage } from "@/i18n/seo";
 import { getBlogPosts } from "@/lib/blog";
 
 const copy = blogContent.es;
@@ -12,11 +12,19 @@ export const metadata: Metadata = {
   description: copy.metaDescription,
   alternates: getSeoAlternates("/blog", "es"),
   openGraph: {
+    images: [siteShareImage],
     title: copy.metaTitle,
     description: copy.metaDescription,
     type: "website",
     locale: "es_AR",
     siteName: "iJac IT Solutions",
+  },
+  // Set explicitly: page metadata replaces the layout's twitter block wholesale.
+  twitter: {
+    card: "summary_large_image",
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    images: [SITE_SHARE_IMAGE_URL],
   },
 };
 

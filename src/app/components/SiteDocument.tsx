@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import type { Locale } from "@/i18n/routing";
-import { getSeoAlternates } from "@/i18n/seo";
+import { getSeoAlternates, SITE_SHARE_IMAGE_URL, siteShareImage } from "@/i18n/seo";
 import { NavbarIjac } from "./Navbarijac";
 import { HamburgerMenu } from "./HamburgerMenu";
 import Footer from "./Footer";
@@ -84,14 +84,7 @@ export const spanishMetadata: Metadata = {
     description: "Hacemos ingeniería para un mundo más inteligente. Desarrollo web, Apps, WebApps y consultoría IT a nivel global.",
     url: 'https://ijac.com.ar',
     siteName: 'iJac IT Solutions',
-    images: [
-      {
-        url: 'https://res.cloudinary.com/dovghglgj/image/upload/f_auto,q_auto:best,w_1200,h_630/v1755013017/ijac/logo_ijac_pos.png',
-        width: 1200,
-        height: 630,
-        alt: 'iJac IT Solutions',
-      },
-    ],
+    images: [siteShareImage],
     locale: 'es_AR',
     type: 'website',
   },
@@ -99,7 +92,7 @@ export const spanishMetadata: Metadata = {
     card: 'summary_large_image',
     title: "iJac IT Solutions",
     description: "Hacemos ingeniería para un mundo más inteligente. Desarrollo web, sistemas empresariales y consultoría IT.",
-    images: ['https://res.cloudinary.com/dovghglgj/image/upload/f_auto,q_auto:best,w_1200,h_630/v1755013017/ijac/logo_ijac_pos.png'],
+    images: [SITE_SHARE_IMAGE_URL],
   },
   robots: {
     index: true,
