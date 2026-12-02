@@ -1,4 +1,4 @@
-const googleBusinessProfileUrl =
+export const googleBusinessProfileUrl =
   "https://www.google.com/search?q=iJac+IT+Solutions&stick=H4sIAAAAAAAA_-NgU1IxqEhMMTIzSDY2TzEwSDI3SkmzMqgwszAyM7RINTYzNzG0NDJZxCqY6ZWYrOAZohCcn1NakpmfVwwAds0hmTwAAAA&hl=en&mat=CWkwyxYrUb-hElYBTVDHnpR83i7F5XykXyrKvYbyIuGJiZ3mM6P4BmbAp-21ZWHFgMdfLFvKj7aJlTNYXqBtx4FFcV3rxqA__RgnjPZsM1PHGy54NxYr2vgXCi0eySzeYg&authuser=0";
 
 // reviewedAt is the review's month (YYYY-MM). Google shows only relative ages

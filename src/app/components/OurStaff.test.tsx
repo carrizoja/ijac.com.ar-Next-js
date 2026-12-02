@@ -41,6 +41,12 @@ function imageUrl(img: HTMLElement) {
 }
 
 describe("OurStaff", () => {
+  it("names the heading with a space between its two parts", () => {
+    render(<OurStaff />);
+
+    expect(screen.getByRole("heading", { level: 2, name: "Nuestro Equipo" })).toBeInTheDocument();
+  });
+
   it("loads each team photo as a face-centered avatar-sized image", () => {
     render(<OurStaff />);
 

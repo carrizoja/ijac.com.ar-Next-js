@@ -55,8 +55,8 @@ export function OurStaff({ locale = 'es' }: { locale?: Locale }) {
           variants={titleVariants}
         >
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            {content.headingPart1}
-            <span className="text-brand-purple dark:text-brand-purple-light ml-3">
+            {content.headingPart1}{" "}
+            <span className="text-brand-purple dark:text-brand-purple-light">
               {content.headingPart2}
             </span>
           </h2>

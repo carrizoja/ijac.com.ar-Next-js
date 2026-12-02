@@ -1,8 +1,11 @@
 import type { Locale } from "../routing";
 
 interface AboutStatsCopy {
-  projectsCompleted: string;
-  clientSatisfaction: string;
+  founded: string;
+  computersRepaired: string;
+  /** Decimal mark for the rating ("5,0" / "5.0"). */
+  decimalSeparator: string;
+  googleRating: (reviewCount: number) => string;
 }
 
 export interface AboutContent {
@@ -22,16 +25,18 @@ export interface AboutContent {
 export const aboutContent: Record<Locale, AboutContent> = {
   es: {
     heading: "Expertos en Transformación Digital",
-    subheading: "Somos una empresa líder en desarrollo web y soporte técnico en Argentina",
+    subheading: "Soporte técnico y desarrollo web para empresas y particulares en Argentina",
     highlightPrefix: "En ",
     highlightedName: "iJac IT Solutions",
     highlightSuffix:
-      ", somos una empresa de software en Argentina con sede en Almagro, Buenos Aires,especializada en brindar soluciones informáticas que impulsen el crecimiento de tu negocio.",
+      ", somos una empresa de software en Argentina con sede en Almagro, Buenos Aires, especializada en brindar soluciones informáticas que impulsen el crecimiento de tu negocio.",
     followUp:
       "Nuestro equipo de especialistas trabaja para ofrecer servicios integrales, desde el diseño web hasta el soporte técnico en CABA, garantizando una consultoría IT de primer nivel adaptada al mercado argentino y regional.",
     stats: {
-      projectsCompleted: "Proyectos Completados",
-      clientSatisfaction: "Satisfacción del Cliente",
+      founded: "Año de fundación",
+      computersRepaired: "Computadoras reparadas",
+      decimalSeparator: ",",
+      googleRating: (reviewCount) => `Calificación en Google, ${reviewCount} reseñas`,
     },
     missionTitle: "Nuestra Misión",
     missionBody:
@@ -41,7 +46,7 @@ export const aboutContent: Record<Locale, AboutContent> = {
   },
   en: {
     heading: "Experts in Digital Transformation",
-    subheading: "We are a leading web development and technical support company in Argentina",
+    subheading: "Technical support and web development for businesses and individuals in Argentina",
     highlightPrefix: "At ",
     highlightedName: "iJac IT Solutions",
     highlightSuffix:
@@ -49,8 +54,10 @@ export const aboutContent: Record<Locale, AboutContent> = {
     followUp:
       "Our team of specialists works to deliver comprehensive services, from web design to technical support in CABA, ensuring first-class IT consulting tailored to the Argentine and regional market.",
     stats: {
-      projectsCompleted: "Completed Projects",
-      clientSatisfaction: "Client Satisfaction",
+      founded: "Founded",
+      computersRepaired: "Computers repaired",
+      decimalSeparator: ".",
+      googleRating: (reviewCount) => `Google rating, ${reviewCount} reviews`,
     },
     missionTitle: "Our Mission",
     missionBody:

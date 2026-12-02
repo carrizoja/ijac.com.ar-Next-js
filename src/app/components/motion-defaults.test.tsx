@@ -21,8 +21,8 @@ describe("content is visible before animations run", () => {
 
   it("About ships its real stats, not a counter stuck at zero, in the static HTML", () => {
     const markup = renderToStaticMarkup(<About locale="es" />);
-    expect(markup).toContain("150+");
-    expect(markup).toContain("100%");
+    expect(markup).toContain("300+");
+    expect(markup).toContain("2013");
   });
 
   it("OurStaff ships no section content at opacity 0 in the static HTML", () => {
