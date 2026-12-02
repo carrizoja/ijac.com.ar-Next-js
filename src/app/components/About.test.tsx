@@ -131,6 +131,14 @@ describe("About", () => {
     expect(innovation.querySelector("svg")).not.toBeNull();
   });
 
+  it("shows the stat numbers in the text color, leaving purple to the mission card", () => {
+    render(<About />);
+
+    const year = screen.getByText("Año de fundación").previousElementSibling!;
+    expect(year).toHaveClass("text-gray-900", "dark:text-white");
+    expect(year.className).not.toMatch(/purple/);
+  });
+
   it("passes the active locale down to OurStaff", () => {
     render(<About locale="en" />);
     expect(screen.getByTestId("our-staff")).toHaveAttribute("data-locale", "en");
