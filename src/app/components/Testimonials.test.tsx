@@ -25,7 +25,23 @@ vi.mock("swiper/css/effect-flip", () => ({}));
 
 import Testimonials from "./Testimonials";
 
+/** next/image wraps src in /_next/image?url=… under test; the site itself ships it as is. */
+function imageUrl(img: HTMLElement) {
+  const src = img.getAttribute("src") ?? "";
+  return new URL(src, "http://localhost").searchParams.get("url") ?? src;
+}
+
 describe("Testimonials", () => {
+  it("loads reviewer photos at avatar size", () => {
+    render(<Testimonials />);
+
+    const photos = screen.getAllByRole("img").filter((img) => imageUrl(img).includes("res.cloudinary.com"));
+    expect(photos.length).toBeGreaterThan(0);
+    for (const img of photos) {
+      expect(imageUrl(img)).toContain("/image/upload/f_auto,q_auto,c_fill,g_face,w_128,h_128/");
+    }
+  });
+
   it("renders the Spanish heading by default", () => {
     render(<Testimonials />);
 

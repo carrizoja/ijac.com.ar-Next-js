@@ -35,7 +35,21 @@ const cards = [
   },
 ];
 
+/** next/image wraps src in /_next/image?url=… under test; the site itself ships it as is. */
+function imageUrl(img: HTMLElement) {
+  const src = img.getAttribute("src") ?? "";
+  return new URL(src, "http://localhost").searchParams.get("url") ?? src;
+}
+
 describe("FocusCards", () => {
+  it("loads card images at 960px wide instead of the 1600px source size", () => {
+    render(<FocusCards cards={[{ ...cards[0], src: "https://res.cloudinary.com/dovghglgj/image/upload/f_auto,q_auto,c_limit,w_1600/v1/ijac/services/x.jpg" }]} />);
+
+    expect(imageUrl(screen.getByRole("img"))).toBe(
+      "https://res.cloudinary.com/dovghglgj/image/upload/f_auto,q_auto,c_limit,w_960/v1/ijac/services/x.jpg",
+    );
+  });
+
   it("renders every card as a descriptive link to its service detail page", () => {
     render(<FocusCards cards={cards} />);
 

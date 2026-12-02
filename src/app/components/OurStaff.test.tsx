@@ -34,7 +34,21 @@ vi.mock("framer-motion", async () => {
 
 import { OurStaff } from "./OurStaff";
 
+/** next/image wraps src in /_next/image?url=… under test; the site itself ships it as is. */
+function imageUrl(img: HTMLElement) {
+  const src = img.getAttribute("src") ?? "";
+  return new URL(src, "http://localhost").searchParams.get("url") ?? src;
+}
+
 describe("OurStaff", () => {
+  it("loads each team photo as a face-centered avatar-sized image", () => {
+    render(<OurStaff />);
+
+    for (const img of screen.getAllByRole("img")) {
+      expect(imageUrl(img)).toContain("/image/upload/f_auto,q_auto,c_fill,g_face,w_160,h_160/");
+    }
+  });
+
   it("renders the Spanish two-part heading and description by default", () => {
     render(<OurStaff />);
 

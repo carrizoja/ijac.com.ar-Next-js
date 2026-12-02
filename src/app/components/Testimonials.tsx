@@ -23,6 +23,7 @@ import "swiper/css/effect-flip";
 import { testimonials } from "../../data/testimonials.js";
 import { testimonialsContent } from "@/i18n/home/testimonials";
 import type { Locale } from "@/i18n/routing";
+import { cloudinaryImage } from "@/app/lib/cloudinary";
 
 interface Testimonial {
   id: number;
@@ -88,7 +89,7 @@ const TestimonialsSection = ({ locale = "es" }: { locale?: Locale }) => {
               <div className="flex flex-col items-center text-center h-full">
                 {testimonial.image_avatar ? (
                   <Image
-                    src={testimonial.image_avatar}
+                    src={cloudinaryImage(testimonial.image_avatar, "f_auto,q_auto,c_fill,g_face,w_128,h_128")}
                     alt={testimonial.name}
                     width={64}
                     height={64}

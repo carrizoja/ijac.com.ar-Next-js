@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { staffMembers } from '../../data/staff.js';
 import { staffContent } from '@/i18n/home/staff';
 import type { Locale } from '@/i18n/routing';
+import { cloudinaryImage } from "@/app/lib/cloudinary";
 
 
 export function OurStaff({ locale = 'es' }: { locale?: Locale }) {
@@ -89,7 +90,7 @@ export function OurStaff({ locale = 'es' }: { locale?: Locale }) {
                 <div className="flex justify-center mb-4">
                   <div className="w-20 h-20 rounded-full overflow-hidden shadow-lg group-hover:shadow-xl transition-all duration-300 ring-2 ring-white dark:ring-neutral-700">
                     <Image 
-                      src={member.avatar} 
+                      src={cloudinaryImage(member.avatar, "f_auto,q_auto,c_fill,g_face,w_160,h_160")} 
                       alt={member.name}
                       title={member.name}
                       width={80}

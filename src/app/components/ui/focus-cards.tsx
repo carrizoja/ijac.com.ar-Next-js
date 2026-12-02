@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { cloudinaryImage } from "@/app/lib/cloudinary";
 
 const isFirstCard = (index: number) => index === 0;
 
@@ -39,7 +40,8 @@ export const Card = React.memo(
       )}
     >
       <Image
-        src={card.src}
+        // Cards show at most ~460px wide (about 920px on 2x screens).
+        src={cloudinaryImage(card.src, "f_auto,q_auto,c_limit,w_960")}
         alt={card.alt}
         title={card.alt}
         loading={isFirstCard(index) ? "eager" : "lazy"}
