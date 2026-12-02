@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import type { Locale } from "@/i18n/routing";
 import { getSeoAlternates, SITE_SHARE_IMAGE_URL, siteShareImage } from "@/i18n/seo";
@@ -14,22 +14,23 @@ import { ClientRedirect } from "./ClientRedirect";
 import { themeBootstrapScript } from "../lib/theme";
 import { consentBootstrapScript } from "../lib/consent";
 
-// Body text. The weights are the ones the site uses (normal, medium, semibold, bold).
-const plexSans = IBM_Plex_Sans({
+// Self-hosted (src/app/fonts, OFL), so the build never depends on Google Fonts. Each file is
+// the variable font's latin subset, which covers every weight the site uses; the Arial
+// fallback is size-adjusted to it so the swap doesn't shift the layout.
+const plexSans = localFont({
+  src: [{ path: "../fonts/IBMPlexSans-latin.woff2", weight: "100 700", style: "normal" }],
   variable: "--font-plex-sans",
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
   display: "swap",
   preload: true,
-  adjustFontFallback: true,
+  adjustFontFallback: "Arial",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = localFont({
+  src: [{ path: "../fonts/SpaceGrotesk-latin.woff2", weight: "300 700", style: "normal" }],
   variable: "--font-space-grotesk",
-  subsets: ["latin"],
   display: "swap",
   preload: true,
-  adjustFontFallback: true,
+  adjustFontFallback: "Arial",
 });
 
 export const siteViewport: Viewport = {
@@ -131,8 +132,6 @@ export default function SiteDocument({
           the theme script — inline and synchronous, never deferred.
         */}
         <script dangerouslySetInnerHTML={{ __html: consentBootstrapScript }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="preload" as="image" href="/ijac-logo.png" fetchPriority="high" />
