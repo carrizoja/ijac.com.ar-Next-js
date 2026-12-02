@@ -57,7 +57,7 @@ carries the correct build-time `<html lang>`:
 
 - `src/app/(es)/layout.tsx` — Spanish root layout. `(es)` is a route group, so it adds nothing to the URL. Uses `spanishMetadata` from `SiteDocument`.
 - `src/app/en/layout.tsx` — English root layout. Only sets `metadataBase`; English pages supply their own metadata.
-- `src/app/components/SiteDocument.tsx` — the shared `<html>`/`<body>` both layouts render with a `locale` prop. It owns fonts (Inter + Space Grotesk via `next/font`), the theme bootstrap script, Google Analytics, and the chrome (NavbarIjac at ≥760px, HamburgerMenu below, Footer, AIChat, CookieConsent, ClientRedirect, PerformanceMonitor). Change document-wide concerns here, not in a layout.
+- `src/app/components/SiteDocument.tsx` — the shared `<html>`/`<body>` both layouts render with a `locale` prop. It owns fonts (IBM Plex Sans + Space Grotesk via `next/font`), the theme bootstrap script, Google Analytics, and the chrome (NavbarIjac at ≥760px, HamburgerMenu below, Footer, AIChat, CookieConsent, ClientRedirect, PerformanceMonitor). Change document-wide concerns here, not in a layout.
 - `src/app/global-not-found.tsx` — the 404 is a complete document (`experimental.globalNotFound` in `next.config.ts`), rendered through `SiteDocument` with `locale="es"`.
 
 Routes (Spanish under `src/app/(es)/`, English under `src/app/en/`):
@@ -80,7 +80,7 @@ Routes (Spanish under `src/app/(es)/`, English under `src/app/en/`):
 ### Styling
 
 - **Tailwind CSS v4** configured via `@import "tailwindcss"` in `src/app/globals.css` — there is no `tailwind.config.ts`. Theme tokens (colors, radii, fonts) are defined as CSS variables under `@theme inline` in `globals.css` and overridden in `.dark`.
-- Fonts: Inter (`--font-inter`, body) and Space Grotesk (`--font-space-grotesk`, headings) loaded via `next/font/google`; SphereFez declared via `@font-face` from `/public/fonts/`. Use the `font-heading` / `font-body` utility classes from `globals.css`.
+- Fonts: IBM Plex Sans (`--font-plex-sans`, body) and Space Grotesk (`--font-space-grotesk`, headings) loaded via `next/font/google`; SphereFez declared via `@font-face` from `/public/fonts/`. Use the `font-heading` / `font-body` utility classes from `globals.css`.
 - shadcn/ui is configured (`components.json`, "new-york" style, lucide icons, `@/components/ui` alias) but components live under `src/app/components/ui/` rather than `src/components/ui/` — the shadcn alias resolves there because of the `@/* → ./src/*` path mapping plus how files are referenced. New shadcn components added via the CLI may land in a different path; verify before importing.
 - `cn()` helper at `src/app/lib/utils.tsx` (clsx + tailwind-merge).
 

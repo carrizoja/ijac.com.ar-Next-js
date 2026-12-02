@@ -25,7 +25,7 @@ export function BlogPostView({ post, locale }: { post: BlogPost; locale: Locale 
           <p className="mb-4 inline-flex rounded-full border border-green-600/30 bg-green-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-green-800 dark:border-green-400/30 dark:bg-green-400/10 dark:text-green-300">
             {copy.typeLabel[post.type]}
           </p>
-          <h1 className="font-heading text-4xl font-bold leading-tight text-neutral-900 dark:text-white sm:text-5xl">
+          <h1 className="font-heading text-4xl font-bold leading-tight text-balance text-neutral-900 dark:text-white sm:text-5xl">
             {post.title}
           </h1>
           <p className="mt-4 flex flex-wrap gap-x-3 text-sm text-neutral-600 dark:text-neutral-400">
