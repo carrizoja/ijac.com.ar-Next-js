@@ -205,11 +205,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <h2 className="text-2xl font-bold font-heading text-neutral-900 dark:text-white sm:text-3xl">
                 {serviceDetailContent.es.faqHeading}: {service.title}
               </h2>
-              <div className="mt-6 grid gap-6 md:grid-cols-2">
+              <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
                 {service.faqs.map((faq) => (
                   <div
                     key={faq.question}
-                    className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 dark:border-white/10 dark:bg-white/[0.03] sm:p-6"
+                    className="border-t border-neutral-200 pt-6 dark:border-white/10"
                   >
                     <h3 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white">
                       {faq.question}
