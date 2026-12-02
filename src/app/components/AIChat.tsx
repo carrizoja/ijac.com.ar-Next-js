@@ -291,7 +291,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
         </AnimatePresence>
         {!isOpen && (
           <span aria-hidden="true" className="absolute right-0 top-0 h-3 w-3 rounded-full bg-red-500">
-            <span className="block h-full w-full animate-ping rounded-full bg-red-400" />
+            <span className="block h-full w-full motion-safe:animate-ping rounded-full bg-red-400" />
           </span>
         )}
       </motion.button>
@@ -386,7 +386,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
                   <span className="sr-only">{content.typingStatusText}</span>
                   <div aria-hidden="true" className="flex space-x-1 rounded-lg rounded-bl-none bg-gray-100 p-3 dark:bg-neutral-800">
                     {[0, 1, 2].map((dot) => (
-                      <span key={dot} className="h-2 w-2 animate-bounce rounded-full bg-gray-400" style={{ animationDelay: `${dot * 0.1}s` }} />
+                      <span key={dot} className="h-2 w-2 motion-safe:animate-bounce rounded-full bg-gray-400" style={{ animationDelay: `${dot * 0.1}s` }} />
                     ))}
                   </div>
                 </div>

@@ -8,9 +8,12 @@ import type { Locale } from "@/i18n/routing";
 
 // Move the hook outside the component
 function useCountAnimation(target: number, duration: number = 2000) {
-  const [count, setCount] = React.useState(0);
+  // Start at the real number so the static HTML, and visitors who prefer reduced
+  // motion, see it; everyone else watches it count up from zero.
+  const [count, setCount] = React.useState(target);
 
   React.useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     let startTime: number;
     const animate = (currentTime: number) => {
       if (!startTime) startTime = currentTime;
@@ -87,16 +90,16 @@ export function About({ locale = "es" }: { locale?: Locale }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
             transition={{ duration: 0.6 }}
             className="text-3xl md:text-4xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 bg-clip-text text-transparent font-heading"
           >
             {content.heading}
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
           >
@@ -106,8 +109,8 @@ export function About({ locale = "es" }: { locale?: Locale }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ x: -20 }}
+            whileInView={{ x: 0 }}
             transition={{ duration: 0.6 }}
             className="space-y-6"
           >
@@ -136,8 +139,8 @@ export function About({ locale = "es" }: { locale?: Locale }) {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ x: 20 }}
+            whileInView={{ x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative"
           >

@@ -9,6 +9,7 @@ import Footer from "./Footer";
 import { AIChat } from "./AIChat";
 import { PerformanceMonitor } from "./PerformanceMonitor";
 import { CookieConsent } from "./CookieConsent";
+import { MotionPreferences } from "./MotionPreferences";
 import { ClientRedirect } from "./ClientRedirect";
 import { themeBootstrapScript } from "../lib/theme";
 import { consentBootstrapScript } from "../lib/consent";
@@ -162,18 +163,20 @@ export default function SiteDocument({
         </Script>
         <PerformanceMonitor />
         <ClientRedirect />
-        <div className="min-h-screen overflow-x-hidden">
-          <div className="hidden min-[760px]:block">
-            <NavbarIjac />
+        <MotionPreferences>
+          <div className="min-h-screen overflow-x-hidden">
+            <div className="hidden min-[760px]:block">
+              <NavbarIjac />
+            </div>
+            <div className="block min-[760px]:hidden">
+              <HamburgerMenu />
+            </div>
+            {children}
+            <AIChat />
+            <Footer />
           </div>
-          <div className="block min-[760px]:hidden">
-            <HamburgerMenu />
-          </div>
-          {children}
-          <AIChat />
-          <Footer />
-        </div>
-        <CookieConsent />
+          <CookieConsent />
+        </MotionPreferences>
       </body>
     </html>
   );

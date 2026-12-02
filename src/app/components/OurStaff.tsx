@@ -11,9 +11,8 @@ import type { Locale } from '@/i18n/routing';
 export function OurStaff({ locale = 'es' }: { locale?: Locale }) {
   const content = staffContent[locale];
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     visible: {
-      opacity: 1,
       transition: {
         staggerChildren: 0.1,
         delayChildren: 0.3
@@ -22,30 +21,23 @@ export function OurStaff({ locale = 'es' }: { locale?: Locale }) {
   };
 
   const itemVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 20,
-      scale: 0.9
-    },
-    visible: { 
-      opacity: 1, 
+    hidden: { y: 20 },
+    visible: {
       y: 0,
-      scale: 1,
       transition: {
         duration: 0.5,
-        ease: [0.4, 0, 0.2, 1] as const
+        ease: [0.16, 1, 0.3, 1] as const
       }
     }
   };
 
   const titleVariants = {
-    hidden: { opacity: 0, y: -30 },
-    visible: { 
-      opacity: 1, 
+    hidden: { y: -16 },
+    visible: {
       y: 0,
       transition: {
         duration: 0.6,
-        ease: [0.4, 0, 0.2, 1] as const
+        ease: [0.16, 1, 0.3, 1] as const
       }
     }
   };
