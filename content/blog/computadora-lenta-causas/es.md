@@ -5,6 +5,8 @@ slug: "computadora-lenta-causas"
 date: "2026-12-02"
 type: "guide"
 service: "soporte-tecnico-pc-mac-apple"
+cover: "https://res.cloudinary.com/dovghglgj/image/upload/a_-90/v1796245047/ijac/blog/photo_2026-12-02_17-57-12_zwqwt0.jpg"
+coverAlt: "Un disco rígido mecánico WD de 1 TB junto a un disco sólido Gigabyte"
 ---
 
 ## Lo que se nota
