@@ -5,6 +5,8 @@ slug: "slow-computer-causes"
 date: "2026-12-02"
 type: "guide"
 service: "soporte-tecnico-pc-mac-apple"
+cover: "https://res.cloudinary.com/dovghglgj/image/upload/a_-90/v1796245047/ijac/blog/photo_2026-12-02_17-57-12_zwqwt0.jpg"
+coverAlt: "A 1 TB WD mechanical hard drive next to a Gigabyte solid-state drive"
 ---
 
 ## What you notice
