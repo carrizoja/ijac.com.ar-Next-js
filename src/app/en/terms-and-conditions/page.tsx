@@ -71,9 +71,9 @@ export default function EnglishTerms() {
               <p className="text-gray-700 dark:text-gray-300 mb-4">
                 This website uses cookies to improve the user experience and analyze web traffic.
               </p>
-              <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg mb-4">
-                <h4 className="font-semibold text-blue-800 dark:text-blue-300 mb-2">Types of cookies we use:</h4>
-                <ul className="list-disc list-inside text-blue-700 dark:text-blue-300 space-y-1">
+              <div className="bg-brand-purple-soft dark:bg-brand-purple/20 p-4 rounded-lg mb-4">
+                <h4 className="font-semibold text-brand-purple dark:text-brand-purple-light mb-2">Types of cookies we use:</h4>
+                <ul className="list-disc list-inside text-brand-purple dark:text-brand-purple-light space-y-1">
                   <li><strong>Essential cookies:</strong> Required for the site&apos;s basic operation</li>
                   <li><strong>Analytics cookies:</strong> Google Analytics, to improve our services</li>
                   <li><strong>Preference cookies:</strong> Remember your settings</li>

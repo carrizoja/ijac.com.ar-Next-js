@@ -56,7 +56,7 @@ export function Breadcrumbs({
                 <a 
                   href={item.href} 
                   title={linkTitle[locale](item.name)}
-                  className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"
+                  className="hover:text-brand-link dark:hover:text-brand-green transition-colors duration-200"
                 >
                   {item.name}
                 </a>

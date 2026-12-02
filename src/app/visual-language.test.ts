@@ -36,6 +36,10 @@ describe("visual language", () => {
     expect(offenders(/\b(?:[a-z]+:)*(?:from|via|to)-(?:blue|indigo|violet|purple|pink)-/)).toEqual([]);
   });
 
+  it("uses no blue or violet: links take the brand link green, accents the brand purple", () => {
+    expect(offenders(/\b(?:[a-z-]+:)*(?:text|bg|border|ring|from|via|to|decoration|outline)-(?:blue|violet|indigo)-\d/)).toEqual([]);
+  });
+
   it("has no zero-offset glows", () => {
     expect(offenders(/shadow-\[0_0_/)).toEqual([]);
   });

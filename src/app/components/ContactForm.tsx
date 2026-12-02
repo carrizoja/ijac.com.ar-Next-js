@@ -13,7 +13,7 @@ type Status = "idle" | "sending" | "success" | "error";
 
 const inputClass =
   "w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-gray-400 " +
-  "focus:border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-400/40 transition-colors";
+  "focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/40 transition-colors";
 const labelClass = "mb-2 block text-sm font-medium text-gray-200";
 
 async function submitToWeb3Forms(payload: Record<string, string>): Promise<boolean> {

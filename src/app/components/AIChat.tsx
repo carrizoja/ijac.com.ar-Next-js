@@ -252,7 +252,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
         ref={triggerRef}
         type="button"
         onClick={isOpen ? closeChat : openChat}
-        className="fixed bottom-4 right-4 z-[1000] flex h-12 w-12 items-center justify-center rounded-full bg-brand-purple shadow-lg transition-all duration-300 hover:bg-brand-purple-hover hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 focus-visible:ring-offset-2 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
+        className="fixed bottom-4 right-4 z-[1000] flex h-12 w-12 items-center justify-center rounded-full bg-brand-purple shadow-lg transition-all duration-300 hover:bg-brand-purple-hover hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-purple-light focus-visible:ring-offset-2 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label={isOpen ? content.closeLabel : content.openLabel}
@@ -352,7 +352,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
                                 href={source.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="underline underline-offset-2 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                                className="underline underline-offset-2 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple"
                               >
                                 {source.title}
                               </a>
@@ -369,7 +369,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
                           href={business.whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="underline underline-offset-2 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                          className="underline underline-offset-2 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple"
                         >
                           WhatsApp {business.phoneDisplay}
                         </a>
@@ -404,7 +404,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
                       type="button"
                       onClick={() => submitMessage(question)}
                       disabled={isTyping}
-                      className="min-h-7 rounded-full bg-gray-100 px-2 py-1 text-xs transition-colors hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+                      className="min-h-7 rounded-full bg-gray-100 px-2 py-1 text-xs transition-colors hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple disabled:opacity-50 dark:bg-neutral-800 dark:hover:bg-neutral-700"
                     >
                       {question}
                     </button>
@@ -431,7 +431,7 @@ export function AIChat({ chatClient = configuredClient }: AIChatProps = {}) {
                   readOnly={isTyping}
                   placeholder={content.inputPlaceholder}
                   autoComplete="off"
-                  className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 dark:border-gray-600 dark:bg-neutral-800 dark:text-white"
+                  className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-purple disabled:opacity-60 dark:border-gray-600 dark:bg-neutral-800 dark:text-white"
                 />
                 <button
                   type="submit"

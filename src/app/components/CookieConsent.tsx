@@ -158,8 +158,8 @@ export function CookieConsent() {
               <div className="p-6 md:p-8">
                 {/* Header */}
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="flex-shrink-0 w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
-                    <svg className="w-4 h-4 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                  <div className="flex-shrink-0 w-8 h-8 bg-brand-purple-soft dark:bg-brand-purple rounded-full flex items-center justify-center">
+                    <svg className="w-4 h-4 text-brand-purple dark:text-brand-purple-light" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                     </svg>
                   </div>
@@ -172,7 +172,7 @@ export function CookieConsent() {
                       <a 
                         href={localizePath(TERMS_PAGE, locale)} 
                         title={copy.termsTitle}
-                        className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 underline font-medium"
+                        className="text-brand-link hover:text-brand-link-hover dark:text-brand-green dark:hover:text-brand-green-hover underline font-medium"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -182,7 +182,7 @@ export function CookieConsent() {
                       <a 
                         href={localizePath(PRIVACY_PAGE, locale)} 
                         title={copy.privacyTitle}
-                        className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 underline font-medium"
+                        className="text-brand-link hover:text-brand-link-hover dark:text-brand-green dark:hover:text-brand-green-hover underline font-medium"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -202,7 +202,7 @@ export function CookieConsent() {
                   </button>
                   <button
                     onClick={acceptCookies}
-                    className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200 font-medium shadow-lg hover:shadow-xl"
+                    className="px-6 py-2 bg-brand-green hover:bg-brand-green-hover text-neutral-950 rounded-lg transition-colors duration-200 font-medium shadow-lg hover:shadow-xl"
                   >
                     {copy.acceptLabel}
                   </button>

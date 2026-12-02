@@ -84,7 +84,7 @@ const TestimonialsSection = ({ locale = "es" }: { locale?: Locale }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={content.reviewLinkLabel(testimonial.name, testimonial.source)}
-              className="block bg-gradient-to-br from-gray-900 via-gray-800 to-black rounded-xl shadow-lg p-4 sm:p-6 min-h-[360px] w-full max-w-md mx-auto border border-gray-700/50 transition-colors hover:border-brand-green/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-400 focus-visible:ring-offset-4 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-950"
+              className="block bg-gradient-to-br from-gray-900 via-gray-800 to-black rounded-xl shadow-lg p-4 sm:p-6 min-h-[360px] w-full max-w-md mx-auto border border-gray-700/50 transition-colors hover:border-brand-green/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-green focus-visible:ring-offset-4 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-950"
             >
               <div className="flex flex-col items-center text-center h-full">
                 {testimonial.image_avatar ? (
@@ -93,11 +93,11 @@ const TestimonialsSection = ({ locale = "es" }: { locale?: Locale }) => {
                     alt={testimonial.name}
                     width={64}
                     height={64}
-                    className="mb-4 h-16 w-16 rounded-full border-2 border-blue-400 object-cover shadow-md"
+                    className="mb-4 h-16 w-16 rounded-full border-2 border-brand-purple-light object-cover shadow-md"
                   />
                 ) : (
                   <div
-                    className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-blue-400 bg-blue-950 text-lg font-bold text-blue-100 shadow-md"
+                    className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-brand-purple-light bg-brand-purple-deep text-lg font-bold text-brand-purple-soft shadow-md"
                     aria-hidden="true"
                   >
                     {testimonial.avatarInitials}
@@ -123,7 +123,7 @@ const TestimonialsSection = ({ locale = "es" }: { locale?: Locale }) => {
                   <time dateTime={testimonial.reviewedAt} className="text-gray-400 text-sm">
                     {content.reviewDate(testimonial.reviewedAt)}
                   </time>
-                  <p className="mt-2 text-blue-400 text-sm font-semibold">
+                  <p className="mt-2 text-brand-green text-sm font-semibold">
                     {content.sourceLabel(testimonial.source)}
                     <span aria-hidden="true"> ↗</span>
                   </p>
