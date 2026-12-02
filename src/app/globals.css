@@ -19,6 +19,9 @@
 @theme {
   --color-brand-green: #6abd45;
   --color-brand-green-hover: #7fcb5b;
+  /* Link text on light grounds: the logo green darkened to 5.6:1 on white. Dark grounds use brand-green. */
+  --color-brand-link: #3a7524;
+  --color-brand-link-hover: #2f6a1d;
   --color-brand-purple: #6c2366;
   --color-brand-purple-hover: #581c53;
   --color-brand-purple-light: #e0a3d9;

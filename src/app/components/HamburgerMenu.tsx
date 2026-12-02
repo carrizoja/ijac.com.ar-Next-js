@@ -156,7 +156,7 @@ export function HamburgerMenu() {
                             {item.label}
                           </span>
                           <motion.div
-                            className="absolute right-6 top-1/2 transform -translate-y-1/2 text-gray-600 dark:text-gray-400 group-hover:text-gray-800 dark:group-hover:text-blue-400"
+                            className="absolute right-6 top-1/2 transform -translate-y-1/2 text-gray-600 dark:text-gray-400 group-hover:text-gray-800 dark:group-hover:text-brand-green"
                             whileHover={{ x: 4 }}
                             transition={{ duration: 0.2 }}
                           >
@@ -174,7 +174,7 @@ export function HamburgerMenu() {
                             {item.label}
                           </span>
                           <motion.div
-                            className="absolute right-6 top-1/2 transform -translate-y-1/2 text-gray-600 dark:text-gray-400 group-hover:text-gray-800 dark:group-hover:text-blue-400"
+                            className="absolute right-6 top-1/2 transform -translate-y-1/2 text-gray-600 dark:text-gray-400 group-hover:text-gray-800 dark:group-hover:text-brand-green"
                             whileHover={{ x: 4 }}
                             transition={{ duration: 0.2 }}
                           >

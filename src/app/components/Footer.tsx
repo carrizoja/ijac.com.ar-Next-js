@@ -82,7 +82,7 @@ const Footer = () => {
             <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-emerald-300 mb-4">
               {copy.servicesHeading}
             </h3>
-            <ul className="space-y-2 text-pretty text-sm text-violet-100">
+            <ul className="space-y-2 text-pretty text-sm text-brand-purple-soft">
               {footerServices.map((service) => (
                 <li key={service.slugEs}>
                   <Link
@@ -101,7 +101,7 @@ const Footer = () => {
             <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-emerald-300 mb-4">
               {copy.contactHeading}
             </h3>
-            <address className="not-italic space-y-2 text-sm text-violet-100">
+            <address className="not-italic space-y-2 text-sm text-brand-purple-soft">
               <p>{copy.locationLabel}</p>
               <p>{copy.hoursLabel}</p>
               <p>
@@ -129,10 +129,10 @@ const Footer = () => {
           <div className="flex flex-col justify-between items-center space-y-4 md:space-y-0">
             {/* Copyright */}
             <div className="text-center">
-              <p className="text-sm text-violet-200">
+              <p className="text-sm text-brand-purple-light">
                 {copy.copyright(currentYear)}
               </p>
-              <p className="text-xs text-violet-200 mt-1">
+              <p className="text-xs text-brand-purple-light mt-1">
                 {copy.poweredBy}{" "}
                 <a
                   href="https://josecarrizo-dev.com"
@@ -152,7 +152,7 @@ const Footer = () => {
               <button
                 type="button"
                 onClick={requestConsentWithdrawal}
-                className="mt-2 text-xs text-violet-200 underline underline-offset-4 transition-colors hover:text-emerald-300"
+                className="mt-2 text-xs text-brand-purple-light underline underline-offset-4 transition-colors hover:text-emerald-300"
               >
                 {copy.cookieSettingsLabel}
               </button>

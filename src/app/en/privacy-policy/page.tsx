@@ -102,7 +102,7 @@ export default function EnglishPrivacyPolicy() {
                 You can opt out of Google Analytics here:
                 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer"
                    title="Download the browser add-on that disables Google Analytics"
-                   className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 underline ml-1">
+                   className="text-brand-link hover:text-brand-link-hover dark:text-brand-green dark:hover:text-brand-green-hover underline ml-1">
                   Google Analytics Opt-out
                 </a>
               </p>

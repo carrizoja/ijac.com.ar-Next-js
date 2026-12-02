@@ -67,9 +67,9 @@ export default function TerminosYCondiciones() {
               <p className="text-gray-700 dark:text-gray-300 mb-4">
                 Este sitio web utiliza cookies para mejorar la experiencia del usuario y analizar el tráfico web.
               </p>
-              <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg mb-4">
-                <h4 className="font-semibold text-blue-800 dark:text-blue-300 mb-2">Tipos de cookies que utilizamos:</h4>
-                <ul className="list-disc list-inside text-blue-700 dark:text-blue-300 space-y-1">
+              <div className="bg-brand-purple-soft dark:bg-brand-purple/20 p-4 rounded-lg mb-4">
+                <h4 className="font-semibold text-brand-purple dark:text-brand-purple-light mb-2">Tipos de cookies que utilizamos:</h4>
+                <ul className="list-disc list-inside text-brand-purple dark:text-brand-purple-light space-y-1">
                   <li><strong>Cookies esenciales:</strong> Necesarias para el funcionamiento básico del sitio</li>
                   <li><strong>Cookies de análisis:</strong> Google Analytics para mejorar nuestros servicios</li>
                   <li><strong>Cookies de preferencias:</strong> Recordar sus configuraciones</li>
