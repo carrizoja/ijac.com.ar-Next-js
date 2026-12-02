@@ -5,10 +5,8 @@ import { blogContent } from "@/i18n/blog";
 import { formatLongDate } from "@/i18n/dates";
 import { getBlogPostHref, getServiceDetailHref, localizePath, type Locale } from "@/i18n/routing";
 import { getWhatsAppUrl } from "@/i18n/whatsapp";
+import { PrimaryButton } from "@/app/components/ui/PrimaryButton";
 import type { BlogPost } from "@/lib/blog";
-
-const ctaClass =
-  "inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500";
 
 export function BlogPostView({ post, locale }: { post: BlogPost; locale: Locale }) {
   const copy = blogContent[locale];
@@ -60,20 +58,20 @@ export function BlogPostView({ post, locale }: { post: BlogPost; locale: Locale 
               {copy.serviceCtaHeading}
             </h2>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a
+              <PrimaryButton
+                text={copy.serviceCtaLink}
                 href={getServiceDetailHref(post.service, locale)}
-                className={`${ctaClass} bg-neutral-900 text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200`}
-              >
-                {copy.serviceCtaLink}
-              </a>
-              <a
+                colorVariant="green"
+                className="justify-start"
+              />
+              <PrimaryButton
+                text={copy.whatsappCta}
                 href={getWhatsAppUrl(locale)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${ctaClass} bg-green-600 text-white hover:bg-green-700`}
-              >
-                {copy.whatsappCta}
-              </a>
+                colorVariant="cyan"
+                className="justify-start"
+              />
             </div>
           </aside>
         </div>

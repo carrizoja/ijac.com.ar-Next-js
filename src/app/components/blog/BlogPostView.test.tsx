@@ -37,6 +37,17 @@ describe("BlogPostView", () => {
     expect(screen.getByRole("link", { name: "Escribinos por WhatsApp" })).toHaveAttribute("href", getWhatsAppUrl("es"));
   });
 
+  it("renders both calls to action with the site's PrimaryButton style", () => {
+    render(<BlogPostView post={es} locale="es" />);
+
+    const service = screen.getByRole("link", { name: "Ver el servicio" });
+    const whatsapp = screen.getByRole("link", { name: "Escribinos por WhatsApp" });
+    expect(service.querySelector(".bg-gradient-to-r.from-green-500")).not.toBeNull();
+    expect(whatsapp.querySelector(".bg-gradient-to-r.from-cyan-500")).not.toBeNull();
+    expect(whatsapp).toHaveAttribute("target", "_blank");
+    expect(whatsapp).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
   it("shows the updated date and cover only when set", () => {
     const post = { ...es, updated: "2026-12-15", cover: "https://res.cloudinary.com/x/cover.jpg", coverAlt: "Rack de red" };
     render(<BlogPostView post={post} locale="es" />);
