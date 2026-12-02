@@ -49,13 +49,13 @@ describe("BlogPostView", () => {
   });
 
   it("shows the updated date and cover only when set", () => {
-    const post = { ...es, updated: "2026-12-15", cover: "https://res.cloudinary.com/x/cover.jpg", coverAlt: "Rack de red" };
+    const post = { ...es, updated: "2026-12-15", cover: "https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg", coverAlt: "Rack de red" };
     render(<BlogPostView post={post} locale="es" />);
 
     expect(screen.getByText(/Actualizado/)).toHaveTextContent("15 de diciembre de 2026");
     expect(screen.getByRole("img", { name: "Rack de red" })).toHaveAttribute(
       "src",
-      "https://res.cloudinary.com/x/cover.jpg",
+      "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,c_fill,g_auto,w_1600,h_900/v1/blog/cover.jpg",
     );
   });
 
@@ -108,6 +108,15 @@ describe("BlogPostJsonLd", () => {
       author: { "@type": "Person", name: "José Carrizo" },
       publisher: { "@type": "Organization", name: "iJac IT Solutions", url: "https://ijac.com.ar" },
     });
+  });
+
+  it("gives Google the same 16:9 crop of the cover the page shows", () => {
+    const post = { ...es, cover: "https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg", coverAlt: "Rack" };
+    const { container } = render(<BlogPostJsonLd post={post} />);
+
+    expect(jsonLd(container).image).toBe(
+      "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,c_fill,g_auto,w_1600,h_900/v1/blog/cover.jpg",
+    );
   });
 
   it("uses the publication date as dateModified when never updated, and English language", () => {

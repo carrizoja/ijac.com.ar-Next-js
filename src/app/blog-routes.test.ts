@@ -69,7 +69,7 @@ describe("blog post routes", () => {
   });
 
   it("adds the cover to Open Graph and modifiedTime when updated", async () => {
-    pair.es.cover = "https://res.cloudinary.com/x/cover.jpg";
+    pair.es.cover = "https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg";
     pair.es.coverAlt = "Rack";
     pair.es.updated = "2026-12-15";
     const metadata = await esPost.generateMetadata(params("wifi-oficina-caballito"));
@@ -79,7 +79,7 @@ describe("blog post routes", () => {
 
     expect(metadata.openGraph).toMatchObject({
       modifiedTime: "2026-12-15",
-      images: [{ url: "https://res.cloudinary.com/x/cover.jpg", alt: "Rack" }],
+      images: [{ url: "https://res.cloudinary.com/demo/image/upload/f_jpg,q_auto,c_fill,g_auto,w_1200,h_630/v1/blog/cover.jpg", width: 1200, height: 630, alt: "Rack" }],
     });
   });
 
@@ -98,13 +98,13 @@ describe("blog post routes", () => {
     expect(metadata.openGraph).toMatchObject({ images: [{ url: SITE_SHARE_IMAGE }] });
   });
 
-  it("uses the cover as the share image when set", async () => {
-    pair.en.cover = "https://res.cloudinary.com/x/cover.jpg";
+  it("uses a 1200x630 JPEG crop of the cover as the share image when set", async () => {
+    pair.en.cover = "https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg";
     pair.en.coverAlt = "Rack";
     const metadata = await enPost.generateMetadata(params("office-wifi-caballito"));
     delete pair.en.cover;
     delete pair.en.coverAlt;
 
-    expect(metadata.twitter).toMatchObject({ images: ["https://res.cloudinary.com/x/cover.jpg"] });
+    expect(metadata.twitter).toMatchObject({ images: ["https://res.cloudinary.com/demo/image/upload/f_jpg,q_auto,c_fill,g_auto,w_1200,h_630/v1/blog/cover.jpg"] });
   });
 });
