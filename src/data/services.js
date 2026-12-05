@@ -4,6 +4,9 @@ export const services = [
     title: "Ciberseguridad y Protección de Datos para Empresas",
     seoTitle: "Ciberseguridad para Empresas en Almagro, CABA",
     src: "https://res.cloudinary.com/dovghglgj/image/upload/f_auto,q_auto,c_limit,w_1600/v1755037796/ijac/services/cibersecurity_zvy0bl.jpg",
+    // Same-origin copy (Cloudinary f_avif,q_auto,c_limit,w_720) for phones: this is the
+    // first home card and the mobile LCP element, so it skips the Cloudinary connection.
+    mobileSrc: "/images/services/ciberseguridad-720.avif",
     desc: "Control de Firewalls en equipos y routers - Monitoreo de Red Local - Administración de redes y Usuarios - Instalación de Antivirus y Anti Malware - Instalación de cámaras de seguridad",
     seoIntro: "Fortalecemos la seguridad operativa de pymes y equipos de trabajo en Almagro, CABA y Buenos Aires con medidas concretas para prevenir accesos no autorizados, pérdida de información y caídas de servicio.",
     fullDescription:

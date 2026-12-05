@@ -86,4 +86,20 @@ describe("FocusCards", () => {
     expect(details).toHaveClass("opacity-100");
     expect(link).toHaveClass("focus-visible:ring-4");
   });
+
+  it("serves phones a same-origin AVIF of a card that has one, and keeps the Cloudinary image for wider screens", () => {
+    render(<FocusCards cards={[{ ...cards[0], mobileSrc: "/images/services/security-720.avif" }, cards[1]]} />);
+
+    const [withMobile, withoutMobile] = screen.getAllByRole("img");
+    const picture = withMobile.parentElement!;
+    expect(picture.tagName).toBe("PICTURE");
+    const source = picture.querySelector("source")!;
+    expect(source).toHaveAttribute("media", "(max-width: 767px)");
+    expect(source).toHaveAttribute("type", "image/avif");
+    expect(source).toHaveAttribute("srcset", "/images/services/security-720.avif");
+    expect(picture.firstElementChild).toBe(source);
+    expect(imageUrl(withMobile)).toBe("/security.jpg");
+
+    expect(withoutMobile.closest("picture")).toBeNull();
+  });
 });
