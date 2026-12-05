@@ -5,6 +5,7 @@ import {
   CONSENT_ACCEPTED,
   CONSENT_REJECTED,
   CONSENT_STORAGE_KEY,
+  CONSENT_STORED_CLASS,
   CONSENT_WITHDRAW_EVENT,
   consentBootstrapScript,
   requestConsentWithdrawal,
@@ -185,5 +186,39 @@ describe("requestConsentWithdrawal", () => {
     expect(() => requestConsentWithdrawal()).not.toThrow();
 
     vi.unstubAllGlobals();
+  });
+});
+
+describe("stored choice marker", () => {
+  const marked = () => document.documentElement.classList.contains(CONSENT_STORED_CLASS);
+
+  beforeEach(() => {
+    resetGlobals();
+    document.documentElement.classList.remove(CONSENT_STORED_CLASS);
+  });
+  afterEach(resetGlobals);
+
+  // The banner ships in the static HTML; this class hides it before first
+  // paint for a visitor who already chose, the way the theme script works.
+  it.each([CONSENT_ACCEPTED, CONSENT_REJECTED])("marks the document when %s is stored", (choice) => {
+    localStorage.setItem(CONSENT_STORAGE_KEY, choice);
+    runBootstrap();
+
+    expect(marked()).toBe(true);
+  });
+
+  it("leaves the document unmarked for a first visit", () => {
+    runBootstrap();
+
+    expect(marked()).toBe(false);
+  });
+
+  it("leaves the document unmarked when storage cannot be read", () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    runBootstrap();
+
+    expect(marked()).toBe(false);
   });
 });

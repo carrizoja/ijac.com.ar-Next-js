@@ -7,6 +7,13 @@ export const CONSENT_ACCEPTED: ConsentChoice = "accepted";
 export const CONSENT_REJECTED: ConsentChoice = "rejected";
 
 /** Dispatched on `window` when the visitor asks to withdraw a stored choice. */
+/**
+ * Set on <html> by `consentBootstrapScript` when a choice is stored. The cookie
+ * banner ships in the static HTML, and globals.css hides it under this class,
+ * so a returning visitor never sees it flash before hydration.
+ */
+export const CONSENT_STORED_CLASS = "consent-stored";
+
 export const CONSENT_WITHDRAW_EVENT = "ijac:consent-withdraw";
 
 declare global {
@@ -65,6 +72,7 @@ const CONSENT_SCRIPT_PARTS = [
   "window.__ijacExpireAnalyticsCookies=expireGaCookies;",
   "var c=null;",
   "try{c=localStorage.getItem('__CONSENT_KEY__')}catch(e){}",
+  "if(c)document.documentElement.classList.add('__STORED_CLASS__');",
   "if(c==='__CONSENT_ACCEPTED__'){",
   "gtag('consent','update',{analytics_storage:'granted'});return}",
   "expireGaCookies();",
@@ -103,4 +111,5 @@ export const consentBootstrapScript = CONSENT_SCRIPT_PARTS.replace(
   CONSENT_STORAGE_KEY,
 )
   .replace("__CONSENT_ACCEPTED__", CONSENT_ACCEPTED)
-  .replace("__GA_COOKIE__", GA_COOKIE_NAME);
+  .replace("__GA_COOKIE__", GA_COOKIE_NAME)
+  .replace("__STORED_CLASS__", CONSENT_STORED_CLASS);
