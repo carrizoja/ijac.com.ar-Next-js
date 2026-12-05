@@ -25,6 +25,7 @@ const base = {
   date: "2026-12-01",
   type: "case-study",
   service: "redes-wifi-cableado",
+  cover: "https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg",
 };
 
 function esFront(overrides: Front = {}): Front {
@@ -33,6 +34,7 @@ function esFront(overrides: Front = {}): Front {
     description: "Cobertura pareja en tres pisos.",
     slug: "wifi-oficina-caballito",
     ...base,
+    coverAlt: "Rack de red",
     ...overrides,
   };
 }
@@ -43,6 +45,7 @@ function enFront(overrides: Front = {}): Front {
     description: "Even coverage across three floors.",
     slug: "office-wifi-caballito",
     ...base,
+    coverAlt: "Network rack",
     ...overrides,
   };
 }
@@ -105,7 +108,7 @@ describe("loadBlogPosts", () => {
 
   it("keeps an unquoted valid date as written", () => {
     const raw = (slug: string) =>
-      `---\ntitle: T\ndescription: D\nslug: ${slug}\ndate: 2026-12-01\nupdated: 2026-12-15\ntype: guide\nservice: redes-wifi-cableado\n---\n`;
+      `---\ntitle: T\ndescription: D\nslug: ${slug}\ndate: 2026-12-01\nupdated: 2026-12-15\ntype: guide\nservice: redes-wifi-cableado\ncover: https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg\ncoverAlt: Rack\n---\n`;
     const [pair] = loadBlogPosts(contentDir({ "p/es.md": raw("p-es"), "p/en.md": raw("p-en") }));
 
     expect(pair.es.date).toBe("2026-12-01");
@@ -205,12 +208,12 @@ describe("loadBlogPosts", () => {
       );
     });
 
+    it("a missing cover", () => {
+      expectRejection(contentDir(post("p", esFront({ cover: undefined }), enFront())), '"p"', "cover");
+    });
+
     it("a cover without alt text", () => {
-      expectRejection(
-        contentDir(post("p", esFront({ cover: "https://res.cloudinary.com/x/image.jpg" }), enFront())),
-        '"p"',
-        "coverAlt",
-      );
+      expectRejection(contentDir(post("p", esFront({ coverAlt: undefined }), enFront())), '"p"', "coverAlt");
     });
   });
 });

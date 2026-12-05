@@ -15,7 +15,7 @@ export function BlogPostJsonLd({ post }: { post: BlogPost }) {
     inLanguage: post.locale === "es" ? "es-AR" : "en",
     url: `${SITE}${path}`,
     mainEntityOfPage: `${SITE}${path}`,
-    ...(post.cover ? { image: coverImageUrl(post.cover) } : {}),
+    image: coverImageUrl(post.cover),
     author: { "@type": "Person", name: "José Carrizo" },
     publisher: { "@type": "Organization", name: "iJac IT Solutions", url: SITE },
   };

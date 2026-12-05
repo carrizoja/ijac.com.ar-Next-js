@@ -4,8 +4,7 @@ import { makePair } from "./components/blog/fixtures";
 
 const pair = makePair();
 
-const SITE_SHARE_IMAGE =
-  "https://res.cloudinary.com/dovghglgj/image/upload/f_auto,q_auto:best,w_1200,h_630/v1755013017/ijac/logo_ijac_pos.png";
+const SHARE_CROP = "https://res.cloudinary.com/demo/image/upload/f_jpg,q_auto,c_fill,g_auto,w_1200,h_630/v1/blog/cover.jpg";
 
 vi.mock("@/lib/blog", () => ({
   getBlogPosts: (locale: "es" | "en") => [pair[locale]],
@@ -69,42 +68,28 @@ describe("blog post routes", () => {
   });
 
   it("adds the cover to Open Graph and modifiedTime when updated", async () => {
-    pair.es.cover = "https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg";
-    pair.es.coverAlt = "Rack";
     pair.es.updated = "2026-12-15";
     const metadata = await esPost.generateMetadata(params("wifi-oficina-caballito"));
-    delete pair.es.cover;
-    delete pair.es.coverAlt;
     delete pair.es.updated;
 
     expect(metadata.openGraph).toMatchObject({
       modifiedTime: "2026-12-15",
-      images: [{ url: "https://res.cloudinary.com/demo/image/upload/f_jpg,q_auto,c_fill,g_auto,w_1200,h_630/v1/blog/cover.jpg", width: 1200, height: 630, alt: "Rack" }],
+      images: [{ url: SHARE_CROP, width: 1200, height: 630, alt: "Rack de red" }],
     });
   });
 
   it.each([
     ["es", () => esPost, "wifi-oficina-caballito"],
     ["en", () => enPost, "office-wifi-caballito"],
-  ] as const)("gives the %s post its own share card, with the site logo when there is no cover", async (locale, route, slug) => {
+  ] as const)("gives the %s post its own share card, using a 1200x630 JPEG crop of the cover", async (locale, route, slug) => {
     const metadata = await route().generateMetadata(params(slug));
 
     expect(metadata.twitter).toMatchObject({
       card: "summary_large_image",
       title: pair[locale].title,
       description: pair[locale].description,
-      images: [SITE_SHARE_IMAGE],
+      images: [SHARE_CROP],
     });
-    expect(metadata.openGraph).toMatchObject({ images: [{ url: SITE_SHARE_IMAGE }] });
-  });
-
-  it("uses a 1200x630 JPEG crop of the cover as the share image when set", async () => {
-    pair.en.cover = "https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg";
-    pair.en.coverAlt = "Rack";
-    const metadata = await enPost.generateMetadata(params("office-wifi-caballito"));
-    delete pair.en.cover;
-    delete pair.en.coverAlt;
-
-    expect(metadata.twitter).toMatchObject({ images: ["https://res.cloudinary.com/demo/image/upload/f_jpg,q_auto,c_fill,g_auto,w_1200,h_630/v1/blog/cover.jpg"] });
+    expect(metadata.openGraph).toMatchObject({ images: [{ url: SHARE_CROP, alt: pair[locale].coverAlt }] });
   });
 });

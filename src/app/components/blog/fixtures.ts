@@ -8,6 +8,7 @@ export function makePair(overrides: { es?: Partial<BlogPost>; en?: Partial<BlogP
     type: "case-study" as const,
     service: "redes-wifi-cableado",
     neighborhood: "Caballito",
+    cover: "https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg",
   };
   const es: BlogPost = {
     ...common,
@@ -15,6 +16,7 @@ export function makePair(overrides: { es?: Partial<BlogPost>; en?: Partial<BlogP
     slug: "wifi-oficina-caballito",
     title: "Red Wi-Fi para una oficina en Caballito",
     description: "Cobertura pareja en tres pisos.",
+    coverAlt: "Rack de red",
     html: "<h2>El problema</h2><p>La señal no llegaba.</p>",
     ...overrides.es,
   };
@@ -24,6 +26,7 @@ export function makePair(overrides: { es?: Partial<BlogPost>; en?: Partial<BlogP
     slug: "office-wifi-caballito",
     title: "Wi-Fi for an office in Caballito",
     description: "Even coverage across three floors.",
+    coverAlt: "Network rack",
     html: "<h2>The problem</h2><p>The signal did not reach.</p>",
     ...overrides.en,
   };
