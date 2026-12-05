@@ -64,6 +64,18 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
       "Monitoring of the local network, access, and connected devices.",
       "User and permission management, plus preventive measures to safeguard data.",
     ],
+    faqs: [
+      {
+        question: "What does the cybersecurity service for small businesses in CABA include?",
+        answer:
+          "It includes a local network audit, firewall and router configuration, antivirus and anti-malware protection on workstations, user access management, and backup policies.",
+      },
+      {
+        question: "Do you offer on-site support in Almagro and across Buenos Aires City?",
+        answer:
+          "Yes. We are based in Almagro (Colombres 195) and provide both on-site assistance in CABA and immediate remote support.",
+      },
+    ],
     ctaLabel: "Request a security assessment",
     alt: "Cybersecurity and data protection for businesses in Buenos Aires",
   },
@@ -98,6 +110,11 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
         answer:
           "Yes. If you already purchased your components, we handle the complete assembly, clean cable management, thermal paste application, BIOS update, XMP/EXPO memory profile configuration, OS installation, and stress testing.",
       },
+      {
+        question: "How is a professionally built gaming PC different from a prebuilt one?",
+        answer:
+          "With a custom build we avoid generic power supplies and unbalanced components that create bottlenecks. We choose each part for the games or programs you use (1080p, 1440p, 4K, streaming, or rendering) and make sure of good airflow and room for future upgrades.",
+      },
     ],
     ctaLabel: "Request hardware guidance",
     alt: "Custom gaming PC building and hardware consulting in Almagro, Buenos Aires",
@@ -115,6 +132,13 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
       "Configuration of routers, access points, and basic network segmentation.",
       "Coverage optimization and connectivity troubleshooting.",
     ],
+    faqs: [
+      {
+        question: "Do you install Wi-Fi networks and network cabling in offices and homes in Almagro and CABA?",
+        answer:
+          "Yes. We survey the property in Almagro and anywhere in Buenos Aires City to eliminate Wi-Fi dead zones, install access points (Access Points / Mesh), and organize the structured cabling.",
+      },
+    ],
     ctaLabel: "Ask about network installation",
     alt: "Wi-Fi network and structured cabling installation in Buenos Aires",
   },
@@ -130,6 +154,18 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
       "Fault diagnostics on PC, MacBook, iMac, iPhone, and iPad.",
       "Preventive maintenance, cleaning, configuration, and updates.",
       "Resolution of software, performance, and connectivity issues.",
+    ],
+    faqs: [
+      {
+        question: "Where is the PC and Mac repair service in Almagro?",
+        answer:
+          "We are at Colombres 195, Almagro (CABA), Monday to Friday from 9:00 to 18:00. We also offer immediate remote assistance through TeamViewer.",
+      },
+      {
+        question: "Do you clean and maintain gaming PCs and laptops?",
+        answer:
+          "Yes. We do deep internal cleaning, replace the thermal paste with a high-quality one, optimize airflow, and upgrade SSD storage and RAM.",
+      },
     ],
     ctaLabel: "Request technical support",
     alt: "Technical support for Apple, Mac, and PC devices in Buenos Aires",
@@ -162,6 +198,13 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
       "Responsive development of websites, apps, and internal tools.",
       "Technical SEO optimization and performance improvements.",
       "Ongoing maintenance, adjustments, and new features.",
+    ],
+    faqs: [
+      {
+        question: "Do you build websites optimized to rank on Google (SEO)?",
+        answer:
+          "Yes. All our builds include an SEO-ready technical architecture, very fast loading, a mobile-friendly design, structured data, and optimization for local searches in CABA and Argentina.",
+      },
     ],
     ctaLabel: "Request a digital proposal",
     alt: "Web and mobile application development in Buenos Aires",
