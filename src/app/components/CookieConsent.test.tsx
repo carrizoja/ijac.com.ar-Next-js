@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const { pathnameRef } = vi.hoisted(() => ({ pathnameRef: { current: "/" } }));
@@ -33,7 +34,7 @@ vi.mock("framer-motion", async () => {
 });
 
 import { CookieConsent } from "./CookieConsent";
-import { requestConsentWithdrawal } from "../lib/consent";
+import { CONSENT_STORED_CLASS, requestConsentWithdrawal } from "../lib/consent";
 
 const LEGAL_PAGE = "/terminos-y-condiciones";
 const banner = () => screen.queryByText(/Uso de Cookies/);
@@ -127,14 +128,37 @@ describe("cookie consent banner", () => {
     expect(expire).toHaveBeenCalledTimes(1);
   });
 
-  it("appears after the delay when no consent is stored", () => {
+  it("shows on the first render when no consent is stored, without waiting for a timer", () => {
     render(<CookieConsent />);
-    expect(banner()).toBeNull();
+
+    expect(banner()).not.toBeNull();
+  });
+
+  // In the static HTML it paints with the page, instead of arriving after the
+  // JavaScript and becoming a late Largest Contentful Paint.
+  it("is part of the server-rendered HTML, marked for the stored-choice CSS", () => {
+    const html = renderToStaticMarkup(<CookieConsent />);
+
+    expect(html).toContain("Uso de Cookies");
+    expect(html).toContain("data-cookie-banner");
+  });
+
+  it("is left out of the server-rendered HTML of a legal page", () => {
+    pathnameRef.current = LEGAL_PAGE;
+
+    expect(renderToStaticMarkup(<CookieConsent />)).toBe("");
+  });
+
+  it("drops the stored-choice marker on withdrawal, so the CSS no longer hides the banner", () => {
+    localStorage.setItem("cookie-consent", "accepted");
+    document.documentElement.classList.add(CONSENT_STORED_CLASS);
+    render(<CookieConsent />);
 
     act(() => {
-      vi.advanceTimersByTime(1000);
+      requestConsentWithdrawal();
     });
 
+    expect(document.documentElement.classList.contains(CONSENT_STORED_CLASS)).toBe(false);
     expect(banner()).not.toBeNull();
   });
 
