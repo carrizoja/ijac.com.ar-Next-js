@@ -33,6 +33,14 @@ describe("English Home conversion sections", () => {
     expect(screen.getByRole("link", { name: "Contact us" })).toHaveAttribute("href", getWhatsAppUrl("en"));
   });
 
+  it("sizes the Hero heading on phones with a real Tailwind class (text-md does not exist)", () => {
+    render(<Hero locale="es" />);
+
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading).toHaveClass("text-2xl", "md:text-3xl", "lg:text-4xl");
+    expect(heading).not.toHaveClass("text-md");
+  });
+
   it("localizes featured service cards while linking to the English service detail pages", () => {
     render(<Services locale="en" />);
 
