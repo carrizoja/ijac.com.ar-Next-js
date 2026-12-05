@@ -174,3 +174,16 @@ describe("getServiceScopeItems", () => {
     }
   });
 });
+
+describe("English service FAQs", () => {
+  it.each(slugMap)("gives %s (%s) the same number of FAQs as its Spanish source", (slugEs) => {
+    const spanish = getServiceBySlug(slugEs)!.faqs ?? [];
+    const english = getServiceCopyForLocale(slugEs, "en")!.faqs ?? [];
+
+    expect(english).toHaveLength(spanish.length);
+    for (const faq of english) {
+      expect(faq.question.trim()).not.toBe("");
+      expect(faq.answer.trim()).not.toBe("");
+    }
+  });
+});
