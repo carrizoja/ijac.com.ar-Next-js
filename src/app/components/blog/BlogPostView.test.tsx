@@ -24,7 +24,6 @@ describe("BlogPostView", () => {
     expect(screen.getByText("1 de diciembre de 2026")).toBeInTheDocument();
     expect(container.querySelector(".blog-body")?.innerHTML).toBe(es.html);
     expect(screen.queryByText(/Actualizado/)).not.toBeInTheDocument();
-    expect(container.querySelector("img")).toBeNull();
   });
 
   it("links to the related service and WhatsApp", () => {
@@ -48,8 +47,8 @@ describe("BlogPostView", () => {
     expect(whatsapp).toHaveAttribute("rel", "noopener noreferrer");
   });
 
-  it("shows the updated date and cover only when set", () => {
-    const post = { ...es, updated: "2026-12-15", cover: "https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg", coverAlt: "Rack de red" };
+  it("shows the cover, and the updated date when set", () => {
+    const post = { ...es, updated: "2026-12-15" };
     render(<BlogPostView post={post} locale="es" />);
 
     expect(screen.getByText(/Actualizado/)).toHaveTextContent("15 de diciembre de 2026");
@@ -111,8 +110,7 @@ describe("BlogPostJsonLd", () => {
   });
 
   it("gives Google the same 16:9 crop of the cover the page shows", () => {
-    const post = { ...es, cover: "https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg", coverAlt: "Rack" };
-    const { container } = render(<BlogPostJsonLd post={post} />);
+    const { container } = render(<BlogPostJsonLd post={es} />);
 
     expect(jsonLd(container).image).toBe(
       "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,c_fill,g_auto,w_1600,h_900/v1/blog/cover.jpg",

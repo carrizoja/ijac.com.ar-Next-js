@@ -30,12 +30,8 @@ export const blogFrontmatterSchema = z
       .string()
       .refine((slug) => getServiceSlugs().includes(slug), "is not a service slug from src/data/services.js"),
     neighborhood: z.string().trim().min(1).optional(),
-    cover: z.url().refine(isResizableCover, "must be a Cloudinary upload URL (res.cloudinary.com/<cloud>/image/upload/v…/…)").optional(),
-    coverAlt: z.string().trim().min(1).optional(),
-  })
-  .refine((front) => !front.cover || front.coverAlt, {
-    path: ["coverAlt"],
-    message: "is required when cover is set",
+    cover: z.url().refine(isResizableCover, "must be a Cloudinary upload URL (res.cloudinary.com/<cloud>/image/upload/v…/…)"),
+    coverAlt: z.string().trim().min(1),
   });
 
 export type BlogFrontmatter = z.infer<typeof blogFrontmatterSchema>;

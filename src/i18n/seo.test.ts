@@ -123,7 +123,7 @@ describe("getSeoAlternates", () => {
 });
 
 describe("getBlogPostAlternates", () => {
-  const common = { id: "wifi", title: "t", description: "d", date: "2026-12-01", type: "guide" as const, service: "redes-wifi-cableado", html: "" };
+  const common = { id: "wifi", title: "t", description: "d", date: "2026-12-01", type: "guide" as const, service: "redes-wifi-cableado", html: "", cover: "https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg", coverAlt: "Rack" };
   const es: BlogPost = { ...common, locale: "es", slug: "wifi-oficina-caballito" };
   const en: BlogPost = { ...common, locale: "en", slug: "office-wifi-caballito" };
   const pair: BlogPostPair = { id: "wifi", es, en };

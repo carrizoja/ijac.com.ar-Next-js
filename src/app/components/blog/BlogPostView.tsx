@@ -39,17 +39,15 @@ export function BlogPostView({ post, locale }: { post: BlogPost; locale: Locale 
             {post.neighborhood ? <span>{post.neighborhood}</span> : null}
           </p>
 
-          {post.cover && post.coverAlt ? (
-            <Image
-              src={coverImageUrl(post.cover)}
-              alt={post.coverAlt}
-              width={COVER_WIDTH}
-              height={COVER_HEIGHT}
-              unoptimized
-              priority
-              className="mt-8 aspect-video h-auto w-full rounded-3xl border border-neutral-200 object-cover dark:border-white/10"
-            />
-          ) : null}
+          <Image
+            src={coverImageUrl(post.cover)}
+            alt={post.coverAlt}
+            width={COVER_WIDTH}
+            height={COVER_HEIGHT}
+            unoptimized
+            priority
+            className="mt-8 aspect-video h-auto w-full rounded-3xl border border-neutral-200 object-cover dark:border-white/10"
+          />
 
           {/* Repo-authored Markdown; the loader drops any raw HTML before it gets here. */}
           <div className="blog-body mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />

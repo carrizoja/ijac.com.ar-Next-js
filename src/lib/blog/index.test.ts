@@ -4,7 +4,7 @@ import { createBlogIndex } from "./index";
 import type { BlogPost, BlogPostPair } from "./load";
 
 function pair(id: string, service: string, slugEs: string, slugEn: string): BlogPostPair {
-  const common = { id, title: id, description: id, date: "2026-12-01", type: "guide" as const, service, html: "" };
+  const common = { id, title: id, description: id, date: "2026-12-01", type: "guide" as const, service, html: "", cover: "https://res.cloudinary.com/demo/image/upload/v1/blog/cover.jpg", coverAlt: "Rack" };
   const es: BlogPost = { ...common, locale: "es", slug: slugEs };
   const en: BlogPost = { ...common, locale: "en", slug: slugEn };
   return { id, es, en };

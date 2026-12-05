@@ -108,7 +108,7 @@ Cobertura pareja en los tres pisos sin cortar el cableado existente…
 …
 ```
 
-**Post (`/blog/<slug>/`):** breadcrumb (Home › Blog › title), type badge, title, date (and "updated" if set), optional cover image, body, then a call-to-action box linking to the related service page and WhatsApp.
+**Post (`/blog/<slug>/`):** breadcrumb (Home › Blog › title), type badge, title, date (and "updated" if set), cover image (required), body, then a call-to-action box linking to the related service page and WhatsApp.
 
 **Service detail pages:** a "Related posts" section ("Artículos relacionados" / "Related articles") listing the posts whose `service` matches, newest first, hidden when there are none.
 
