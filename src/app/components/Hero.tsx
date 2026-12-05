@@ -19,7 +19,7 @@ export function Hero({ locale = "es" }: { locale?: Locale }) {
           duration: 0.6,
             ease: [0.16, 1, 0.3, 1],
         }}
-        className="mt-4 md:mt-16 mb-8 md:mb-16 text-md px-4 md:text-3xl lg:text-4xl font-heading font-bold text-neutral-700 dark:text-white max-w-4xl leading-relaxed lg:leading-snug text-center mx-auto overflow-hidden"
+        className="mt-4 md:mt-16 mb-8 md:mb-16 text-2xl px-4 md:text-3xl lg:text-4xl font-heading font-bold text-neutral-700 dark:text-white max-w-4xl leading-relaxed lg:leading-snug text-center mx-auto overflow-hidden"
       >
         {content.heading}
       </motion.h1>
