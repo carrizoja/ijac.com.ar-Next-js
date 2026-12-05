@@ -143,6 +143,13 @@ describe("cookie consent banner", () => {
     expect(html).toContain("data-cookie-banner");
   });
 
+  it("tints the page behind it without a backdrop blur, which can slow the first paint", () => {
+    const html = renderToStaticMarkup(<CookieConsent />);
+
+    expect(html).toContain("bg-black/20");
+    expect(html).not.toMatch(/backdrop-blur/);
+  });
+
   it("is left out of the server-rendered HTML of a legal page", () => {
     pathnameRef.current = LEGAL_PAGE;
 
