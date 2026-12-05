@@ -1,5 +1,6 @@
 import { faqContent, resolveFaqAnswer } from "@/i18n/faq";
 import type { Locale } from "@/i18n/routing";
+import { FaqAccordion } from "./ui/faq-accordion";
 
 export function FAQ({ locale = "es" }: { locale?: Locale }) {
   const content = faqContent[locale];
@@ -32,18 +33,7 @@ export function FAQ({ locale = "es" }: { locale?: Locale }) {
           <h2 className="text-xl md:text-4xl font-bold font-heading text-center mb-12">
             {content.heading}
           </h2>
-          <div className="space-y-6">
-            {items.map((faq, index) => (
-              <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg p-6">
-                <h3 className="text-xl font-semibold mb-3 font-heading">
-                  {faq.question}
-                </h3>
-                <p className="max-w-[60ch] text-pretty text-gray-600 dark:text-gray-300 leading-relaxed">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion items={items} variant="cards" />
         </div>
       </section>
     </>

@@ -27,6 +27,17 @@ describe("FAQ (default / Spanish)", () => {
   });
 });
 
+describe("FAQ accordion", () => {
+  it("shows each contact-page question as a collapsed, bordered accordion item", () => {
+    render(<FAQ />);
+
+    const details = screen.getByText("¿Qué servicios de IT ofrece iJac?").closest("details");
+    expect(details).not.toBeNull();
+    expect(details).not.toHaveAttribute("open");
+    expect(details).toHaveClass("rounded-lg", "border");
+  });
+});
+
 describe("FAQ (English)", () => {
   it("renders the English heading and questions", () => {
     render(<FAQ locale="en" />);

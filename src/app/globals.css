@@ -246,3 +246,28 @@
   background: var(--color-brand-purple);
   color: #fff;
 }
+
+/* FAQ accordion (src/app/components/ui/faq-accordion.tsx). The answer lives in
+   ::details-content, which a closed <details> hides with content-visibility, so
+   it stays findable. Slide it open by animating block-size to its auto size;
+   browsers without interpolate-size simply open and close instantly. */
+.faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  /* Constant layout containment, or the transition jitters on the answer's margins. */
+  contain: layout;
+}
+
+.faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    transition: block-size, content-visibility;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+    /* Keeps the answer rendered until the collapse finishes. */
+    transition-behavior: allow-discrete;
+  }
+}
