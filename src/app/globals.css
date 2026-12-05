@@ -271,3 +271,19 @@
     transition-behavior: allow-discrete;
   }
 }
+
+/*
+ * The cookie banner ships in the static HTML so it paints with the page
+ * instead of arriving after hydration as a late LCP. The head consent script
+ * marks a stored choice before first paint; without scripts its buttons
+ * cannot work, so it stays out of the way.
+ */
+.consent-stored [data-cookie-banner] {
+  display: none;
+}
+
+@media (scripting: none) {
+  [data-cookie-banner] {
+    display: none;
+  }
+}
