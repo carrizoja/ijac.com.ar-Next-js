@@ -9,6 +9,7 @@ import { businessPostalAddress } from "@/data/business";
 import { getSeoAlternates } from "@/i18n/seo";
 import { serviceDetailContent } from "@/i18n/services/detail";
 import { RelatedPosts } from "@/app/components/blog/RelatedPosts";
+import { FaqAccordion } from "@/app/components/ui/faq-accordion";
 import { getBlogPostsForService } from "@/lib/blog";
 
 type ServicePageProps = {
@@ -205,20 +206,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <h2 className="text-2xl font-bold font-heading text-neutral-900 dark:text-white sm:text-3xl">
                 {serviceDetailContent.es.faqHeading}: {service.title}
               </h2>
-              <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
-                {service.faqs.map((faq) => (
-                  <div
-                    key={faq.question}
-                    className="border-t border-neutral-200 pt-6 dark:border-white/10"
-                  >
-                    <h3 className="text-lg font-semibold font-heading text-neutral-900 dark:text-white">
-                      {faq.question}
-                    </h3>
-                    <p className="mt-3 text-sm leading-7 text-neutral-700 dark:text-neutral-300 sm:text-base">
-                      {faq.answer}
-                    </p>
-                  </div>
-                ))}
+              <div className="mt-8 max-w-3xl">
+                <FaqAccordion items={service.faqs} />
               </div>
             </div>
           </section>
