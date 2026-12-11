@@ -26,6 +26,8 @@ export interface ContactFormCopy {
   success: string;
   error: string;
   errorFallback: string;
+  /** Shown when the visitor tries to send before solving the hCaptcha check. */
+  captchaRequired: string;
   /** Email subject; tells the owner which locale the visitor wrote from. */
   subject: string;
 }
@@ -53,6 +55,7 @@ export const contactContent: Record<Locale, ContactContent> = {
       success: "¡Gracias! Recibimos tu mensaje y te responderemos a la brevedad.",
       error: "No pudimos enviar tu mensaje.",
       errorFallback: "Probá de nuevo o escribinos por",
+      captchaRequired: "Completá la verificación de seguridad antes de enviar.",
       subject: "Nuevo contacto desde ijac.com.ar (ES)",
     },
   },
@@ -78,6 +81,7 @@ export const contactContent: Record<Locale, ContactContent> = {
       success: "Thank you! We received your message and will reply shortly.",
       error: "We couldn't send your message.",
       errorFallback: "Please try again or reach us via",
+      captchaRequired: "Please complete the security check before sending.",
       subject: "Nuevo contacto desde ijac.com.ar (EN)",
     },
   },

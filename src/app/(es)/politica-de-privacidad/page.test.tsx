@@ -81,4 +81,14 @@ describe("privacy policy contact form processor", () => {
       "Los mensajes enviados desde el formulario de contacto se procesan a través de Web3Forms, un servicio externo que los entrega por correo electrónico a iJac IT Solutions.",
     );
   });
+
+  it("names hCaptcha as the contact form's spam check", () => {
+    render(<PoliticaDePrivacidad />);
+    const heading = screen.getByRole("heading", { level: 2, name: /Información que Recopilamos/ });
+    const text = (heading.closest("section") as HTMLElement).textContent ?? "";
+
+    expect(text).toContain(
+      "Para filtrar envíos automáticos, el formulario usa hCaptcha, un servicio de verificación que se carga al empezar a completarlo.",
+    );
+  });
 });
