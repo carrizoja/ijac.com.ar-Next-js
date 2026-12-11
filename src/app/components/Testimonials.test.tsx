@@ -1,27 +1,12 @@
 // @vitest-environment jsdom
 
 import React from "react";
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("swiper/react", () => ({
-  Swiper: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  SwiperSlide: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+vi.mock("./TestimonialsCarousel", () => ({
+  default: () => <div data-testid="testimonials-carousel" />,
 }));
-
-vi.mock("swiper/modules", () => ({
-  Navigation: {},
-  Pagination: {},
-  A11y: {},
-  EffectFlip: {},
-  Autoplay: {},
-}));
-
-vi.mock("swiper/css", () => ({}));
-vi.mock("swiper/css/navigation", () => ({}));
-vi.mock("swiper/css/pagination", () => ({}));
-vi.mock("swiper/css/scrollbar", () => ({}));
-vi.mock("swiper/css/effect-flip", () => ({}));
 
 import Testimonials from "./Testimonials";
 
@@ -31,11 +16,25 @@ function imageUrl(img: HTMLElement) {
   return new URL(src, "http://localhost").searchParams.get("url") ?? src;
 }
 
-describe("Testimonials", () => {
-  it("loads reviewer photos at avatar size", () => {
-    render(<Testimonials />);
+/** An IntersectionObserver that never reports the section in view: the static markup stays. */
+function stubIdleIntersectionObserver() {
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
+}
 
-    const photos = screen.getAllByRole("img").filter((img) => imageUrl(img).includes("res.cloudinary.com"));
+describe("Testimonials static markup", () => {
+  beforeEach(stubIdleIntersectionObserver);
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("loads reviewer photos at avatar size", () => {
+    const { container } = render(<Testimonials />);
+
+    const photos = [...container.querySelectorAll("img")].filter((img) => imageUrl(img).includes("res.cloudinary.com"));
     expect(photos.length).toBeGreaterThan(0);
     for (const img of photos) {
       expect(imageUrl(img)).toContain("/image/upload/f_auto,q_auto,c_fill,g_face,w_128,h_128/");
@@ -109,5 +108,62 @@ describe("Testimonials", () => {
       "January 2026",
     ]);
     expect(container.textContent).not.toMatch(/weeks? ago/);
+  });
+});
+
+describe("Testimonials carousel loading", () => {
+  let observed: Element | null = null;
+  let notify: ((entries: Partial<IntersectionObserverEntry>[]) => void) | null = null;
+  const disconnect = vi.fn();
+
+  function stubIntersectionObserver() {
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback: (entries: Partial<IntersectionObserverEntry>[]) => void) {
+          notify = callback;
+        }
+        observe(target: Element) {
+          observed = target;
+        }
+        disconnect = disconnect;
+      },
+    );
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    observed = null;
+    notify = null;
+    disconnect.mockClear();
+  });
+
+  it("shows the first review statically and holds back the carousel until the section nears the viewport", async () => {
+    stubIntersectionObserver();
+    render(<Testimonials />);
+
+    expect(screen.queryByTestId("testimonials-carousel")).not.toBeInTheDocument();
+    expect(observed).not.toBeNull();
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(1);
+
+    await act(async () => {
+      notify?.([{ isIntersecting: false }]);
+    });
+    expect(screen.queryByTestId("testimonials-carousel")).not.toBeInTheDocument();
+
+    await act(async () => {
+      notify?.([{ isIntersecting: true }]);
+    });
+    expect(await screen.findByTestId("testimonials-carousel")).toBeInTheDocument();
+    expect(disconnect).toHaveBeenCalled();
+  });
+
+  it("keeps the static first review when the browser has no IntersectionObserver", () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+    render(<Testimonials />);
+
+    expect(screen.queryByTestId("testimonials-carousel")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 });
