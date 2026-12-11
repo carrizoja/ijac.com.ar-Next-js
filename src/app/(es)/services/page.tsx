@@ -12,7 +12,7 @@ import { getServiceScopeItems } from "@/i18n/services/catalog";
 export const metadata: Metadata = {
   title: "Servicios IT y PC Gamer en Almagro, CABA",
   description:
-    "Conocé todos los servicios de iJac IT Solutions en Almagro, CABA: soporte técnico PC y Mac, armado de PC Gamer a medida, desarrollo web, ciberseguridad, redes WiFi, UX UI, IA y branding en Buenos Aires.",
+    "Conocé todos los servicios de iJac IT Solutions en Almagro, CABA: soporte técnico PC y Mac, armado de PC Gamer a medida, diseño y desarrollo web, ciberseguridad, redes WiFi, UX UI, IA y branding en Buenos Aires.",
   keywords: [
     "servicios IT Buenos Aires",
     "armado pc gamer en almagro",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     images: [siteShareImage],
     title: "Servicios de iJac IT Solutions en Almagro, CABA",
     description:
-      "Explorá los servicios de tecnología de iJac IT Solutions: soporte técnico, armado de PC Gamer, desarrollo web, ciberseguridad, redes, UX UI, datos e IA.",
+      "Explorá los servicios de tecnología de iJac IT Solutions: soporte técnico, armado de PC Gamer, diseño y desarrollo web, ciberseguridad, redes, UX UI, datos e IA.",
     url: "https://ijac.com.ar/services",
     siteName: "iJac IT Solutions",
     type: "website",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     images: [SITE_SHARE_IMAGE_URL],
     title: "Servicios de iJac IT Solutions en Almagro, CABA",
     description:
-      "Descubrí todos los servicios IT de iJac IT Solutions en Almagro y Buenos Aires: soporte técnico, armado de PC Gamer y desarrollo web.",
+      "Descubrí todos los servicios IT de iJac IT Solutions en Almagro y Buenos Aires: soporte técnico, armado de PC Gamer, diseño y desarrollo web.",
   },
 };
 
@@ -90,7 +90,7 @@ export default function ServicesPage() {
                 Servicios IT pensados para mejorar tu operación y tu presencia digital
               </h1>
               <p className="mt-6 max-w-2xl text-pretty text-base leading-8 text-neutral-700 dark:text-neutral-300 sm:text-lg">
-                En iJac IT Solutions reunimos soporte técnico, desarrollo web, redes,
+                En iJac IT Solutions reunimos soporte técnico, diseño y desarrollo web, redes,
                 ciberseguridad, diseño UX UI, analítica y branding para resolver
                 necesidades reales con una sola mirada técnica. Explorá cada servicio y
                 descubrí cómo podemos ayudarte según el momento de tu negocio.
