@@ -48,7 +48,7 @@ export default function PoliticaDePrivacidad() {
                 <li>Preferencias de servicios</li>
               </ul>
               <p className="text-gray-700 dark:text-gray-300 mb-4">
-                Los mensajes enviados desde el formulario de contacto se procesan a través de Web3Forms, un servicio externo que los entrega por correo electrónico a iJac IT Solutions.
+                Los mensajes enviados desde el formulario de contacto se procesan a través de Web3Forms, un servicio externo que los entrega por correo electrónico a iJac IT Solutions. Para filtrar envíos automáticos, el formulario usa hCaptcha, un servicio de verificación que se carga al empezar a completarlo.
               </p>
 
               <h3 className="text-xl font-medium text-gray-900 dark:text-white mb-3">Información Recopilada Automáticamente:</h3>
