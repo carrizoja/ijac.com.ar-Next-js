@@ -172,13 +172,13 @@ export const services = [
   },
   {
     slug: "desarrollo-web-apps",
-    title: "Desarrollo de Sitios Web y Aplicaciones Móviles",
-    seoTitle: "Desarrollo Web a Medida en Almagro, CABA",
+    title: "Diseño y Desarrollo de Sitios Web y Aplicaciones",
+    seoTitle: "Diseño y Desarrollo Web en Almagro, CABA",
     src: "https://res.cloudinary.com/dovghglgj/image/upload/f_auto,q_auto,c_limit,w_1600/v1755042409/ijac/services/web_s2p9j4.jpg",
     desc: "Diseño y desarrollo de sitios web responsivos - Creación de aplicaciones web interactivas - Optimización SEO, SEM y GEO para motores de búsqueda - Mantenimiento y actualización de sitios existentes",
-    seoIntro: "Creamos sitios web profesionales, tiendas online y aplicaciones en Almagro, CABA, pensados para performance, escalabilidad y posicionamiento SEO en buscadores desde el inicio del proyecto.",
+    seoIntro: "Diseño y desarrollo web profesional en Almagro, CABA: sitios, tiendas online y aplicaciones pensados para performance, escalabilidad y SEO desde el inicio.",
     fullDescription:
-      "Desarrollamos sitios web, páginas corporativas, web apps y productos móviles con foco en experiencia de usuario, velocidad, posicionamiento orgánico (SEO local y técnico) y mantenibilidad. Desde nuestro estudio en Almagro, Buenos Aires, trabajamos tanto en landings de alta conversión como en sistemas a medida para procesos internos, ventas o atención al cliente.",
+      "Hacemos diseño web a medida y desarrollamos sitios web, páginas corporativas, web apps y productos móviles con foco en experiencia de usuario, velocidad, posicionamiento orgánico (SEO local y técnico) y mantenibilidad. Desde nuestro estudio en Almagro, Buenos Aires, trabajamos tanto en landings de alta conversión como en sistemas a medida para procesos internos, ventas o atención al cliente.",
     highlights: [
       "Desarrollo responsive de sitios web, apps y herramientas internas.",
       "Optimización técnica para SEO y mejora de performance.",
@@ -196,6 +196,11 @@ export const services = [
         question: "¿Desarrollan sitios web optimizados para figurar en Google (SEO)?",
         answer:
           "Sí, todos nuestros desarrollos incluyen arquitectura técnica SEO, carga ultrarrápida, diseño adaptable a celulares, datos estructurados y optimización para búsquedas locales en CABA y Argentina.",
+      },
+      {
+        question: "¿Necesito contratar un diseñador web y un desarrollador por separado?",
+        answer:
+          "No. Nos ocupamos del diseño web y del desarrollo en el mismo proyecto: definimos la estructura y el diseño visual del sitio, lo programamos a medida, adaptado a celulares y optimizado para buscadores, y después lo mantenemos.",
       },
     ],
     ctaLabel: "Solicitar una propuesta digital",

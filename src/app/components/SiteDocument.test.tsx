@@ -35,3 +35,9 @@ describe("spanishMetadata", () => {
     });
   });
 });
+
+describe("spanishMetadata description", () => {
+  it("mentions web design alongside web development", () => {
+    expect(String(spanishMetadata.description)).toContain("diseño y desarrollo web");
+  });
+});

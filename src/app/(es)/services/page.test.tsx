@@ -24,3 +24,11 @@ describe("services listing page metadata", () => {
     });
   });
 });
+
+describe("services listing page descriptions", () => {
+  it("mention web design alongside web development", () => {
+    expect(String(metadata.description)).toContain("diseño y desarrollo web");
+    expect(String(metadata.openGraph?.description)).toContain("diseño y desarrollo web");
+    expect(String(metadata.twitter?.description)).toContain("diseño y desarrollo web");
+  });
+});

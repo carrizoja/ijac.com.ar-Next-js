@@ -33,7 +33,7 @@ describe("StructuredData", () => {
     const schemas = schemasFor();
 
     expect(typeOf(schemas, "Organization")?.description).toBe(
-      "Soluciones informáticas profesionales, desarrollo web y consultoría IT a nivel global con sede en Buenos Aires",
+      "Soluciones informáticas profesionales, diseño y desarrollo web y consultoría IT a nivel global con sede en Buenos Aires",
     );
     expect(typeOf(schemas, "LocalBusiness")?.description).toBe(
       "Soluciones informáticas profesionales en Buenos Aires con alcance global",

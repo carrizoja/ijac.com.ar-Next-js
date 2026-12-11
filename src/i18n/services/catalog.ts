@@ -191,9 +191,9 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
     title: "Web and Mobile Application Development",
     desc: "Responsive websites, interactive web applications, search optimization, and ongoing maintenance.",
     seoIntro:
-      "We build sites and applications designed for performance, scalability, and search visibility from day one of the project.",
+      "Professional web design and development: sites, online stores, and applications designed for performance, scalability, and search visibility from day one.",
     fullDescription:
-      "We develop websites, web apps, and mobile products focused on user experience, speed, organic ranking, and maintainability. We can work on anything from a landing page to a custom solution for internal processes, sales, or customer service.",
+      "We do custom web design and develop websites, web apps, and mobile products focused on user experience, speed, organic ranking, and maintainability. We can work on anything from a landing page to a custom solution for internal processes, sales, or customer service.",
     highlights: [
       "Responsive development of websites, apps, and internal tools.",
       "Technical SEO optimization and performance improvements.",
@@ -204,6 +204,11 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
         question: "Do you build websites optimized to rank on Google (SEO)?",
         answer:
           "Yes. All our builds include an SEO-ready technical architecture, very fast loading, a mobile-friendly design, structured data, and optimization for local searches in CABA and Argentina.",
+      },
+      {
+        question: "Do I need to hire a web designer and a developer separately?",
+        answer:
+          "No. We handle web design and development in the same project: we define the site's structure and visual design, build it to measure, mobile-friendly and optimized for search engines, and then maintain it.",
       },
     ],
     ctaLabel: "Request a digital proposal",

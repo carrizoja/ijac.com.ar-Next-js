@@ -43,7 +43,7 @@ export const spanishMetadata: Metadata = {
     default: "Soporte IT, Web y PC Gamer en Almagro | iJac IT Solutions",
     template: "%s | iJac IT Solutions"
   },
-  description: "iJac IT Solutions en Almagro, CABA: Expertos en desarrollo web, armado de PC Gamer a medida, soporte técnico PC/Mac y ciberseguridad. Soluciones informáticas en Buenos Aires.",
+  description: "iJac IT Solutions en Almagro, CABA: Expertos en diseño y desarrollo web, armado de PC Gamer a medida, soporte técnico PC/Mac y ciberseguridad. Soluciones informáticas en Buenos Aires.",
   keywords: [
     "soluciones informáticas",
     "desarrollo web",

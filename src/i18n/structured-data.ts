@@ -10,12 +10,12 @@ export interface StructuredDataContent {
 export const structuredDataContent: Record<Locale, StructuredDataContent> = {
   es: {
     organizationDescription:
-      "Soluciones informáticas profesionales, desarrollo web y consultoría IT a nivel global con sede en Buenos Aires",
+      "Soluciones informáticas profesionales, diseño y desarrollo web y consultoría IT a nivel global con sede en Buenos Aires",
     localBusinessDescription:
       "Soluciones informáticas profesionales en Buenos Aires con alcance global",
     serviceType: "Soluciones Informáticas",
     offerDescription:
-      "Desarrollo web, Apps, WebApps, sistemas empresariales, consultoría IT, armado de PC Gamer a medida en Almagro, soporte técnico pc mac, ciberseguridad y data science",
+      "Diseño y desarrollo web, Apps, WebApps, sistemas empresariales, consultoría IT, armado de PC Gamer a medida en Almagro, soporte técnico pc mac, ciberseguridad y data science",
   },
   en: {
     organizationDescription:

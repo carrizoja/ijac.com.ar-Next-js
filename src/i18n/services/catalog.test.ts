@@ -187,3 +187,24 @@ describe("English service FAQs", () => {
     }
   });
 });
+
+describe("web design search terms on the web development service", () => {
+  const service = getServiceBySlug("desarrollo-web-apps");
+
+  it("pairs design with development in the Spanish title and SEO title", () => {
+    expect(service?.seoTitle).toContain("Diseño y Desarrollo Web");
+    expect(service?.title).toContain("Diseño y Desarrollo");
+  });
+
+  it("leads the Spanish meta description and full description with web design", () => {
+    expect(service?.seoIntro.startsWith("Diseño y desarrollo web")).toBe(true);
+    expect(service?.fullDescription).toContain("diseño web");
+  });
+
+  it("answers a question about hiring a web designer in both languages", () => {
+    const englishFaqs = getServiceCopyForLocale("desarrollo-web-apps", "en")?.faqs ?? [];
+
+    expect(service?.faqs?.some((faq) => /diseñador web/i.test(faq.question))).toBe(true);
+    expect(englishFaqs.some((faq) => /web designer/i.test(faq.question))).toBe(true);
+  });
+});
