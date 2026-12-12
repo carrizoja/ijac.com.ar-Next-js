@@ -186,6 +186,13 @@ describe("English service FAQs", () => {
       expect(faq.answer.trim()).not.toBe("");
     }
   });
+
+  it.each(["es", "en"] as const)("gives every %s service at least two FAQs", (locale) => {
+    for (const slugEs of getServiceSlugs()) {
+      const faqs = getServiceCopyForLocale(slugEs, locale)!.faqs ?? [];
+      expect(faqs.length, slugEs).toBeGreaterThanOrEqual(2);
+    }
+  });
 });
 
 describe("web design search terms on the web development service", () => {
