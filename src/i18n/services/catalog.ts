@@ -75,6 +75,11 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
         answer:
           "Yes. We are based in Almagro (Colombres 195) and provide both on-site assistance in CABA and immediate remote support.",
       },
+      {
+        question: "Do you install security cameras?",
+        answer:
+          "Yes. Security camera installation is part of our cybersecurity service, along with firewall control on computers and routers, local network monitoring, and antivirus and anti-malware installation.",
+      },
     ],
     ctaLabel: "Request a security assessment",
     alt: "Cybersecurity and data protection for businesses in Buenos Aires",
@@ -115,6 +120,11 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
         answer:
           "With a custom build we avoid generic power supplies and unbalanced components that create bottlenecks. We choose each part for the games or programs you use (1080p, 1440p, 4K, streaming, or rendering) and make sure of good airflow and room for future upgrades.",
       },
+      {
+        question: "Can you advise me on upgrading the PC I already have?",
+        answer:
+          "Yes. We advise you on buying graphics cards and AMD Ryzen and Intel Core processors, based on the games or programs you use.",
+      },
     ],
     ctaLabel: "Request hardware guidance",
     alt: "Custom gaming PC building and hardware consulting in Almagro, Buenos Aires",
@@ -137,6 +147,11 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
         question: "Do you install Wi-Fi networks and network cabling in offices and homes in Almagro and CABA?",
         answer:
           "Yes. We survey the property in Almagro and anywhere in Buenos Aires City to eliminate Wi-Fi dead zones, install access points (Access Points / Mesh), and organize the structured cabling.",
+      },
+      {
+        question: "Do you fix network connectivity problems?",
+        answer:
+          "Yes. We diagnose and fix connectivity problems, monitor and optimize the network, wired or Wi-Fi, and configure routers and access points.",
       },
     ],
     ctaLabel: "Ask about network installation",
@@ -166,6 +181,16 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
         answer:
           "Yes. We do deep internal cleaning, replace the thermal paste with a high-quality one, optimize airflow, and upgrade SSD storage and RAM.",
       },
+      {
+        question: "Do you offer remote technical support?",
+        answer:
+          "Yes. We use professional TeamViewer licenses to provide remote technical support to individuals and businesses, wherever they are.",
+      },
+      {
+        question: "Do you also set up iPhones and iPads?",
+        answer:
+          "Yes. Besides PCs, we set up MacBook Pro, Mac mini, iMac, iPhone and iPad.",
+      },
     ],
     ctaLabel: "Request technical support",
     alt: "Technical support for Apple, Mac, and PC devices in Buenos Aires",
@@ -182,6 +207,18 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
       "User research and definition of key flows.",
       "Wireframes, prototypes, and coherent visual systems.",
       "Usability testing to iterate with sound judgment.",
+    ],
+    faqs: [
+      {
+        question: "What is UX/UI design?",
+        answer:
+          "UX (user experience) design makes sure a website or app is clear and easy to use. UI (user interface) design covers how it looks: screens, buttons, typefaces and colors.",
+      },
+      {
+        question: "What does the UX/UI design service include?",
+        answer:
+          "It includes user research, wireframes and prototypes, interface design, and usability testing.",
+      },
     ],
     ctaLabel: "Talk about UX/UI design",
     alt: "UX/UI design in Buenos Aires",
@@ -227,6 +264,18 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
       "Predictive models and AI-driven process automation.",
       "Implementations driven by metrics and concrete use cases.",
     ],
+    faqs: [
+      {
+        question: "What does the data science and artificial intelligence service include?",
+        answer:
+          "It includes data analysis and visualization, predictive modeling, and implementing artificial intelligence solutions.",
+      },
+      {
+        question: "What is predictive modeling?",
+        answer:
+          "It's using historical data to estimate what may happen next, for example how much of a product will sell.",
+      },
+    ],
     ctaLabel: "Explore AI solutions",
     alt: "Data Science and Artificial Intelligence in Buenos Aires",
   },
@@ -242,6 +291,18 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
       "Visual identity, logo, and brand asset design.",
       "Definition of graphic guidelines and communication tone.",
       "Digital positioning strategies aligned with the business.",
+    ],
+    faqs: [
+      {
+        question: "What does brand identity development include?",
+        answer:
+          "It includes logo design, a style guide, and a brand positioning strategy.",
+      },
+      {
+        question: "What is a style guide and what is it for?",
+        answer:
+          "It's a document that collects the rules for using the brand: logo, colors and typefaces. It keeps the brand looking the same on the website, social media and print.",
+      },
     ],
     ctaLabel: "Boost my brand",
     alt: "Branding and digital marketing strategy in Buenos Aires",

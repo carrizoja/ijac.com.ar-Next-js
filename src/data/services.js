@@ -33,6 +33,11 @@ export const services = [
         answer:
           "Sí, contamos con sede en Almagro (Colombres 195) y brindamos asistencia tanto presencial en CABA como soporte remoto inmediato.",
       },
+      {
+        question: "¿Instalan cámaras de seguridad?",
+        answer:
+          "Sí. La instalación de cámaras de seguridad es parte de nuestro servicio de ciberseguridad, junto con el control de firewalls en equipos y routers, el monitoreo de la red local y la instalación de antivirus y anti-malware.",
+      },
     ],
     ctaLabel: "Solicitar una evaluacion de seguridad",
     alt:"Ciberseguridad y protección de datos para empresas en Almagro y Buenos Aires",
@@ -78,6 +83,11 @@ export const services = [
         answer:
           "En un armado a medida evitamos fuentes genéricas o componentes desbalanceados que generan cuello de botella. Elegimos cada pieza pensando en los juegos o programas que usás (1080p, 1440p, 4K, streaming o renderizado) y aseguramos buena circulación de aire y posibilidad de actualización futura.",
       },
+      {
+        question: "¿Me asesoran si quiero actualizar la PC que ya tengo?",
+        answer:
+          "Sí. Te asesoramos en la compra de placas de video y procesadores AMD Ryzen e Intel Core, pensando en los juegos o programas que usás.",
+      },
     ],
     ctaLabel: "Pedir presupuesto de armado PC Gamer",
     alt:"Armado de PC Gamer a medida y consultoría de hardware en Almagro, CABA",
@@ -107,6 +117,11 @@ export const services = [
         question: "¿Instalan redes WiFi y cableado de red en oficinas y hogares de Almagro y CABA?",
         answer:
           "Sí, relevamos el inmueble en Almagro y toda Capital Federal para eliminar zonas sin señal WiFi, instalar puntos de acceso (Access Points / Mesh) y organizar el cableado estructurado.",
+      },
+      {
+        question: "¿Resuelven problemas de conectividad en la red?",
+        answer:
+          "Sí. Diagnosticamos y solucionamos problemas de conectividad, monitoreamos y optimizamos la red, cableada o WiFi, y configuramos routers y puntos de acceso.",
       },
     ],
     ctaLabel: "Consultar por instalacion de redes",
@@ -144,6 +159,16 @@ export const services = [
         answer:
           "Sí, realizamos limpieza interna profunda, recambio de pasta térmica de alta calidad, optimización de flujo de aire y mejoras de almacenamiento SSD y memoria RAM.",
       },
+      {
+        question: "¿Ofrecen soporte técnico remoto?",
+        answer:
+          "Sí. Usamos licencias profesionales de TeamViewer para brindar soporte técnico remoto a personas y empresas, sin importar la ciudad o el país.",
+      },
+      {
+        question: "¿También configuran iPhone y iPad?",
+        answer:
+          "Sí. Además de PC, configuramos MacBook Pro, Mac mini, iMac, iPhone y iPad.",
+      },
     ],
     ctaLabel: "Solicitar soporte tecnico",
     alt:"Servicio técnico Apple, Mac y PC en Almagro CABA",
@@ -166,6 +191,18 @@ export const services = [
       "diseño ux ui buenos aires",
       "diseño de interfaces web caba",
       "prototipado web y apps almagro",
+    ],
+    faqs: [
+      {
+        question: "¿Qué es el diseño UX/UI?",
+        answer:
+          "El diseño UX (experiencia de usuario) se ocupa de que un sitio o una aplicación sea claro y fácil de usar. El diseño UI (interfaz de usuario) se ocupa de cómo se ve: pantallas, botones, tipografías y colores.",
+      },
+      {
+        question: "¿Qué incluye el servicio de diseño UX/UI?",
+        answer:
+          "Incluye investigación de usuarios, creación de wireframes y prototipos, diseño de interfaces y pruebas de usabilidad.",
+      },
     ],
     ctaLabel: "Hablar sobre diseno UX UI",
     alt:"Diseño UX UI en Buenos Aires",
@@ -225,6 +262,18 @@ export const services = [
       "data science consultoria argentina",
       "automatizacion con ia caba",
     ],
+    faqs: [
+      {
+        question: "¿Qué incluye el servicio de data science e inteligencia artificial?",
+        answer:
+          "Incluye análisis y visualización de datos, modelado predictivo e implementación de soluciones de inteligencia artificial.",
+      },
+      {
+        question: "¿Qué es el modelado predictivo?",
+        answer:
+          "Es el uso de datos históricos para estimar qué puede pasar más adelante, por ejemplo cuánto se va a vender de un producto.",
+      },
+    ],
     ctaLabel: "Explorar soluciones con IA",
     alt:"Data Science e Inteligencia Artificial en Buenos Aires",
   },
@@ -246,6 +295,18 @@ export const services = [
       "branding y diseño de marca buenos aires",
       "marketing digital almagro caba",
       "identidad visual para empresas",
+    ],
+    faqs: [
+      {
+        question: "¿Qué incluye el desarrollo de identidad de marca?",
+        answer:
+          "Incluye el diseño del logotipo, la creación de una guía de estilo y una estrategia de posicionamiento de marca.",
+      },
+      {
+        question: "¿Qué es una guía de estilo y para qué sirve?",
+        answer:
+          "Es un documento que reúne las reglas de uso de la marca: logotipo, colores y tipografías. Sirve para que la marca se vea igual en el sitio web, las redes sociales y los impresos.",
+      },
     ],
     ctaLabel: "Impulsar mi marca",
     alt:"Branding y estrategia de marketing digital en Buenos Aires",
