@@ -64,7 +64,7 @@ describe("FAQ (English)", () => {
     const script = container.querySelector('script[type="application/ld+json"]');
     const jsonLd = JSON.parse(script?.textContent ?? "{}");
 
-    expect(jsonLd.mainEntity).toHaveLength(4);
+    expect(jsonLd.mainEntity).toHaveLength(8);
     expect(jsonLd.mainEntity[0].name).toBe("What IT services does iJac offer?");
     for (const entry of jsonLd.mainEntity) {
       expect(entry.name).not.toMatch(/[¿¡]/);

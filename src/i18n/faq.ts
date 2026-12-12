@@ -45,6 +45,25 @@ export const faqContent: Record<Locale, FaqContent> = {
         answer: () =>
           `El tiempo de respuesta depende del tipo de consulta. Para coordinar la atención, escribinos a ${business.email} o por WhatsApp al ${business.phoneDisplay}.`,
       },
+      {
+        question: "¿Atienden a domicilio? ¿En qué zonas?",
+        answer:
+          "Trabajamos principalmente de forma remota o recibiendo los equipos y dispositivos en Almagro. En casos puntuales, podemos ir al domicilio del cliente en CABA y Zona Norte.",
+      },
+      {
+        question: "¿Cómo se arma un presupuesto?",
+        answer:
+          "El diagnóstico y el presupuesto son gratuitos. Primero diagnosticamos el dispositivo y, luego, te enviamos el presupuesto por WhatsApp o por email.",
+      },
+      {
+        question: "¿Qué medios de pago aceptan?",
+        answer: "Aceptamos efectivo, transferencia bancaria y Mercado Pago.",
+      },
+      {
+        question: "¿Dan garantía por los trabajos?",
+        answer:
+          "Sí, todos nuestros trabajos tienen garantía. El plazo varía según el dispositivo y si se trata de un trabajo de hardware o de software.",
+      },
     ],
   },
   en: {
@@ -68,6 +87,25 @@ export const faqContent: Record<Locale, FaqContent> = {
         question: "What is the response time for inquiries?",
         answer: () =>
           `Response time depends on the type of inquiry. To coordinate support, write to us at ${business.email} or via WhatsApp at ${business.phoneDisplay}.`,
+      },
+      {
+        question: "Do you make home visits? Which areas do you cover?",
+        answer:
+          "We mostly work remotely or receive computers and devices in Almagro. In specific cases, we can visit clients in Buenos Aires City (CABA) and the northern suburbs (Zona Norte).",
+      },
+      {
+        question: "How do you put together a quote?",
+        answer:
+          "The diagnosis and the quote are free. We first diagnose the device and then send you the quote by WhatsApp or email.",
+      },
+      {
+        question: "What payment methods do you accept?",
+        answer: "We accept cash, bank transfer, and Mercado Pago.",
+      },
+      {
+        question: "Do you offer a warranty on your work?",
+        answer:
+          "Yes, all our work comes with a warranty. Its length depends on the device and on whether it is hardware or software work.",
       },
     ],
   },

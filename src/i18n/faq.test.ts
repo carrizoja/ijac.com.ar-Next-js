@@ -4,7 +4,7 @@ import { business } from "@/data/business";
 import { faqContent, resolveFaqAnswer } from "./faq";
 
 describe("faqContent (es)", () => {
-  it("keeps the original Spanish questions and answers byte-identical", () => {
+  it("keeps the Spanish questions and answers byte-identical", () => {
     const items = faqContent.es.items.map((item) => ({
       question: item.question,
       answer: resolveFaqAnswer(item.answer),
@@ -30,18 +30,37 @@ describe("faqContent (es)", () => {
         question: "¿Cuál es el tiempo de respuesta para consultas?",
         answer: `El tiempo de respuesta depende del tipo de consulta. Para coordinar la atención, escribinos a ${business.email} o por WhatsApp al ${business.phoneDisplay}.`,
       },
+      {
+        question: "¿Atienden a domicilio? ¿En qué zonas?",
+        answer:
+          "Trabajamos principalmente de forma remota o recibiendo los equipos y dispositivos en Almagro. En casos puntuales, podemos ir al domicilio del cliente en CABA y Zona Norte.",
+      },
+      {
+        question: "¿Cómo se arma un presupuesto?",
+        answer:
+          "El diagnóstico y el presupuesto son gratuitos. Primero diagnosticamos el dispositivo y, luego, te enviamos el presupuesto por WhatsApp o por email.",
+      },
+      {
+        question: "¿Qué medios de pago aceptan?",
+        answer: "Aceptamos efectivo, transferencia bancaria y Mercado Pago.",
+      },
+      {
+        question: "¿Dan garantía por los trabajos?",
+        answer:
+          "Sí, todos nuestros trabajos tienen garantía. El plazo varía según el dispositivo y si se trata de un trabajo de hardware o de software.",
+      },
     ]);
   });
 });
 
 describe("faqContent (en)", () => {
-  it("provides four English Q&A pairs with no Spanish leakage", () => {
+  it("provides eight English Q&A pairs with no Spanish leakage", () => {
     const items = faqContent.en.items.map((item) => ({
       question: item.question,
       answer: resolveFaqAnswer(item.answer),
     }));
 
-    expect(items).toHaveLength(4);
+    expect(items).toHaveLength(8);
     for (const item of items) {
       expect(item.question).not.toMatch(/[¿¡]/);
     }

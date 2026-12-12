@@ -73,12 +73,17 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
       {
         question: "Do you offer on-site support in Almagro and across Buenos Aires City?",
         answer:
-          "Yes. We are based in Almagro (Colombres 195) and provide both on-site assistance in CABA and immediate remote support.",
+          "We mostly work through remote support or by receiving equipment at our Almagro location (Colombres 195). In specific cases, we can visit clients in Buenos Aires City (CABA) and the northern suburbs (Zona Norte).",
       },
       {
         question: "Do you install security cameras?",
         answer:
           "Yes. Security camera installation is part of our cybersecurity service, along with firewall control on computers and routers, local network monitoring, and antivirus and anti-malware installation.",
+      },
+      {
+        question: "Which antivirus do you recommend for a small business?",
+        answer:
+          "It depends on each client's infrastructure. We usually use Windows Defender, and we also recommend ESET NOD32 subscriptions.",
       },
     ],
     ctaLabel: "Request a security assessment",
@@ -153,6 +158,16 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
         answer:
           "Yes. We diagnose and fix connectivity problems, monitor and optimize the network, wired or Wi-Fi, and configure routers and access points.",
       },
+      {
+        question: "How do you improve Wi-Fi signal in areas with no coverage?",
+        answer:
+          "We measure the signal first. Then we install a mesh system or access points and extend the network cabling as far as needed to cover every space.",
+      },
+      {
+        question: "Do you set up routers and access points from any brand?",
+        answer:
+          "Yes, we set up routers and access points from any brand.",
+      },
     ],
     ctaLabel: "Ask about network installation",
     alt: "Wi-Fi network and structured cabling installation in Buenos Aires",
@@ -219,6 +234,16 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
         answer:
           "It includes user research, wireframes and prototypes, interface design, and usability testing.",
       },
+      {
+        question: "Can you redesign the experience of a site or app I already have?",
+        answer:
+          "Yes. We analyze the current site first, and then we can redesign and implement it.",
+      },
+      {
+        question: "What do you deliver at the end of the project?",
+        answer:
+          "We create wireframes, prototypes, Figma files, and a style guide. In most cases we deliver them as PDFs; prototypes are shared through an access link.",
+      },
     ],
     ctaLabel: "Talk about UX/UI design",
     alt: "UX/UI design in Buenos Aires",
@@ -246,6 +271,21 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
         question: "Do I need to hire a web designer and a developer separately?",
         answer:
           "No. We handle web design and development in the same project: we define the site's structure and visual design, build it to measure, mobile-friendly and optimized for search engines, and then maintain it.",
+      },
+      {
+        question: "Does building the site include the domain and hosting?",
+        answer:
+          "It's up to you. If you want us to handle the domain and hosting, we include them in the quote. If you'd rather handle them yourself, you share the corresponding access credentials with us.",
+      },
+      {
+        question: "Can I update my site's content myself?",
+        answer:
+          "Yes. We can build a custom admin panel or connect a content management system such as Sanity, and we train you to use it. If you'd rather we make the changes, we do that too.",
+      },
+      {
+        question: "Do you maintain sites you didn't build?",
+        answer:
+          "Yes, we maintain sites created by other developers.",
       },
     ],
     ctaLabel: "Request a digital proposal",
@@ -275,6 +315,16 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
         answer:
           "It's using historical data to estimate what may happen next, for example how much of a product will sell.",
       },
+      {
+        question: "What data do I need to start an analysis?",
+        answer:
+          "We can work with spreadsheets, sales records, a database, or a minimum amount of history. If the data is messy, we help you clean it up so it can be standardized.",
+      },
+      {
+        question: "Can you add AI tools to the systems I already use?",
+        answer:
+          "Yes. We integrate chatbots on websites or WhatsApp, and automations connected to your CRM (customer management system) or your spreadsheets.",
+      },
     ],
     ctaLabel: "Explore AI solutions",
     alt: "Data Science and Artificial Intelligence in Buenos Aires",
@@ -302,6 +352,11 @@ const englishCatalog: Record<string, EnglishServiceCopy> = {
         question: "What is a style guide and what is it for?",
         answer:
           "It's a document that collects the rules for using the brand: logo, colors and typefaces. It keeps the brand looking the same on the website, social media and print.",
+      },
+      {
+        question: "Can you refresh the logo of an existing brand?",
+        answer:
+          "Yes, we can update the logo or redesign it completely.",
       },
     ],
     ctaLabel: "Boost my brand",
