@@ -187,6 +187,24 @@ describe("English service FAQs", () => {
     }
   });
 
+  it.each(["es", "en"] as const)("carries the owner-answered FAQs on every %s service", (locale) => {
+    const expectedCounts: Record<string, number> = {
+      "ciberseguridad-proteccion-datos": 4,
+      "armado-pcs-hardware": 4,
+      "redes-wifi-cableado": 4,
+      "soporte-tecnico-pc-mac-apple": 4,
+      "diseno-ux-ui": 4,
+      "desarrollo-web-apps": 5,
+      "data-science-inteligencia-artificial": 4,
+      "branding-marketing-digital": 3,
+    };
+
+    for (const slugEs of getServiceSlugs()) {
+      const faqs = getServiceCopyForLocale(slugEs, locale)!.faqs ?? [];
+      expect(faqs.length, slugEs).toBe(expectedCounts[slugEs]);
+    }
+  });
+
   it.each(["es", "en"] as const)("gives every %s service at least two FAQs", (locale) => {
     for (const slugEs of getServiceSlugs()) {
       const faqs = getServiceCopyForLocale(slugEs, locale)!.faqs ?? [];
@@ -213,5 +231,15 @@ describe("web design search terms on the web development service", () => {
 
     expect(service?.faqs?.some((faq) => /diseñador web/i.test(faq.question))).toBe(true);
     expect(englishFaqs.some((faq) => /web designer/i.test(faq.question))).toBe(true);
+  });
+});
+
+describe("on-site support answer on the cybersecurity service", () => {
+  it.each(["es", "en"] as const)("describes on-site visits as occasional, in CABA and Zona Norte (%s)", (locale) => {
+    const faqs = getServiceCopyForLocale("ciberseguridad-proteccion-datos", locale)?.faqs ?? [];
+    const onSite = faqs[1];
+
+    expect(onSite.answer).toContain("Zona Norte");
+    expect(onSite.answer).toContain("Colombres 195");
   });
 });

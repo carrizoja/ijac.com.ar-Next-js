@@ -31,12 +31,17 @@ export const services = [
       {
         question: "¿Realizan atención presencial en Almagro y Capital Federal?",
         answer:
-          "Sí, contamos con sede en Almagro (Colombres 195) y brindamos asistencia tanto presencial en CABA como soporte remoto inmediato.",
+          "Trabajamos principalmente con soporte remoto o recibiendo los equipos en nuestra sede de Almagro (Colombres 195). En casos puntuales, podemos ir al domicilio del cliente en CABA y Zona Norte.",
       },
       {
         question: "¿Instalan cámaras de seguridad?",
         answer:
           "Sí. La instalación de cámaras de seguridad es parte de nuestro servicio de ciberseguridad, junto con el control de firewalls en equipos y routers, el monitoreo de la red local y la instalación de antivirus y anti-malware.",
+      },
+      {
+        question: "¿Qué antivirus recomiendan para una pyme?",
+        answer:
+          "Depende de la infraestructura de cada cliente. Solemos usar Windows Defender y también recomendamos suscripciones a ESET NOD32.",
       },
     ],
     ctaLabel: "Solicitar una evaluacion de seguridad",
@@ -123,6 +128,16 @@ export const services = [
         answer:
           "Sí. Diagnosticamos y solucionamos problemas de conectividad, monitoreamos y optimizamos la red, cableada o WiFi, y configuramos routers y puntos de acceso.",
       },
+      {
+        question: "¿Cómo mejoran la señal WiFi en las zonas sin cobertura?",
+        answer:
+          "Primero medimos la señal. Después instalamos un sistema mesh o puntos de acceso y extendemos el cableado de red hasta donde haga falta para cubrir todos los espacios.",
+      },
+      {
+        question: "¿Configuran routers y access points de cualquier marca?",
+        answer:
+          "Sí, configuramos routers y access points de cualquier marca.",
+      },
     ],
     ctaLabel: "Consultar por instalacion de redes",
     alt:"Instalación de redes WiFi y cableado estructurado en Almagro y Buenos Aires",
@@ -203,6 +218,16 @@ export const services = [
         answer:
           "Incluye investigación de usuarios, creación de wireframes y prototipos, diseño de interfaces y pruebas de usabilidad.",
       },
+      {
+        question: "¿Pueden rediseñar la experiencia de un sitio o app que ya tengo?",
+        answer:
+          "Sí. Primero analizamos el sitio actual y después podemos rediseñarlo e implementarlo.",
+      },
+      {
+        question: "¿Qué entregan al final del proyecto?",
+        answer:
+          "Creamos wireframes, prototipos, archivos de Figma y una guía de estilo. En la mayoría de los casos los entregamos en PDF; los prototipos, con un link de acceso.",
+      },
     ],
     ctaLabel: "Hablar sobre diseno UX UI",
     alt:"Diseño UX UI en Buenos Aires",
@@ -239,6 +264,21 @@ export const services = [
         answer:
           "No. Nos ocupamos del diseño web y del desarrollo en el mismo proyecto: definimos la estructura y el diseño visual del sitio, lo programamos a medida, adaptado a celulares y optimizado para buscadores, y después lo mantenemos.",
       },
+      {
+        question: "¿El desarrollo del sitio incluye dominio y hosting?",
+        answer:
+          "Depende de lo que prefieras. Si querés que nos ocupemos del dominio y el hosting, lo incluimos en el presupuesto. Si preferís encargarte vos, nos pasás las credenciales correspondientes.",
+      },
+      {
+        question: "¿Puedo actualizar el contenido de mi sitio por mi cuenta?",
+        answer:
+          "Sí. Podemos construir un panel de administración a medida o integrar un gestor de contenidos como Sanity, y te capacitamos para usarlo. Si preferís que nos encarguemos de los cambios, también lo hacemos.",
+      },
+      {
+        question: "¿Hacen mantenimiento de sitios que no desarrollaron ustedes?",
+        answer:
+          "Sí, mantenemos sitios creados por otros desarrolladores.",
+      },
     ],
     ctaLabel: "Solicitar una propuesta digital",
     alt:"Diseño y desarrollo de sitios web y aplicaciones móviles en Almagro, Buenos Aires",
@@ -273,6 +313,16 @@ export const services = [
         answer:
           "Es el uso de datos históricos para estimar qué puede pasar más adelante, por ejemplo cuánto se va a vender de un producto.",
       },
+      {
+        question: "¿Qué datos necesito para empezar un análisis?",
+        answer:
+          "Podemos trabajar con planillas de cálculo, registros de ventas, una base de datos o un historial mínimo. Si los datos están desordenados, te ayudamos a limpiarlos para estandarizarlos.",
+      },
+      {
+        question: "¿Pueden integrar herramientas de IA a los sistemas que ya uso?",
+        answer:
+          "Sí. Integramos chatbots en sitios web o en WhatsApp y automatizaciones conectadas a tu CRM (sistema de gestión de clientes) o a tus planillas de cálculo.",
+      },
     ],
     ctaLabel: "Explorar soluciones con IA",
     alt:"Data Science e Inteligencia Artificial en Buenos Aires",
@@ -306,6 +356,11 @@ export const services = [
         question: "¿Qué es una guía de estilo y para qué sirve?",
         answer:
           "Es un documento que reúne las reglas de uso de la marca: logotipo, colores y tipografías. Sirve para que la marca se vea igual en el sitio web, las redes sociales y los impresos.",
+      },
+      {
+        question: "¿Pueden renovar el logo de una marca existente?",
+        answer:
+          "Sí, podemos actualizar el logo o rediseñarlo por completo.",
       },
     ],
     ctaLabel: "Impulsar mi marca",
