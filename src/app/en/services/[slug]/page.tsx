@@ -4,10 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "../../../components/Breadcrumbs";
 import { PrimaryButton } from "../../../components/ui/PrimaryButton";
-import { getNavHref } from "@/i18n/routing";
 import { businessPostalAddress } from "@/data/business";
 import { getSeoAlternates } from "@/i18n/seo";
 import { serviceDetailContent } from "@/i18n/services/detail";
+import { getServiceWhatsAppUrl } from "@/i18n/whatsapp";
 import { getServiceByLocaleSlug, getServiceSlugsForLocale } from "@/i18n/services/catalog";
 import { RelatedPosts } from "@/app/components/blog/RelatedPosts";
 import { FaqAccordion } from "@/app/components/ui/faq-accordion";
@@ -69,8 +69,6 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   if (!service) {
     notFound();
   }
-
-  const contactHref = getNavHref("contact", "/contact", "en");
 
   const breadcrumbItems = [
     { name: "Home", href: "/en" },
@@ -165,7 +163,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <div className="mt-8 flex flex-col gap-4">
                   <PrimaryButton
                     text={service.ctaLabel}
-                    href={contactHref}
+                    href={getServiceWhatsAppUrl("en", service.title)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     colorVariant="green"
                   />
                 </div>

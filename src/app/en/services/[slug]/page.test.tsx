@@ -14,6 +14,7 @@ import { getServiceSlugsForLocale } from "@/i18n/services/catalog";
 import ServiceDetailPage, { generateMetadata, generateStaticParams } from "./page";
 import { businessPostalAddress } from "@/data/business";
 import { serviceDetailContent } from "@/i18n/services/detail";
+import { getServiceWhatsAppUrl } from "@/i18n/whatsapp";
 
 describe("generateStaticParams", () => {
   it("emits one param per English service slug", async () => {
@@ -87,14 +88,19 @@ describe("ServiceDetailPage", () => {
     );
   });
 
-  it("links the CTA button to the English contact page, not a Spanish URL", async () => {
+  it("opens WhatsApp with an English message about the service", async () => {
     const element = await ServiceDetailPage({
       params: Promise.resolve({ slug: "cybersecurity-data-protection" }),
     });
     render(element);
 
     const ctaButton = screen.getByRole("link", { name: "Request a security assessment" });
-    expect(ctaButton).toHaveAttribute("href", "/en/contact");
+    expect(ctaButton).toHaveAttribute(
+      "href",
+      getServiceWhatsAppUrl("en", "Cybersecurity and Data Protection for Businesses"),
+    );
+    expect(ctaButton).toHaveAttribute("target", "_blank");
+    expect(ctaButton).toHaveAttribute("rel", "noopener noreferrer");
   });
 
   it("calls notFound for an unmapped slug", async () => {
