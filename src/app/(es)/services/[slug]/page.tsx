@@ -8,6 +8,7 @@ import { getServiceBySlug, getServiceSlugs } from "../../../../data/services";
 import { businessPostalAddress } from "@/data/business";
 import { getSeoAlternates } from "@/i18n/seo";
 import { serviceDetailContent } from "@/i18n/services/detail";
+import { getServiceWhatsAppUrl } from "@/i18n/whatsapp";
 import { RelatedPosts } from "@/app/components/blog/RelatedPosts";
 import { FaqAccordion } from "@/app/components/ui/faq-accordion";
 import { getBlogPostsForService } from "@/lib/blog";
@@ -162,7 +163,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <div className="mt-8 flex flex-col gap-4">
                   <PrimaryButton
                     text={service.ctaLabel}
-                    href="/contact"
+                    href={getServiceWhatsAppUrl("es", service.title)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     colorVariant="green"
                   />
                 </div>

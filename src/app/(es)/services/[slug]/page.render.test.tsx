@@ -4,7 +4,9 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { businessPostalAddress } from "@/data/business";
+import { services } from "@/data/services";
 import { serviceDetailContent } from "@/i18n/services/detail";
+import { getServiceWhatsAppUrl } from "@/i18n/whatsapp";
 import ServiceDetailPage from "./page";
 
 describe("ServiceDetailPage local SEO", () => {
@@ -34,5 +36,16 @@ describe("ServiceDetailPage local SEO", () => {
     ).map((script) => JSON.parse(script.textContent ?? "{}"));
     const serviceSchema = schemas.find((schema) => schema["@type"] === "Service");
     expect(serviceSchema?.provider?.address).toEqual(businessPostalAddress);
+  });
+});
+
+describe("ServiceDetailPage CTA", () => {
+  it.each(services)("opens WhatsApp with a message about $slug", async ({ slug, title, ctaLabel }) => {
+    render(await ServiceDetailPage({ params: Promise.resolve({ slug }) }));
+
+    const cta = screen.getByRole("link", { name: ctaLabel });
+    expect(cta).toHaveAttribute("href", getServiceWhatsAppUrl("es", title));
+    expect(cta).toHaveAttribute("target", "_blank");
+    expect(cta).toHaveAttribute("rel", "noopener noreferrer");
   });
 });
